@@ -1,23 +1,28 @@
 {
   "name": "Atur Agrawal",
-  "tagline": "Systems & AI Researcher-Builder · Technical Architect · Filmmaker",
-  "location": "Bengaluru, India",
-  "education": "B.Tech, Electrical Engineering — IIT-BHU (2013)",
+  "subtitle": "Systems Builder · Filmmaker · Seeker",
   "email": "atom36942@gmail.com",
   "github": "https://github.com/atom36942",
   "linkedin": "https://linkedin.com/in/aturagrawal",
   "youtube": "https://www.youtube.com/@atur42",
   "flickr": "https://www.flickr.com/photos/aturagrawal/",
-  "research_banner": "Open to AI Research, Applied Research & Systems Engineering collaborations (Agentic Infrastructure, Verifiable Environments, Evaluation & Complex Workflows).",
-  "summary_paragraphs": [
-    "I am a systems builder and technical architect (IIT-BHU, 2013) with 10+ years of experience across distributed systems, database internals, production AI, and 0-to-1 company building. My current focus is on the infrastructure and reasoning layer that makes AI agents reliable in the real world.",
-    "Recently, I have been building declarative, Postgres-first backends in Rust designed specifically for AI agents (electron), alongside deploying end-to-end LLM and document-intelligence systems for complex freight forwarding and enterprise workflows.",
-    "Beyond engineering, I practice filmmaking and photography, and spend time on philosophy—disciplines that sharpen how I observe, frame problems, and reason from first principles."
-  ],
-  "highlights": [
-    { "label": "Research Interests", "value": "Agentic Infrastructure, Verifiable Environments, RAG & Evaluation, Systems Reasoning" },
-    { "label": "Core Stack", "value": "Rust, Python, PostgreSQL, Distributed Systems, LLM Orchestration" },
-    { "label": "Background", "value": "IIT-BHU (2013) · Funded Startup Co-Founder · 10+ yrs Systems & Product" },
-    { "label": "Creative Practice", "value": "1. Filmmaking (@atur42) · 2. Photography (Flickr) · 3. Philosophy" }
+  "intro": "An engineer from IIT-BHU, former startup founder, filmmaker, and self-taught systems architect. I build AI and backend infrastructure, observe the world through a camera, and study Advaita Vedanta in the tradition of Sri Ramana Maharshi.",
+  "interests": [
+    {
+      "name": "Coding & Systems",
+      "note": "Postgres-first backends, Rust, Python, distributed systems, and simple tools that do a lot with very little."
+    },
+    {
+      "name": "Artificial Intelligence",
+      "note": "Verifiable agentic infrastructure, reasoning over messy real-world workflows, and research that solves real problems."
+    },
+    {
+      "name": "Startups & 0-to-1",
+      "note": "Taking an idea from nothing to something real—raising capital, shipping fast, and owning outcomes end to end."
+    },
+    {
+      "name": "Advaita Vedanta & Ramana Maharshi",
+      "note": "Drawn to non-duality and self-inquiry ('Who am I?')—stripping away unnecessary noise to see things as they are."
+    }
   ]
 }

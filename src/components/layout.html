@@ -7,7 +7,6 @@
   <title>{{TITLE}}</title>
   <meta name="description" content="{{DESCRIPTION}}">
 
-  <!-- Open Graph / X (Twitter) Preview Card -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{TITLE}}">
   <meta property="og:description" content="{{DESCRIPTION}}">
@@ -18,50 +17,38 @@
   <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
-  <header class="site-nav">
-    <div class="container nav-inner">
-      <a href="#about" class="nav-brand">Atur Agrawal</a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#creative">Film &amp; Photo</a>
-        <a href="#experience">Background</a>
-        <a href="mailto:atom36942@gmail.com" class="nav-cta">Get in Touch</a>
+  <div class="page-shell">
+    <aside class="chapter-rail" aria-label="Journey chapters">
+      <a href="#top" class="rail-name">Atur Agrawal</a>
+      <p class="rail-sub">Systems · AI · Film · Advaita</p>
+      <nav class="rail-nav">
+        {{RAIL_LINKS}}
+        <a href="#interests"><span class="rail-step">∞</span><span>Interests</span></a>
       </nav>
-    </div>
-  </header>
+      <div class="rail-links">
+        <a href="mailto:atom36942@gmail.com">atom36942@gmail.com</a>
+        <a href="https://github.com/atom36942" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.youtube.com/@atur42" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.flickr.com/photos/aturagrawal/" target="_blank" rel="noopener">Flickr</a>
+        <a href="https://linkedin.com/in/aturagrawal" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </aside>
 
-  <main class="container">
-    {{ABOUT_SECTION}}
-    {{PROJECTS_SECTION}}
-    {{CREATIVE_SECTION}}
-    {{EXPERIENCE_SECTION}}
-  </main>
+    <main id="top" class="story-column">
+      <div class="mobile-header">
+        <a href="#top">Atur Agrawal</a>
+        <a href="mailto:atom36942@gmail.com" style="color: var(--accent);">atom36942@gmail.com</a>
+      </div>
 
-  <footer class="container site-footer">
-    <span>Atur Agrawal · Bengaluru, India</span>
-    <span>
-      <a href="mailto:atom36942@gmail.com">atom36942@gmail.com</a> ·
-      <a href="https://github.com/atom36942" target="_blank" rel="noopener">GitHub</a> ·
-      <a href="https://www.youtube.com/@atur42" target="_blank" rel="noopener">YouTube</a> ·
-      <a href="https://www.flickr.com/photos/aturagrawal/" target="_blank" rel="noopener">Flickr</a> ·
-      <a href="https://linkedin.com/in/aturagrawal" target="_blank" rel="noopener">LinkedIn</a>
-    </span>
-  </footer>
+      {{ABOUT_SECTION}}
+      {{JOURNEY_SECTION}}
+      {{INTERESTS_SECTION}}
 
-  <script>
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cat = btn.dataset.category;
-        filterButtons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        projectCards.forEach((card) => {
-          card.hidden = cat !== 'All' && card.dataset.category !== cat;
-        });
-      });
-    });
-  </script>
+      <footer class="site-footer">
+        <span>Atur Agrawal · Bengaluru</span>
+        <span>Updated 2026</span>
+      </footer>
+    </main>
+  </div>
 </body>
 </html>
