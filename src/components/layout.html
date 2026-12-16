@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+
+  <!-- Open Graph / X (Twitter) Preview Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{TITLE}}">
+  <meta name="twitter:description" content="{{DESCRIPTION}}">
+
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="#about" class="nav-brand">Atur Agrawal</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="assets/Atur_Agrawal_Resume.pdf" class="nav-cta" target="_blank" rel="noopener">Resume PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {{ABOUT_SECTION}}
+    {{EXPERIENCE_SECTION}}
+    {{PROJECTS_SECTION}}
+  </main>
+
+  <footer class="container site-footer">
+    <span>Atur Agrawal · Bengaluru, India</span>
+    <span><a href="mailto:atur.iitbhu@gmail.com">atur.iitbhu@gmail.com</a> · <a href="https://github.com/atom36942" target="_blank" rel="noopener">GitHub</a> · <a href="https://linkedin.com/in/aturagrawal" target="_blank" rel="noopener">LinkedIn</a></span>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.category;
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        projectCards.forEach((card) => {
+          card.hidden = cat !== 'All' && card.dataset.category !== cat;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

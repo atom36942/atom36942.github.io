@@ -1,0 +1,22 @@
+{
+  "name": "Atur Agrawal",
+  "tagline": "Technical Architect · AI & Distributed Systems · Founder · Filmmaker",
+  "location": "Bengaluru, India",
+  "education": "B.Tech, Electrical Engineering — IIT-BHU (2013)",
+  "languages": "English, Hindi",
+  "email": "atur.iitbhu@gmail.com",
+  "github": "https://github.com/atom36942",
+  "linkedin": "https://linkedin.com/in/aturagrawal",
+  "resume_url": "assets/Atur_Agrawal_Resume.pdf",
+  "summary_paragraphs": [
+    "I am a Technical Architect, full-stack systems builder, and former startup Co-Founder (IIT-BHU, 2013) with 10+ years of experience spanning large-scale distributed systems, database internals, production AI/LLM engineering, and product leadership.",
+    "I build end-to-end software—from Postgres-first Rust backends and event-driven microservices to agentic LLM workflows that automate complex enterprise operations. Having founded a venture-backed startup and led 100+ member cross-functional teams, I naturally bridge first-principles engineering with business reality.",
+    "Outside of systems engineering, I work in filmmaking and philosophy—exploring narrative structure, human agency, and how rigorous technical thinking intersects with creative expression."
+  ],
+  "highlights": [
+    { "label": "Focus", "value": "Distributed Systems, Databases, Agentic AI, Full-Stack Architecture" },
+    { "label": "Education", "value": "B.Tech Electrical Engineering, IIT-BHU (2013)" },
+    { "label": "Open Source", "value": "Creator of electron (Rust) & atom (Python/FastAPI)" },
+    { "label": "Other Pursuits", "value": "Filmmaking, Philosophy, 0-to-1 Venture Building" }
+  ]
+}
