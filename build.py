@@ -11,14 +11,14 @@ ROOT = Path(__file__).parent
 def render_hero(data: dict) -> str:
     links = "\n      ".join(
         f'<a href="{escape(l["url"])}"'
-        f'{"" if l["url"].startswith("mailto:") else " target=\"_blank\" rel=\"noopener\""}>'
+        f'{" class=\"btn-email\"" if l["url"].startswith("mailto:") else " target=\"_blank\" rel=\"noopener\""}>'
         f'{escape(l["label"])}</a>'
         for l in data["primary_links"]
     )
     return (
         '<header class="hero">\n'
-        f'  <div class="hero-name">{escape(data["name"])}</div>\n'
-        f'  <h1 class="hero-heading">{escape(data["heading"])}</h1>\n'
+        f'  <h1 class="hero-name">{escape(data["name"])}</h1>\n'
+        f'  <div class="hero-heading">{escape(data["heading"])}</div>\n'
         f'  <p class="hero-tagline">{escape(data["tagline"])}</p>\n'
         f'  <p class="hero-intro">{escape(data["intro"])}</p>\n'
         f'  <div class="hero-links">\n      {links}\n  </div>\n'
