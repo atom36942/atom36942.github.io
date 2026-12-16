@@ -32,8 +32,9 @@ def render_about(data: dict) -> str:
     )
 
 
-def render_journey(items: list[dict]) -> tuple[str, str]:
+def render_journey(items: list[dict]) -> tuple[str, str, str]:
     rail_links = []
+    mobile_links = []
     blocks = []
 
     for item in items:
@@ -42,6 +43,9 @@ def render_journey(items: list[dict]) -> tuple[str, str]:
             f'<a href="#{escape(item["id"])}">'
             f'<span class="rail-step">{escape(item["step"])}</span>'
             f'<span>{escape(short_label)}</span></a>'
+        )
+        mobile_links.append(
+            f'<a href="#{escape(item["id"])}">{escape(item["step"])} {escape(short_label)}</a>'
         )
 
         paras = "\n      ".join(f"<p>{escape(p)}</p>" for p in item["paragraphs"])
@@ -71,7 +75,7 @@ def render_journey(items: list[dict]) -> tuple[str, str]:
     journey_html = load_comp("journey.html").replace(
         "{{JOURNEY_ITEMS}}", "\n  ".join(blocks)
     )
-    return "\n        ".join(rail_links), journey_html
+    return "\n        ".join(rail_links), "\n        ".join(mobile_links), journey_html
 
 
 def render_interests(items: list[dict]) -> str:
@@ -94,8 +98,9 @@ def main() -> None:
     about_data = load_json("about.json")
     journey_data = load_json("journey.json")
 
-    rail_html, journey_html = render_journey(journey_data)
+    rail_html, mobile_html, journey_html = render_journey(journey_data)
     interests_html = render_interests(about_data["interests"])
+    inline_css = (ROOT / "src" / "styles.css").read_text(encoding="utf-8")
 
     title = f'{about_data["name"]} — Systems Builder, Filmmaker & Seeker'
     description = about_data["intro"]
@@ -104,7 +109,9 @@ def main() -> None:
         load_comp("layout.html")
         .replace("{{TITLE}}", escape(title))
         .replace("{{DESCRIPTION}}", escape(description))
+        .replace("{{INLINE_CSS}}", inline_css)
         .replace("{{RAIL_LINKS}}", rail_html)
+        .replace("{{MOBILE_LINKS}}", mobile_html)
         .replace("{{ABOUT_SECTION}}", render_about(about_data))
         .replace("{{JOURNEY_SECTION}}", journey_html)
         .replace("{{INTERESTS_SECTION}}", interests_html)

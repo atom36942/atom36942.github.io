@@ -14,7 +14,12 @@
   <meta name="twitter:title" content="{{TITLE}}">
   <meta name="twitter:description" content="{{DESCRIPTION}}">
 
-  <link rel="stylesheet" href="src/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+{{INLINE_CSS}}
+  </style>
 </head>
 <body>
   <div class="page-shell">
@@ -39,6 +44,10 @@
         <a href="#top">Atur Agrawal</a>
         <a href="mailto:atom36942@gmail.com" style="color: var(--accent);">atom36942@gmail.com</a>
       </div>
+      <nav class="mobile-chapters" aria-label="Jump to chapter">
+        {{MOBILE_LINKS}}
+        <a href="#interests">Interests</a>
+      </nav>
 
       {{ABOUT_SECTION}}
       {{JOURNEY_SECTION}}
