@@ -1,22 +1,23 @@
 {
   "name": "Atur Agrawal",
-  "tagline": "Technical Architect · AI & Distributed Systems · Founder · Filmmaker",
+  "tagline": "Systems & AI Researcher-Builder · Technical Architect · Filmmaker",
   "location": "Bengaluru, India",
   "education": "B.Tech, Electrical Engineering — IIT-BHU (2013)",
-  "languages": "English, Hindi",
   "email": "atom36942@gmail.com",
   "github": "https://github.com/atom36942",
   "linkedin": "https://linkedin.com/in/aturagrawal",
-  "resume_url": "assets/Atur_Agrawal_Resume.pdf",
+  "youtube": "https://www.youtube.com/@atur42",
+  "flickr": "https://www.flickr.com/photos/aturagrawal/",
+  "research_banner": "Open to AI Research, Applied Research & Systems Engineering collaborations (Agentic Infrastructure, Verifiable Environments, Evaluation & Complex Workflows).",
   "summary_paragraphs": [
-    "I am a Technical Architect, full-stack systems builder, and former startup Co-Founder (IIT-BHU, 2013) with 10+ years of experience spanning large-scale distributed systems, database internals, production AI/LLM engineering, and product leadership.",
-    "I build end-to-end software—from Postgres-first Rust backends and event-driven microservices to agentic LLM workflows that automate complex enterprise operations. Having founded a venture-backed startup and led 100+ member cross-functional teams, I naturally bridge first-principles engineering with business reality.",
-    "Outside of systems engineering, I work in filmmaking and philosophy—exploring narrative structure, human agency, and how rigorous technical thinking intersects with creative expression."
+    "I am a systems builder and technical architect (IIT-BHU, 2013) with 10+ years of experience across distributed systems, database internals, production AI, and 0-to-1 company building. My current focus is on the infrastructure and reasoning layer that makes AI agents reliable in the real world.",
+    "Recently, I have been building declarative, Postgres-first backends in Rust designed specifically for AI agents (electron), alongside deploying end-to-end LLM and document-intelligence systems for complex freight forwarding and enterprise workflows.",
+    "Beyond engineering, I practice filmmaking and photography, and spend time on philosophy—disciplines that sharpen how I observe, frame problems, and reason from first principles."
   ],
   "highlights": [
-    { "label": "Focus", "value": "Distributed Systems, Databases, Agentic AI, Full-Stack Architecture" },
-    { "label": "Education", "value": "B.Tech Electrical Engineering, IIT-BHU (2013)" },
-    { "label": "Open Source", "value": "Creator of electron (Rust) & atom (Python/FastAPI)" },
-    { "label": "Other Pursuits", "value": "Filmmaking, Philosophy, 0-to-1 Venture Building" }
+    { "label": "Research Interests", "value": "Agentic Infrastructure, Verifiable Environments, RAG & Evaluation, Systems Reasoning" },
+    { "label": "Core Stack", "value": "Rust, Python, PostgreSQL, Distributed Systems, LLM Orchestration" },
+    { "label": "Background", "value": "IIT-BHU (2013) · Funded Startup Co-Founder · 10+ yrs Systems & Product" },
+    { "label": "Creative Practice", "value": "1. Filmmaking (@atur42) · 2. Photography (Flickr) · 3. Philosophy" }
   ]
 }

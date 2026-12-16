@@ -161,7 +161,31 @@ section:last-of-type {
   font-size: 1.08rem;
   color: var(--accent);
   font-weight: 500;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
+}
+
+.research-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 15px;
+  margin-bottom: 22px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.research-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  margin-top: 7px;
+  flex-shrink: 0;
 }
 
 .bio-prose p {
@@ -374,6 +398,66 @@ section:last-of-type {
   font-weight: 500;
   padding-top: 8px;
   border-top: 1px solid var(--border);
+}
+
+/* Component 3: Creative (Filmmaking, Photography, Philosophy) */
+.creative-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.creative-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.creative-order {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.creative-title {
+  font-size: 1.06rem;
+  font-weight: 650;
+  margin-bottom: 4px;
+}
+
+.creative-desc {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.creative-link {
+  flex-shrink: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  white-space: nowrap;
+}
+
+.creative-link:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .creative-item {
+    flex-direction: column;
+  }
 }
 
 .site-footer {

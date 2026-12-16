@@ -33,10 +33,12 @@ def render_about(data: dict) -> str:
     return (
         tpl.replace("{{NAME}}", escape(data["name"]))
         .replace("{{TAGLINE}}", escape(data["tagline"]))
+        .replace("{{RESEARCH_BANNER}}", escape(data["research_banner"]))
         .replace("{{SUMMARY_HTML}}", summary_html)
         .replace("{{HIGHLIGHTS_HTML}}", highlights_html)
-        .replace("{{RESUME_URL}}", escape(data["resume_url"]))
         .replace("{{GITHUB}}", escape(data["github"]))
+        .replace("{{YOUTUBE}}", escape(data["youtube"]))
+        .replace("{{FLICKR}}", escape(data["flickr"]))
         .replace("{{LINKEDIN}}", escape(data["linkedin"]))
         .replace("{{EMAIL}}", escape(data["email"]))
     )
@@ -107,15 +109,45 @@ def render_projects(items: list[dict]) -> str:
     )
 
 
+def render_creative(items: list[dict]) -> str:
+    rendered = []
+    for item in items:
+        if item.get("url"):
+            action = (
+                f'<a class="creative-link" href="{escape(item["url"])}" '
+                f'target="_blank" rel="noopener">{escape(item["platform"])} ↗</a>'
+            )
+        else:
+            action = (
+                f'<span class="creative-link" style="color: var(--muted);">'
+                f'{escape(item["platform"])}</span>'
+            )
+
+        rendered.append(
+            f'<article class="creative-item">\n'
+            f"  <div>\n"
+            f'    <div class="creative-order">{escape(item["order"])}</div>\n'
+            f'    <h3 class="creative-title">{escape(item["title"])}</h3>\n'
+            f'    <p class="creative-desc">{escape(item["description"])}</p>\n'
+            f"  </div>\n"
+            f"  {action}\n"
+            f"</article>"
+        )
+    return load_comp("creative.html").replace(
+        "{{CREATIVE_ITEMS}}", "\n    ".join(rendered)
+    )
+
+
 def main() -> None:
     about_data = load_json("about.json")
     exp_data = load_json("experience.json")
     proj_data = load_json("projects.json")
+    creative_data = load_json("creative.json")
 
-    title = f'{about_data["name"]} — Technical Architect, AI Systems & Builder'
+    title = f'{about_data["name"]} — Systems & AI Researcher-Builder'
     description = (
-        "Technical Architect, IIT-BHU alumnus, former startup founder, and filmmaker. "
-        "Building distributed systems, Postgres-first Rust backends, and production AI."
+        "Systems & AI researcher-builder (IIT-BHU). Building Postgres-first Rust backends "
+        "for AI agents (electron), production LLM systems, and independent filmmaking."
     )
 
     html = (
@@ -123,8 +155,9 @@ def main() -> None:
         .replace("{{TITLE}}", escape(title))
         .replace("{{DESCRIPTION}}", escape(description))
         .replace("{{ABOUT_SECTION}}", render_about(about_data))
-        .replace("{{EXPERIENCE_SECTION}}", render_experience(exp_data))
         .replace("{{PROJECTS_SECTION}}", render_projects(proj_data))
+        .replace("{{CREATIVE_SECTION}}", render_creative(creative_data))
+        .replace("{{EXPERIENCE_SECTION}}", render_experience(exp_data))
     )
 
     out_path = ROOT / "index.html"

@@ -1,65 +1,47 @@
 [
   {
     "title": "electron",
-    "category": "Systems & AI",
+    "category": "AI & Systems",
     "year": "2026",
-    "stack": ["Rust", "PostgreSQL", "AI Agents", "Declarative Infra"],
-    "description": "Postgres-first backend server in Rust built specifically for AI agents. A project is defined as JSON and SQL files (schemas, routes, access rules) verified at startup—with built-in users, RBAC, CRUD, import/export, background jobs, caching, and rate limiting.",
+    "stack": ["Rust", "PostgreSQL", "AI Agents", "Static Verification"],
+    "description": "Postgres-first backend server in Rust built for AI agents. A project is defined declaratively via JSON and SQL files (schemas, routes, access rules) verified at startup—eliminating runtime ambiguity with built-in RBAC, CRUD, background jobs, caching, and rate limits.",
     "url": "https://github.com/atom36942/electron",
     "link_label": "github.com/atom36942/electron"
   },
   {
     "title": "atom",
-    "category": "Systems & AI",
+    "category": "AI & Systems",
     "year": "2025",
-    "stack": ["Python", "FastAPI", "Redis", "Queues"],
-    "description": "Batteries-included FastAPI framework for production backends: config-driven auth, CRUD over any table, caching, rate limits, queues, workers, and pages—cutting backend development time by ~50%.",
+    "stack": ["Python", "FastAPI", "Redis", "Task Queues"],
+    "description": "Batteries-included FastAPI framework for production backends: config-driven auth, CRUD over any table, caching, rate limits, queues, workers, and pages—cutting backend iteration time by ~50%.",
     "url": "https://github.com/atom36942/atom",
     "link_label": "github.com/atom36942/atom"
   },
   {
-    "title": "Freight Forwarding AI Automation Suite",
-    "category": "Systems & AI",
+    "title": "Freight & Logistics Agentic Automation",
+    "category": "Applied AI",
     "year": "2026",
-    "stack": ["LLMs", "Document AI", "Enterprise Workflows"],
-    "description": "Suite of production AI systems built at MGH Group to automate freight forwarding operations—handling logistics document extraction, shipment coordination, and operational decision workflows.",
+    "stack": ["LLMs", "Document AI", "Workflow Orchestration"],
+    "description": "Suite of production AI systems built at MGH Group to streamline freight forwarding operations—automating unstructured logistics document parsing, exception handling, and multi-step operational workflows.",
     "url": "",
-    "link_label": "MGH Group (Production)"
+    "link_label": "MGH Group · Production"
   },
   {
-    "title": "Enterprise RAG & Evaluation Pipelines",
-    "category": "Systems & AI",
+    "title": "RAG & Automated Evaluation Pipelines",
+    "category": "Applied AI",
     "year": "2025",
-    "stack": ["RAG", "Vector Stores", "Conversational AI"],
-    "description": "Designed and deployed PDF-based RAG systems, conversational chatbots, and automated resume evaluation pipelines from PoC to production alongside analytics, DMS, and IoT vehicle tracking platforms.",
+    "stack": ["RAG", "Vector Stores", "LLM Eval"],
+    "description": "Designed and deployed PDF-grounded RAG systems, conversational agents, and automated resume evaluation pipelines from PoC to production, alongside enterprise analytics, DMS, and IoT tracking platforms.",
     "url": "",
-    "link_label": "Leader Group (Production)"
+    "link_label": "Leader Group · Production"
   },
   {
     "title": "FlatHood — Affordable Housing Venture",
-    "category": "Startup",
+    "category": "Venture",
     "year": "2015–2017",
     "stack": ["0-to-1", "Angel Funded", "Operations"],
-    "description": "Co-founded and raised angel funding for a real-estate startup focused on affordable urban housing, scaling operations to 500+ homes across Delhi-NCR.",
+    "description": "Co-founded and raised angel funding for an affordable-housing startup in Delhi-NCR, owning product, technology, and operations while scaling to 500+ homes.",
     "url": "",
     "link_label": "Co-Founder & CEO"
-  },
-  {
-    "title": "Filmmaking & Visual Storytelling",
-    "category": "Filmmaking",
-    "year": "Archive",
-    "stack": ["Direction", "Narrative", "Film"],
-    "description": "Independent filmmaking work exploring visual storytelling, pacing, and human narrative. (Ready to add specific film titles, credits, and screening links.)",
-    "url": "",
-    "link_label": "Coming Soon — Details to be added"
-  },
-  {
-    "title": "Philosophy & First-Principles Writing",
-    "category": "Philosophy",
-    "year": "Ongoing",
-    "stack": ["Philosophy", "Systems Thinking", "Essays"],
-    "description": "Explorations in philosophy, epistemology, agency, and the intersection of technology with human meaning. (Ready to add specific essays, notes, and reading lists.)",
-    "url": "",
-    "link_label": "Coming Soon — Essays to be added"
   }
 ]
