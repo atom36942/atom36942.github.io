@@ -16,48 +16,24 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
 {{INLINE_CSS}}
   </style>
 </head>
 <body>
-  <div class="page-shell">
-    <aside class="chapter-rail" aria-label="Journey chapters">
-      <a href="#top" class="rail-name">Atur Agrawal</a>
-      <p class="rail-sub">Systems · AI · Film · Advaita</p>
-      <nav class="rail-nav">
-        {{RAIL_LINKS}}
-        <a href="#interests"><span class="rail-step">∞</span><span>Interests</span></a>
-      </nav>
-      <div class="rail-links">
-        <a href="mailto:atom36942@gmail.com">atom36942@gmail.com</a>
-        <a href="https://github.com/atom36942" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.youtube.com/@atur42" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://www.flickr.com/photos/aturagrawal/" target="_blank" rel="noopener">Flickr</a>
-        <a href="https://linkedin.com/in/aturagrawal" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </aside>
+  <main class="container">
+    {{HERO_SECTION}}
 
-    <main id="top" class="story-column">
-      <div class="mobile-header">
-        <a href="#top">Atur Agrawal</a>
-        <a href="mailto:atom36942@gmail.com" style="color: var(--accent);">atom36942@gmail.com</a>
-      </div>
-      <nav class="mobile-chapters" aria-label="Jump to chapter">
-        {{MOBILE_LINKS}}
-        <a href="#interests">Interests</a>
-      </nav>
+    <section class="cards-stack" aria-label="Journey from latest to earliest">
+      {{JOURNEY_CARDS}}
+      {{INTERESTS_CARD}}
+    </section>
 
-      {{ABOUT_SECTION}}
-      {{JOURNEY_SECTION}}
-      {{INTERESTS_SECTION}}
-
-      <footer class="site-footer">
-        <span>Atur Agrawal · Bengaluru</span>
-        <span>Updated 2026</span>
-      </footer>
-    </main>
-  </div>
+    <footer class="site-footer">
+      <span>Atur Agrawal · Bengaluru</span>
+      <span>Latest → Earliest</span>
+    </footer>
+  </main>
 </body>
 </html>

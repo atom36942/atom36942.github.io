@@ -1,0 +1,95 @@
+{
+  "name": "Atur Agrawal",
+  "heading": "Technical Architect",
+  "tagline": "Distributed Systems · Production AI · 0-to-1 Builder · Seeker",
+  "intro": "IIT-BHU engineer, former startup founder, filmmaker, and self-taught systems architect. I design backend and AI infrastructure, observe the world through a camera, and study Advaita Vedanta in the tradition of Sri Ramana Maharshi.",
+  "primary_links": [
+    { "label": "atom36942@gmail.com", "url": "mailto:atom36942@gmail.com" },
+    { "label": "GitHub", "url": "https://github.com/atom36942" },
+    { "label": "LinkedIn", "url": "https://linkedin.com/in/aturagrawal" }
+  ],
+  "sections": [
+    {
+      "id": "now",
+      "label": "Now",
+      "meta": "2026 · Exploring What's Next",
+      "title": "Exploring Research & Meaningful AI Problems",
+      "paragraphs": [
+        "Open to AI research and applied systems work—focusing on verifiable agentic infrastructure, reasoning over messy real-world workflows, and building technology that solves real human problems."
+      ],
+      "links": []
+    },
+    {
+      "id": "coding-ai",
+      "label": "Coding & AI",
+      "meta": "2025 – 2026 · Open Source & Systems",
+      "title": "electron & atom",
+      "paragraphs": [
+        "Built electron, a Postgres-first backend server in Rust designed for AI agents where JSON and SQL schemas, routes, and access rules are verified at startup—and atom, a config-driven FastAPI framework that cuts backend development time by ~50%."
+      ],
+      "links": [
+        { "label": "electron (Rust / Postgres)", "url": "https://github.com/atom36942/electron" },
+        { "label": "atom (Python / FastAPI)", "url": "https://github.com/atom36942/atom" }
+      ]
+    },
+    {
+      "id": "work",
+      "label": "Work Life",
+      "meta": "2017 – Present · Operations, Product & Tech",
+      "title": "Enterprise AI, Product & Scale",
+      "paragraphs": [
+        "Currently Deputy General Manager – Tech at MGH Group, building AI systems to automate freight forwarding operations. Previously shipped PDF RAG and evaluation pipelines at Leader Group, led enterprise delivery at KaptureCX, built internal tools at Anar, launched 0-to-1 monetization at Doubtnut (100%+ growth), and scaled ops/BI at Loconav and Magicpin."
+      ],
+      "links": []
+    },
+    {
+      "id": "startup",
+      "label": "Startup",
+      "meta": "2015 – 2017 · Delhi-NCR",
+      "title": "FlatHood — Co-Founder & CEO",
+      "paragraphs": [
+        "Founded and raised angel funding for an affordable urban housing startup. Owned product, technology, and operations end to end, scaling to 500+ homes in Delhi-NCR."
+      ],
+      "links": []
+    },
+    {
+      "id": "creative",
+      "label": "Creative Space",
+      "meta": "Visual Storytelling",
+      "title": "Filmmaking & Photography",
+      "paragraphs": [
+        "Independent filmmaking and photography—learning to observe light, pacing, composition, and quiet human moments."
+      ],
+      "links": [
+        { "label": "Filmmaking on YouTube", "url": "https://www.youtube.com/@atur42" },
+        { "label": "Photography on Flickr", "url": "https://www.flickr.com/photos/aturagrawal/" }
+      ]
+    },
+    {
+      "id": "college",
+      "label": "College",
+      "meta": "2009 – 2013 · Varanasi",
+      "title": "IIT-BHU — Electrical Engineering",
+      "paragraphs": [
+        "B.Tech in Electrical Engineering (2013 Batch). Built a foundation in first-principles engineering, systems thinking, and independent exploration."
+      ],
+      "links": []
+    },
+    {
+      "id": "schooling",
+      "label": "Schooling",
+      "meta": "Early Roots",
+      "title": "Foundations & Curiosity",
+      "paragraphs": [
+        "Where curiosity began—learning how to sit with a problem, question how things work, and figure things out independently."
+      ],
+      "links": []
+    }
+  ],
+  "interests": [
+    { "name": "Coding & Systems", "note": "Rust, Python, PostgreSQL, distributed architectures." },
+    { "name": "Artificial Intelligence", "note": "Verifiable agents, reasoning, real-world automation." },
+    { "name": "Startups & 0-to-1", "note": "Building from scratch and owning outcomes." },
+    { "name": "Advaita Vedanta & Ramana Maharshi", "note": "Self-inquiry ('Who am I?') and seeing without noise." }
+  ]
+}
