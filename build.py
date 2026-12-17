@@ -38,6 +38,16 @@ def render_about_card(about: dict) -> str:
         "    </div>"
         for it in about["interests"]
     )
+    motivation_html = ""
+    if about.get("motivation"):
+        m = about["motivation"]
+        motivation_html = (
+            '\n  <div class="about-motivation">\n'
+            f'    <div class="about-motivation-label">{escape(m["label"])}</div>\n'
+            f'    <p>{escape(m["text"])}</p>\n'
+            "  </div>"
+        )
+
     return (
         '<article id="about" class="card">\n'
         '  <div class="card-top">\n'
@@ -46,7 +56,8 @@ def render_about_card(about: dict) -> str:
         "  </div>\n"
         f'  <h2 class="card-title">{escape(about["title"])}</h2>\n'
         f'  <div class="card-body">\n    {paras}\n  </div>\n'
-        f'  <div class="interests-grid">\n    {cells}\n  </div>\n'
+        f'  <div class="interests-grid">\n    {cells}\n  </div>'
+        f"{motivation_html}\n"
         "</article>"
     )
 
@@ -87,7 +98,7 @@ def render_projects_card(projects: list[dict]) -> str:
 
 
 def render_cards(sections: list[dict], projects_card: str) -> str:
-    cards = []
+    cards = [projects_card]
     for s in sections:
         paras = "\n        ".join(f"<p>{escape(p)}</p>" for p in s["paragraphs"])
         links_html = ""
@@ -111,9 +122,6 @@ def render_cards(sections: list[dict], projects_card: str) -> str:
             f"{links_html}\n"
             "</article>"
         )
-        # Place Projects card right after "Now"
-        if s["id"] == "now":
-            cards.append(projects_card)
 
     return "\n\n      ".join(cards)
 

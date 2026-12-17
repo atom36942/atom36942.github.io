@@ -22,7 +22,11 @@
       { "name": "Science & Philosophy", "note": "First-principles physics, inquiry, and Advaita Vedanta." },
       { "name": "Inspirations", "note": "Nikola Tesla, Christopher Nolan, Schrödinger, Ramana Maharshi." },
       { "name": "Startups & 0-to-1", "note": "Building from scratch, shipping fast, and owning outcomes." }
-    ]
+    ],
+    "motivation": {
+      "label": "Now · Motivation Going Forward",
+      "text": "Looking to partner with high-conviction founders, CEOs, and AI research teams to architect agentic infrastructure, verifiable backend systems, and 0-to-1 AI products that solve real problems."
+    }
   },
   "projects": [
     {
@@ -48,16 +52,6 @@
     }
   ],
   "sections": [
-    {
-      "id": "now",
-      "label": "Now",
-      "meta": "2026 · Next Chapter",
-      "title": "Building & Researching Next-Generation AI Systems",
-      "paragraphs": [
-        "Looking to partner with high-conviction founders, CEOs, and AI research teams to architect agentic infrastructure, verifiable backend systems, and 0-to-1 AI products that solve real problems."
-      ],
-      "links": []
-    },
     {
       "id": "work",
       "label": "Work Life",

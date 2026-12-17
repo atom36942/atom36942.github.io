@@ -19,23 +19,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
 :root {
-  --bg: #faf9f6;
+  --bg: #f8f6f1;
   --surface: #ffffff;
-  --text: #18181b;
-  --muted: #52525b;
-  --border: #e4e4e7;
-  --accent: #1e40af;
+  --text: #141518;
+  --muted: #525660;
+  --border: #e6e2da;
+  --accent: #1d4ed8;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
   color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e1013;
-    --surface: #15181d;
-    --text: #eceef2;
-    --muted: #949ba6;
-    --border: #242932;
-    --accent: #7aa2f7;
+    --bg: #0b0d11;
+    --surface: #12161d;
+    --text: #edf0f5;
+    --muted: #98a1b0;
+    --border: #222834;
+    --accent: #81a8f8;
+    --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
   }
 }
 
@@ -53,8 +55,9 @@ html {
 body {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg);
+  background-image: radial-gradient(ellipse 90% 35% at 50% 0%, color-mix(in srgb, var(--accent) 5%, transparent), transparent);
   color: var(--text);
-  line-height: 1.65;
+  line-height: 1.68;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -149,8 +152,9 @@ a:hover {
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 22px 24px;
+  border-radius: 14px;
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
   transition: border-color 0.15s ease;
 }
 
@@ -290,6 +294,27 @@ a:hover {
   line-height: 1.5;
 }
 
+.about-motivation {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.about-motivation-label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.about-motivation p {
+  font-size: 0.96rem;
+  color: var(--text);
+}
+
 /* Toast Notification */
 .toast {
   position: fixed;
@@ -372,18 +397,11 @@ a:hover {
       <div class="interest-note">Building from scratch, shipping fast, and owning outcomes.</div>
     </div>
   </div>
-</article>
-      <article id="now" class="card">
-  <div class="card-top">
-    <span class="card-label">Now</span>
-    <span class="card-meta">2026 · Next Chapter</span>
-  </div>
-  <h2 class="card-title">Building &amp; Researching Next-Generation AI Systems</h2>
-  <div class="card-body">
-        <p>Looking to partner with high-conviction founders, CEOs, and AI research teams to architect agentic infrastructure, verifiable backend systems, and 0-to-1 AI products that solve real problems.</p>
+  <div class="about-motivation">
+    <div class="about-motivation-label">Now · Motivation Going Forward</div>
+    <p>Looking to partner with high-conviction founders, CEOs, and AI research teams to architect agentic infrastructure, verifiable backend systems, and 0-to-1 AI products that solve real problems.</p>
   </div>
 </article>
-
       <article id="projects" class="card">
   <div class="card-top">
     <span class="card-label">Projects</span>
