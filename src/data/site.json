@@ -105,8 +105,14 @@
       "label": "Startup — FlatHood",
       "meta": "2015 – 2017 · Delhi-NCR",
       "title": "FlatHood — Co-Founder & CEO",
-      "paragraphs": [
-        "Founded and raised angel funding for an affordable urban housing startup. Owned product, technology, and operations end to end, scaling to 500+ homes in Delhi-NCR."
+      "paragraphs": [],
+      "items": [
+        {
+          "company": "FlatHood",
+          "role": "Co-Founder & CEO",
+          "meta": "09/2015 – 08/2017 · Delhi-NCR",
+          "highlight": "Founded and raised angel funding for an affordable urban housing startup. Owned 0-to-1 product, technology, property acquisition, leasing, and sales—scaling to 500+ homes across Delhi-NCR."
+        }
       ],
       "links": [
         { "label": "FlatHood on Tracxn", "url": "https://tracxn.com/d/companies/flathood/__U-CZbx7qO73q4eLGJF9SQfjI9_J9NXCu3qWDtpds0AA" }

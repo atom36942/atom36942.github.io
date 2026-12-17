@@ -100,7 +100,11 @@ def render_projects_card(projects: list[dict]) -> str:
 def render_cards(sections: list[dict], projects_card: str) -> str:
     cards = [projects_card]
     for s in sections:
-        paras = "\n        ".join(f"<p>{escape(p)}</p>" for p in s.get("paragraphs", []))
+        body_html = ""
+        if s.get("paragraphs"):
+            paras = "\n        ".join(f"<p>{escape(p)}</p>" for p in s["paragraphs"])
+            body_html = f'\n    <div class="card-body">\n        {paras}\n    </div>'
+
         items_html = ""
         if s.get("items"):
             rows = []
@@ -114,7 +118,8 @@ def render_cards(sections: list[dict], projects_card: str) -> str:
                     f'  <p class="project-row-desc" style="margin-bottom: 0;">{escape(it["highlight"])}</p>\n'
                     "</div>"
                 )
-            items_html = f'\n    <div class="project-list" style="margin-top: 14px;">\n      {" ".join(rows)}\n    </div>'
+            top_gap = ' style="margin-top: 14px;"' if body_html else ""
+            items_html = f'\n    <div class="project-list"{top_gap}>\n      {" ".join(rows)}\n    </div>'
 
         links_html = ""
         if s.get("links"):
@@ -131,8 +136,8 @@ def render_cards(sections: list[dict], projects_card: str) -> str:
             f'  <div class="card-header">\n'
             f'    <h2 class="card-title">{escape(s["label"])}</h2>\n'
             f"  </div>\n"
-            f'  <div class="card-content">\n'
-            f'    <div class="card-body">\n        {paras}\n    </div>'
+            f'  <div class="card-content">'
+            f"{body_html}"
             f"{items_html}"
             f"{links_html}\n"
             "  </div>\n"
