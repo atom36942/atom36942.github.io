@@ -58,7 +58,9 @@ def render_cards(sections: list[dict]) -> str:
         links_html = ""
         if s.get("links"):
             anchors = " ".join(
-                f'<a href="{escape(l["url"])}" target="_blank" rel="noopener">{escape(l["label"])} ↗</a>'
+                f'<a href="{escape(l["url"])}"'
+                f'{"" if not l["url"].startswith("http") else " target=\"_blank\" rel=\"noopener\""}>'
+                f'{escape(l["label"])} ↗</a>'
                 for l in s["links"]
             )
             links_html = f'\n      <div class="card-links">{anchors}</div>'
@@ -97,6 +99,56 @@ def main() -> None:
     out_path = ROOT / "index.html"
     out_path.write_text(html, encoding="utf-8")
     print(f"Built {out_path} ({len(html)} bytes)")
+
+    build_electron_note(inline_css)
+
+
+def build_electron_note(inline_css: str) -> None:
+    notes_dir = ROOT / "notes"
+    notes_dir.mkdir(exist_ok=True)
+    note_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Why Electron — Atur Agrawal</title>
+  <meta name="description" content="Architecture note on Electron: a Postgres-first Rust backend server built for AI agents and minimal backend complexity.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+{inline_css}
+  </style>
+</head>
+<body>
+  <main class="container">
+    <p style="margin-bottom: 24px; font-size: 0.9rem;"><a href="../index.html">← Back to Atur Agrawal</a></p>
+    <article class="card">
+      <div class="card-top">
+        <span class="card-label">Architecture Note</span>
+        <span class="card-meta">Rust · PostgreSQL · AI Agents</span>
+      </div>
+      <h1 class="card-title" style="font-size: 1.8rem; margin-bottom: 16px;">Why Electron: One Postgres, One Server</h1>
+      <div class="card-body">
+        <p>Most modern backends fail AI agents and small teams for the same reason: business logic, schemas, permissions, caching, and routes are scattered across dozens of files and ad-hoc services. When an agent or engineer modifies one layer, another silently drifts.</p>
+        <p><strong>Electron</strong> explores a simpler first-principles model: <em>one Postgres database and one Rust server are the entire backend.</em></p>
+        <p>Out of the box, the server provides users, tokens, roles and permissions, CRUD/filtering/relations/grouping/import/export on any table, user messaging, API logging, and built-in inspection pages (<code>/page/api</code>, <code>/page/monitor</code>, and <code>electron pgweb</code>).</p>
+        <p>A project adds only its tables, access rules, and routes as declarative JSON and SQL files—checked at startup—and drops down to Rust code only where Postgres cannot do the work.</p>
+        <p>For AI agents, this turns backend development from open-ended boilerplate generation into a constrained, verifiable surface: fewer moving parts, deterministic startup checks, and clear conventions documented via <code>electron guide</code> and <code>AGENTS.md</code>.</p>
+      </div>
+      <div class="card-links">
+        <a href="https://github.com/atom36942/electron" target="_blank" rel="noopener">View Electron on GitHub ↗</a>
+        <a href="../index.html">← Back</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
+"""
+    out = notes_dir / "electron.html"
+    out.write_text(note_html, encoding="utf-8")
+    print(f"Built {out} ({len(note_html)} bytes)")
 
 
 if __name__ == "__main__":

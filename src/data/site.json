@@ -28,10 +28,10 @@
     {
       "id": "now",
       "label": "Now",
-      "meta": "2026 · Exploring What's Next",
-      "title": "Exploring Research & Meaningful AI Problems",
+      "meta": "2026 · Next Chapter",
+      "title": "Building & Researching Next-Generation AI Systems",
       "paragraphs": [
-        "Open to AI research and applied systems work—focusing on verifiable agentic infrastructure, reasoning over messy real-world workflows, and building technology that solves real problems."
+        "Looking to partner with high-conviction founders, CEOs, and AI research teams to architect agentic infrastructure, verifiable backend systems, and 0-to-1 AI products that solve real-world bottlenecks."
       ],
       "links": []
     },
@@ -41,20 +41,22 @@
       "meta": "2025 – 2026 · Open Source & Systems",
       "title": "electron & atom",
       "paragraphs": [
-        "Built electron, a Postgres-first backend server in Rust designed for AI agents where JSON and SQL schemas, routes, and access rules are verified at startup—and atom, a config-driven FastAPI framework that cuts backend development time by ~50%."
+        "Created electron (v1.3.0)—a Postgres-first backend server in Rust where one database and one server are the entire backend, with tables, routes, and access rules defined in JSON and SQL files and verified at startup—and atom, a config-driven FastAPI framework that cuts backend development time by ~50%."
       ],
       "links": [
-        { "label": "electron (Rust / Postgres)", "url": "https://github.com/atom36942/electron" },
-        { "label": "atom (Python / FastAPI)", "url": "https://github.com/atom36942/atom" }
+        { "label": "Architecture Note: Why Electron", "url": "notes/electron.html" },
+        { "label": "electron (GitHub)", "url": "https://github.com/atom36942/electron" },
+        { "label": "atom (GitHub)", "url": "https://github.com/atom36942/atom" }
       ]
     },
     {
       "id": "work",
       "label": "Work Life",
-      "meta": "2017 – Present · Operations, Product & Tech",
+      "meta": "2017 – Present · 100+ Team Scale & Enterprise AI",
       "title": "Enterprise AI, Product & Scale",
       "paragraphs": [
-        "Currently Deputy General Manager – Tech at MGH Group, building AI systems to automate freight forwarding operations. Previously shipped PDF RAG and evaluation pipelines at Leader Group, led enterprise delivery at KaptureCX, built internal tools at Anar, launched 0-to-1 monetization at Doubtnut (100%+ growth), and scaled ops/BI at Loconav and Magicpin."
+        "Currently Deputy General Manager – Tech at MGH Group, building and deploying production AI systems from scratch to automate freight forwarding and logistics workflows. Previously shipped PDF RAG and automated evaluation pipelines at Leader Group, and led enterprise delivery for Onida, Philips, and Bajaj at KaptureCX.",
+        "Earlier, built internal operational tools at Anar, launched 0-to-1 monetization and video products at Doubtnut (100%+ engagement growth), and scaled ops and BI across $50M+ funded startups Loconav and Magicpin (lifting partner NPS to 50+)—coordinating cross-functional teams of 100+ engineers, product, and operations."
       ],
       "links": []
     },
