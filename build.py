@@ -52,7 +52,6 @@ def render_about_card(about: dict) -> str:
         '<article id="about" class="card">\n'
         '  <div class="card-top">\n'
         f'    <h2 class="card-title">{escape(about["label"])}</h2>\n'
-        f'    <span class="card-meta">{escape(about["meta"])}</span>\n'
         "  </div>\n"
         f'  <div class="card-body">\n    {paras}\n  </div>\n'
         f'  <div class="interests-grid">\n    {cells}\n  </div>'
@@ -85,7 +84,6 @@ def render_projects_card(projects: list[dict]) -> str:
         '<article id="projects" class="card">\n'
         '  <div class="card-top">\n'
         '    <h2 class="card-title">Projects</h2>\n'
-        f'    <span class="card-meta">{len(projects)} Projects</span>\n'
         "  </div>\n"
         f'  <div class="project-list">\n    {" ".join(rows)}\n  </div>\n'
         '  <div class="card-links">\n'
@@ -113,7 +111,6 @@ def render_cards(sections: list[dict], projects_card: str) -> str:
             f'<article id="{escape(s["id"])}" class="card">\n'
             f'  <div class="card-top">\n'
             f'    <h2 class="card-title">{escape(s["label"])}</h2>\n'
-            f'    <span class="card-meta">{escape(s["meta"])}</span>\n'
             f"  </div>\n"
             f'  <div class="card-body">\n        {paras}\n  </div>'
             f"{links_html}\n"
@@ -137,7 +134,6 @@ def build_projects_page(data: dict, inline_css: str) -> None:
             f'<article id="{escape(p["id"])}" class="card">\n'
             '  <div class="card-top">\n'
             f'    <h2 class="card-title">{escape(p["title"])}</h2>\n'
-            f'    <span class="card-meta">{escape(p["meta"])}</span>\n'
             "  </div>\n"
             f'  <div class="card-body"><p>{escape(p["summary"])}</p></div>'
             f"{links_html}\n"
@@ -201,7 +197,6 @@ def build_electron_note(inline_css: str) -> None:
     <article class="card">
       <div class="card-top">
         <h1 class="card-title" style="font-size: 1.65rem;">Why Electron: One Postgres, One Server</h1>
-        <span class="card-meta">Rust · PostgreSQL</span>
       </div>
       <div class="card-body">
         <p>Most modern backends fail AI agents and small teams for the same reason: business logic, schemas, permissions, caching, and routes are scattered across dozens of files and ad-hoc services. When an agent or engineer modifies one layer, another silently drifts.</p>
