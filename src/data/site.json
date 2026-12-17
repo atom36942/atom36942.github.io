@@ -147,29 +147,33 @@
       "links": []
     },
     {
-      "id": "college",
-      "label": "College",
-      "meta": "2009 – 2013 · Varanasi",
-      "title": "IIT-BHU — Electrical Engineering",
-      "paragraphs": [
-        "Completed my B.Tech in Electrical Engineering from IIT-BHU. It gave me a strong grounding in engineering fundamentals and how to break down complex problems."
+      "id": "education",
+      "label": "Education",
+      "meta": "IIT-BHU & Schooling",
+      "title": "Education",
+      "paragraphs": [],
+      "items": [
+        {
+          "company": "IIT-BHU",
+          "role": "B.Tech, Electrical Engineering",
+          "meta": "2009 – 2013 · Varanasi",
+          "highlight": "Completed my B.Tech in Electrical Engineering from IIT-BHU. It gave me a strong grounding in engineering fundamentals and how to break down complex problems.",
+          "links": [
+            { "label": "IIT-BHU", "url": "https://www.iitbhu.ac.in" }
+          ]
+        },
+        {
+          "company": "Schooling",
+          "role": "High School & Early School",
+          "meta": "New Delhi & Muzaffarpur",
+          "highlight": "Completed high school at Sanskriti School, Chanakyapuri (New Delhi) and early schooling at North Point Children's School, Muzaffarpur (Bihar).",
+          "links": [
+            { "label": "Sanskriti School, Delhi", "url": "https://sanskritischool.edu.in/" },
+            { "label": "North Point Children's School, Muzaffarpur", "url": "https://npchildrensschool.com/" }
+          ]
+        }
       ],
-      "links": [
-        { "label": "IIT-BHU", "url": "https://www.iitbhu.ac.in" }
-      ]
-    },
-    {
-      "id": "schooling",
-      "label": "Schooling",
-      "meta": "Early School & High School",
-      "title": "School Days",
-      "paragraphs": [
-        "Completed my early schooling at North Point Children's School, Muzaffarpur (Bihar) and high school at Sanskriti School, Chanakyapuri (New Delhi) before heading to IIT-BHU."
-      ],
-      "links": [
-        { "label": "Sanskriti School, Delhi", "url": "https://sanskritischool.edu.in/" },
-        { "label": "North Point Children's School, Muzaffarpur", "url": "https://npchildrensschool.com/" }
-      ]
+      "links": []
     }
   ]
 }
