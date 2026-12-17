@@ -100,7 +100,22 @@ def render_projects_card(projects: list[dict]) -> str:
 def render_cards(sections: list[dict], projects_card: str) -> str:
     cards = [projects_card]
     for s in sections:
-        paras = "\n        ".join(f"<p>{escape(p)}</p>" for p in s["paragraphs"])
+        paras = "\n        ".join(f"<p>{escape(p)}</p>" for p in s.get("paragraphs", []))
+        items_html = ""
+        if s.get("items"):
+            rows = []
+            for it in s["items"]:
+                rows.append(
+                    '<div class="project-row">\n'
+                    '  <div class="project-row-head">\n'
+                    f'    <span class="project-row-title">{escape(it["company"])} · <span style="font-weight: 400; color: var(--muted);">{escape(it["role"])}</span></span>\n'
+                    f'    <span class="project-row-meta">{escape(it["meta"])}</span>\n'
+                    "  </div>\n"
+                    f'  <p class="project-row-desc" style="margin-bottom: 0;">{escape(it["highlight"])}</p>\n'
+                    "</div>"
+                )
+            items_html = f'\n    <div class="project-list" style="margin-top: 14px;">\n      {" ".join(rows)}\n    </div>'
+
         links_html = ""
         if s.get("links"):
             anchors = " ".join(
@@ -118,6 +133,7 @@ def render_cards(sections: list[dict], projects_card: str) -> str:
             f"  </div>\n"
             f'  <div class="card-content">\n'
             f'    <div class="card-body">\n        {paras}\n    </div>'
+            f"{items_html}"
             f"{links_html}\n"
             "  </div>\n"
             "</article>"

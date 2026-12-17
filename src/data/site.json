@@ -58,8 +58,45 @@
       "meta": "2017 – Present",
       "title": "Enterprise AI & Product",
       "paragraphs": [
-        "Currently Deputy General Manager – Tech at MGH Group, building AI systems to automate freight forwarding operations. Previously built RAG and evaluation pipelines at Leader Group, and led enterprise delivery for Onida, Philips, and Bajaj at KaptureCX.",
-        "Earlier, built internal tools at Anar, launched monetization and video features at Doubtnut (100%+ engagement growth), and scaled ops and BI at Loconav and Magicpin (50+ NPS)."
+        "10+ years across startups and enterprise technology—leading cross-functional teams of 100+ engineers, product, and operations."
+      ],
+      "items": [
+        {
+          "company": "MGH Group",
+          "role": "Deputy General Manager – Tech",
+          "meta": "03/2026 – Present · Bengaluru",
+          "highlight": "Built and deployed production AI and LLM automation systems to streamline freight forwarding and logistics workflows."
+        },
+        {
+          "company": "Leader Group",
+          "role": "Senior Technical Product Manager",
+          "meta": "04/2025 – 02/2026 · Bengaluru",
+          "highlight": "Shipped PDF-based RAG systems, chatbots, and automated evaluation pipelines alongside analytics, DMS, and IoT tracking platforms."
+        },
+        {
+          "company": "KaptureCX",
+          "role": "Senior Technical Product Manager",
+          "meta": "07/2023 – 06/2024 · Bengaluru",
+          "highlight": "Led enterprise product delivery for consumer durables clients including Onida, Philips, and Bajaj."
+        },
+        {
+          "company": "Anar",
+          "role": "Technical Product Manager",
+          "meta": "07/2021 – 07/2022 · Remote",
+          "highlight": "Built internal tools, monetization features, and dashboards (Retool, JS, REST APIs, SQL) and managed engineering delivery."
+        },
+        {
+          "company": "Doubtnut",
+          "role": "Product Manager",
+          "meta": "11/2019 – 08/2020 · Gurgaon",
+          "highlight": "Launched 0-to-1 video/community features and the platform's first monetization engine, driving 100%+ engagement growth."
+        },
+        {
+          "company": "Loconav & Magicpin",
+          "role": "General Manager / Senior Manager",
+          "meta": "11/2017 – 09/2019 · Gurgaon",
+          "highlight": "Scaled operations and built BI/data workflows from scratch across two $50M+ funded startups, lifting partner NPS to 50+."
+        }
       ],
       "links": []
     },
