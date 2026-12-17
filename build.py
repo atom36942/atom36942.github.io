@@ -86,9 +86,9 @@ def render_projects_card(projects: list[dict]) -> str:
         '<article id="projects" class="card">\n'
         '  <div class="card-top">\n'
         '    <span class="card-label">Projects</span>\n'
-        f'    <span class="card-meta">{len(projects)} Open-Source &amp; Applied Builds</span>\n'
+        f'    <span class="card-meta">{len(projects)} Projects</span>\n'
         "  </div>\n"
-        '  <h2 class="card-title">Selected Systems &amp; AI Builds</h2>\n'
+        '  <h2 class="card-title">Selected Projects</h2>\n'
         f'  <div class="project-list">\n    {" ".join(rows)}\n  </div>\n'
         '  <div class="card-links">\n'
         '    <a href="projects.html">View all projects →</a>\n'
@@ -164,10 +164,9 @@ def build_projects_page(data: dict, inline_css: str) -> None:
 </head>
 <body>
   <main class="container">
-    <p style="margin-bottom: 24px; font-size: 0.9rem;"><a href="index.html">← Back to {escape(data["name"])}</a></p>
+    <p style="margin-bottom: 24px; font-size: 0.9rem;"><a href="index.html">← Back</a></p>
     <header class="hero" style="margin-bottom: 28px;">
       <h1 class="hero-name" style="font-size: clamp(2rem, 5vw, 2.6rem);">Projects</h1>
-      <p class="hero-tagline">Open-Source Systems, AI Infrastructure &amp; Experiments</p>
     </header>
     <section class="cards-stack" aria-label="All projects">
       {"".join(cards)}
@@ -201,7 +200,7 @@ def build_electron_note(inline_css: str) -> None:
 </head>
 <body>
   <main class="container">
-    <p style="margin-bottom: 24px; font-size: 0.9rem;"><a href="../index.html">← Back to Atur Agrawal</a></p>
+    <p style="margin-bottom: 24px; font-size: 0.9rem;"><a href="../index.html">← Back</a></p>
     <article class="card">
       <div class="card-top">
         <span class="card-label">Architecture Note</span>
