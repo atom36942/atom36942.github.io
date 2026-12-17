@@ -97,7 +97,8 @@ a:hover {
   font-size: 0.88rem;
 }
 
-.hero-links a {
+.hero-links a,
+.hero-links button {
   display: inline-flex;
   align-items: center;
   padding: 8px 15px;
@@ -105,7 +106,10 @@ a:hover {
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
+  font-family: inherit;
+  font-size: inherit;
   font-weight: 500;
+  cursor: pointer;
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
@@ -115,7 +119,8 @@ a:hover {
   color: #ffffff;
 }
 
-.hero-links a:hover {
+.hero-links a:hover,
+.hero-links button:hover {
   border-color: var(--accent);
   text-decoration: none;
 }
@@ -196,12 +201,14 @@ a:hover {
   font-weight: 500;
 }
 
-/* Interests Grid inside its Card */
+/* Interests Grid inside About Card */
 .interests-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 14px 20px;
-  margin-top: 4px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
 }
 
 .interest-name {

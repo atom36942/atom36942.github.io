@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <title>Atur Agrawal — Technical Architect</title>
-  <meta name="description" content="IIT-BHU engineer, former startup founder, filmmaker, and self-taught systems architect. I design backend and AI infrastructure, observe the world through a camera, and study Advaita Vedanta in the tradition of Sri Ramana Maharshi.">
+  <meta name="description" content="Technical architect focused on designing scalable systems from first principles, with emphasis on clarity, reusable architecture, and long-term product reliability. Creator of open-source projects including atom and electron — built to reduce development time while keeping systems production-grade.">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Atur Agrawal — Technical Architect">
-  <meta property="og:description" content="IIT-BHU engineer, former startup founder, filmmaker, and self-taught systems architect. I design backend and AI infrastructure, observe the world through a camera, and study Advaita Vedanta in the tradition of Sri Ramana Maharshi.">
+  <meta property="og:description" content="Technical architect focused on designing scalable systems from first principles, with emphasis on clarity, reusable architecture, and long-term product reliability. Creator of open-source projects including atom and electron — built to reduce development time while keeping systems production-grade.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Atur Agrawal — Technical Architect">
-  <meta name="twitter:description" content="IIT-BHU engineer, former startup founder, filmmaker, and self-taught systems architect. I design backend and AI infrastructure, observe the world through a camera, and study Advaita Vedanta in the tradition of Sri Ramana Maharshi.">
+  <meta name="twitter:description" content="Technical architect focused on designing scalable systems from first principles, with emphasis on clarity, reusable architecture, and long-term product reliability. Creator of open-source projects including atom and electron — built to reduce development time while keeping systems production-grade.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -117,7 +117,8 @@ a:hover {
   font-size: 0.88rem;
 }
 
-.hero-links a {
+.hero-links a,
+.hero-links button {
   display: inline-flex;
   align-items: center;
   padding: 8px 15px;
@@ -125,7 +126,10 @@ a:hover {
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
+  font-family: inherit;
+  font-size: inherit;
   font-weight: 500;
+  cursor: pointer;
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
@@ -135,7 +139,8 @@ a:hover {
   color: #ffffff;
 }
 
-.hero-links a:hover {
+.hero-links a:hover,
+.hero-links button:hover {
   border-color: var(--accent);
   text-decoration: none;
 }
@@ -216,12 +221,14 @@ a:hover {
   font-weight: 500;
 }
 
-/* Interests Grid inside its Card */
+/* Interests Grid inside About Card */
 .interests-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 14px 20px;
-  margin-top: 4px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
 }
 
 .interest-name {
@@ -269,15 +276,42 @@ a:hover {
   <h1 class="hero-name">Atur Agrawal</h1>
   <div class="hero-heading">Technical Architect</div>
   <p class="hero-tagline">Distributed Systems · Production AI · 0-to-1 Builder · Seeker</p>
-  <p class="hero-intro">IIT-BHU engineer, former startup founder, filmmaker, and self-taught systems architect. I design backend and AI infrastructure, observe the world through a camera, and study Advaita Vedanta in the tradition of Sri Ramana Maharshi.</p>
   <div class="hero-links">
-      <a href="mailto:atom36942@gmail.com" class="btn-email">Email</a>
-      <a href="https://github.com/atom36942" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/aturagrawal" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:atom36942@gmail.com" class="btn-email">Email</a> <button type="button" id="copy-email-btn" data-email="atom36942@gmail.com">Copy Email</button> <a href="https://github.com/atom36942" target="_blank" rel="noopener">GitHub</a> <a href="https://linkedin.com/in/aturagrawal" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </header>
 
-    <section class="cards-stack" aria-label="Journey from latest to earliest">
+    <section class="cards-stack" aria-label="About, interests, and journey">
+      <article id="about" class="card">
+  <div class="card-top">
+    <span class="card-label">About &amp; Interests</span>
+    <span class="card-meta">First Principles · Non-Duality</span>
+  </div>
+  <h2 class="card-title">Systems, Science &amp; Non-Dual Inquiry</h2>
+  <div class="card-body">
+    <p>Technical architect focused on designing scalable systems from first principles, with emphasis on clarity, reusable architecture, and long-term product reliability. Creator of open-source projects including atom and electron — built to reduce development time while keeping systems production-grade.</p>
+    <p>Curious across technology, AI, science, philosophy, and spirituality. Inspired by the works of Nikola Tesla, Christopher Nolan, Schrödinger, and Ramana Maharshi.</p>
+    <p>My core view is that reality is non-dual — not something to be found, but something that simply is.</p>
+  </div>
+  <div class="interests-grid">
+    <div>
+      <div class="interest-name">Technology &amp; AI</div>
+      <div class="interest-note">Scalable systems, verifiable agents, Postgres-first backends.</div>
+    </div>
+    <div>
+      <div class="interest-name">Science &amp; Philosophy</div>
+      <div class="interest-note">First-principles physics, inquiry, and Advaita Vedanta.</div>
+    </div>
+    <div>
+      <div class="interest-name">Inspirations</div>
+      <div class="interest-note">Nikola Tesla, Christopher Nolan, Schrödinger, Ramana Maharshi.</div>
+    </div>
+    <div>
+      <div class="interest-name">Startups &amp; 0-to-1</div>
+      <div class="interest-note">Building from scratch, shipping fast, and owning outcomes.</div>
+    </div>
+  </div>
+</article>
       <article id="now" class="card">
   <div class="card-top">
     <span class="card-label">Now</span>
@@ -356,31 +390,6 @@ a:hover {
         <p>Completed my early schooling and high school before heading to IIT-BHU—developing an early curiosity for math, science, and how things work.</p>
   </div>
 </article>
-      <article id="interests" class="card">
-  <div class="card-top">
-    <span class="card-label">Interests</span>
-    <span class="card-meta">Inner Compass</span>
-  </div>
-  <h2 class="card-title">What Draws Me</h2>
-  <div class="interests-grid">
-        <div>
-          <div class="interest-name">Coding &amp; Systems</div>
-          <div class="interest-note">Rust, Python, PostgreSQL, distributed architectures.</div>
-        </div>
-        <div>
-          <div class="interest-name">Artificial Intelligence</div>
-          <div class="interest-note">Verifiable agents, reasoning, real-world automation.</div>
-        </div>
-        <div>
-          <div class="interest-name">Startups &amp; 0-to-1</div>
-          <div class="interest-note">Building from scratch and owning outcomes.</div>
-        </div>
-        <div>
-          <div class="interest-name">Advaita Vedanta &amp; Ramana Maharshi</div>
-          <div class="interest-note">Self-inquiry (&#x27;Who am I?&#x27;) and seeing without noise.</div>
-        </div>
-  </div>
-</article>
     </section>
 
     <footer class="site-footer">
@@ -388,5 +397,21 @@ a:hover {
       <span>Latest → Earliest</span>
     </footer>
   </main>
+
+  <script>
+    const copyBtn = document.getElementById('copy-email-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const addr = copyBtn.dataset.email;
+        try {
+          await navigator.clipboard.writeText(addr);
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => { copyBtn.textContent = 'Copy Email'; }, 1800);
+        } catch {
+          window.location.href = 'mailto:' + addr;
+        }
+      });
+    }
+  </script>
 </body>
 </html>

@@ -2,12 +2,28 @@
   "name": "Atur Agrawal",
   "heading": "Technical Architect",
   "tagline": "Distributed Systems · Production AI · 0-to-1 Builder · Seeker",
-  "intro": "IIT-BHU engineer, former startup founder, filmmaker, and self-taught systems architect. I design backend and AI infrastructure, observe the world through a camera, and study Advaita Vedanta in the tradition of Sri Ramana Maharshi.",
+  "email": "atom36942@gmail.com",
   "primary_links": [
     { "label": "Email", "url": "mailto:atom36942@gmail.com" },
     { "label": "GitHub", "url": "https://github.com/atom36942" },
     { "label": "LinkedIn", "url": "https://linkedin.com/in/aturagrawal" }
   ],
+  "about_card": {
+    "label": "About & Interests",
+    "meta": "First Principles · Non-Duality",
+    "title": "Systems, Science & Non-Dual Inquiry",
+    "paragraphs": [
+      "Technical architect focused on designing scalable systems from first principles, with emphasis on clarity, reusable architecture, and long-term product reliability. Creator of open-source projects including atom and electron — built to reduce development time while keeping systems production-grade.",
+      "Curious across technology, AI, science, philosophy, and spirituality. Inspired by the works of Nikola Tesla, Christopher Nolan, Schrödinger, and Ramana Maharshi.",
+      "My core view is that reality is non-dual — not something to be found, but something that simply is."
+    ],
+    "interests": [
+      { "name": "Technology & AI", "note": "Scalable systems, verifiable agents, Postgres-first backends." },
+      { "name": "Science & Philosophy", "note": "First-principles physics, inquiry, and Advaita Vedanta." },
+      { "name": "Inspirations", "note": "Nikola Tesla, Christopher Nolan, Schrödinger, Ramana Maharshi." },
+      { "name": "Startups & 0-to-1", "note": "Building from scratch, shipping fast, and owning outcomes." }
+    ]
+  },
   "sections": [
     {
       "id": "now",
@@ -85,11 +101,5 @@
       ],
       "links": []
     }
-  ],
-  "interests": [
-    { "name": "Coding & Systems", "note": "Rust, Python, PostgreSQL, distributed architectures." },
-    { "name": "Artificial Intelligence", "note": "Verifiable agents, reasoning, real-world automation." },
-    { "name": "Startups & 0-to-1", "note": "Building from scratch and owning outcomes." },
-    { "name": "Advaita Vedanta & Ramana Maharshi", "note": "Self-inquiry ('Who am I?') and seeing without noise." }
   ]
 }

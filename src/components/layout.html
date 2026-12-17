@@ -25,9 +25,9 @@
   <main class="container">
     {{HERO_SECTION}}
 
-    <section class="cards-stack" aria-label="Journey from latest to earliest">
+    <section class="cards-stack" aria-label="About, interests, and journey">
+      {{ABOUT_CARD}}
       {{JOURNEY_CARDS}}
-      {{INTERESTS_CARD}}
     </section>
 
     <footer class="site-footer">
@@ -35,5 +35,21 @@
       <span>Latest → Earliest</span>
     </footer>
   </main>
+
+  <script>
+    const copyBtn = document.getElementById('copy-email-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const addr = copyBtn.dataset.email;
+        try {
+          await navigator.clipboard.writeText(addr);
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => { copyBtn.textContent = 'Copy Email'; }, 1800);
+        } catch {
+          window.location.href = 'mailto:' + addr;
+        }
+      });
+    }
+  </script>
 </body>
 </html>
