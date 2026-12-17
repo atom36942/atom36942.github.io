@@ -113,21 +113,10 @@ a:hover {
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
-.hero-links a.btn-email {
-  background: #1d4ed8;
-  border-color: #1d4ed8;
-  color: #ffffff;
-}
-
 .hero-links a:hover,
 .hero-links button:hover {
   border-color: var(--accent);
   text-decoration: none;
-}
-
-.hero-links a.btn-email:hover {
-  background: #1e40af;
-  border-color: #1e40af;
 }
 
 /* Vertical Card Stack */
@@ -152,17 +141,22 @@ a:hover {
 .card-top {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 12px;
-  margin-bottom: 6px;
+  margin-bottom: 10px;
 }
 
 .card-label {
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.74rem;
+  font-size: 0.8rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent);
+  letter-spacing: 0.07em;
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  padding: 3px 10px;
+  border-radius: 6px;
 }
 
 .card-meta {
@@ -224,12 +218,27 @@ a:hover {
   line-height: 1.5;
 }
 
-.site-footer {
-  margin-top: 44px;
-  font-size: 0.82rem;
-  color: var(--muted);
-  display: flex;
-  justify-content: space-between;
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.86rem;
+  font-weight: 500;
+  padding: 9px 18px;
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 50;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 @media (max-width: 600px) {

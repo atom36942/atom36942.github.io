@@ -13,10 +13,7 @@ def render_hero(data: dict) -> str:
     for lnk in data["primary_links"]:
         if lnk["url"].startswith("mailto:"):
             buttons.append(
-                f'<a href="{escape(lnk["url"])}" class="btn-email">{escape(lnk["label"])}</a>'
-            )
-            buttons.append(
-                f'<button type="button" id="copy-email-btn" data-email="{escape(data["email"])}">Copy Email</button>'
+                f'<button type="button" id="email-btn" data-email="{escape(data["email"])}">{escape(lnk["label"])}</button>'
             )
         else:
             buttons.append(

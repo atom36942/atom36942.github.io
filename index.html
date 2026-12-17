@@ -133,21 +133,10 @@ a:hover {
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
-.hero-links a.btn-email {
-  background: #1d4ed8;
-  border-color: #1d4ed8;
-  color: #ffffff;
-}
-
 .hero-links a:hover,
 .hero-links button:hover {
   border-color: var(--accent);
   text-decoration: none;
-}
-
-.hero-links a.btn-email:hover {
-  background: #1e40af;
-  border-color: #1e40af;
 }
 
 /* Vertical Card Stack */
@@ -172,17 +161,22 @@ a:hover {
 .card-top {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 12px;
-  margin-bottom: 6px;
+  margin-bottom: 10px;
 }
 
 .card-label {
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.74rem;
+  font-size: 0.8rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent);
+  letter-spacing: 0.07em;
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  padding: 3px 10px;
+  border-radius: 6px;
 }
 
 .card-meta {
@@ -244,12 +238,27 @@ a:hover {
   line-height: 1.5;
 }
 
-.site-footer {
-  margin-top: 44px;
-  font-size: 0.82rem;
-  color: var(--muted);
-  display: flex;
-  justify-content: space-between;
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.86rem;
+  font-weight: 500;
+  padding: 9px 18px;
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 50;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 @media (max-width: 600px) {
@@ -275,9 +284,9 @@ a:hover {
     <header class="hero">
   <h1 class="hero-name">Atur Agrawal</h1>
   <div class="hero-heading">Technical Architect</div>
-  <p class="hero-tagline">Distributed Systems · Production AI · 0-to-1 Builder · Seeker</p>
+  <p class="hero-tagline">System Architect · Using technology to solve real business &amp; human problems</p>
   <div class="hero-links">
-      <a href="mailto:atom36942@gmail.com" class="btn-email">Email</a> <button type="button" id="copy-email-btn" data-email="atom36942@gmail.com">Copy Email</button> <a href="https://github.com/atom36942" target="_blank" rel="noopener">GitHub</a> <a href="https://linkedin.com/in/aturagrawal" target="_blank" rel="noopener">LinkedIn</a>
+      <button type="button" id="email-btn" data-email="atom36942@gmail.com">Email</button> <a href="https://github.com/atom36942" target="_blank" rel="noopener">GitHub</a> <a href="https://linkedin.com/in/aturagrawal" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </header>
 
@@ -376,7 +385,7 @@ a:hover {
   </div>
   <h2 class="card-title">IIT-BHU — Electrical Engineering</h2>
   <div class="card-body">
-        <p>B.Tech in Electrical Engineering (2013 Batch). Built a foundation in first-principles engineering, systems thinking, and independent exploration.</p>
+        <p>Completed my B.Tech in Electrical Engineering from IIT-BHU. It gave me a strong grounding in engineering fundamentals and how to break down complex problems.</p>
   </div>
 </article>
 
@@ -391,25 +400,32 @@ a:hover {
   </div>
 </article>
     </section>
-
-    <footer class="site-footer">
-      <span>Atur Agrawal · Bengaluru</span>
-      <span>Latest → Earliest</span>
-    </footer>
   </main>
 
+  <div id="toast" class="toast" role="status" aria-live="polite">Email copied</div>
+
   <script>
-    const copyBtn = document.getElementById('copy-email-btn');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', async () => {
-        const addr = copyBtn.dataset.email;
+    const emailBtn = document.getElementById('email-btn');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    if (emailBtn && toast) {
+      emailBtn.addEventListener('click', async () => {
+        const addr = emailBtn.dataset.email;
         try {
           await navigator.clipboard.writeText(addr);
-          copyBtn.textContent = 'Copied!';
-          setTimeout(() => { copyBtn.textContent = 'Copy Email'; }, 1800);
         } catch {
-          window.location.href = 'mailto:' + addr;
+          const ta = document.createElement('textarea');
+          ta.value = addr;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
         }
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
       });
     }
   </script>
