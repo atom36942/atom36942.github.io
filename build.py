@@ -15,6 +15,10 @@ def render_hero(data: dict) -> str:
             buttons.append(
                 f'<button type="button" id="email-btn" data-email="{escape(data["email"])}">{escape(lnk["label"])}</button>'
             )
+        elif lnk.get("download"):
+            buttons.append(
+                f'<a href="{escape(lnk["url"])}" download>{escape(lnk["label"])} ↓</a>'
+            )
         else:
             buttons.append(
                 f'<a href="{escape(lnk["url"])}" target="_blank" rel="noopener">{escape(lnk["label"])}</a>'

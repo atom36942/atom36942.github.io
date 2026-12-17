@@ -5,6 +5,7 @@
   "email": "atom36942@gmail.com",
   "primary_links": [
     { "label": "Email", "url": "mailto:atom36942@gmail.com" },
+    { "label": "Resume", "url": "assets/Atur_Agrawal_Resume.pdf", "download": true },
     { "label": "GitHub", "url": "https://github.com/atom36942" },
     { "label": "LinkedIn", "url": "https://linkedin.com/in/aturagrawal" }
   ],
