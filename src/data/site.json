@@ -129,7 +129,7 @@
           "company": "Filmmaking",
           "role": "",
           "meta": "",
-          "highlight": "Independent films and visual storytelling—exploring pacing, atmosphere, and human narrative.",
+          "highlight": "Making short films and experimenting with storytelling just for the joy of it.",
           "links": [
             { "label": "YouTube", "url": "https://www.youtube.com/@atur42" }
           ]
@@ -138,7 +138,7 @@
           "company": "Photography",
           "role": "",
           "meta": "",
-          "highlight": "Capturing light, composition, and quiet everyday moments.",
+          "highlight": "Clicking photos whenever something catches my eye—light, places, and everyday moments.",
           "links": [
             { "label": "Flickr", "url": "https://www.flickr.com/photos/aturagrawal/" }
           ]
@@ -154,7 +154,9 @@
       "paragraphs": [
         "Completed my B.Tech in Electrical Engineering from IIT-BHU. It gave me a strong grounding in engineering fundamentals and how to break down complex problems."
       ],
-      "links": []
+      "links": [
+        { "label": "IIT-BHU", "url": "https://www.iitbhu.ac.in" }
+      ]
     },
     {
       "id": "schooling",
