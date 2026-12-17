@@ -109,13 +109,21 @@ def render_cards(sections: list[dict], projects_card: str) -> str:
         if s.get("items"):
             rows = []
             for it in s["items"]:
+                item_links = ""
+                if it.get("links"):
+                    it_anchors = " ".join(
+                        f'<a href="{escape(l["url"])}" target="_blank" rel="noopener">{escape(l["label"])} ↗</a>'
+                        for l in it["links"]
+                    )
+                    item_links = f'\n  <div class="project-row-links">{it_anchors}</div>'
                 rows.append(
                     '<div class="project-row">\n'
                     '  <div class="project-row-head">\n'
                     f'    <span class="project-row-title">{escape(it["company"])} · <span style="font-weight: 400; color: var(--muted);">{escape(it["role"])}</span></span>\n'
                     f'    <span class="project-row-meta">{escape(it["meta"])}</span>\n'
                     "  </div>\n"
-                    f'  <p class="project-row-desc" style="margin-bottom: 0;">{escape(it["highlight"])}</p>\n'
+                    f'  <p class="project-row-desc" style="margin-bottom: {"6px" if item_links else "0"};">{escape(it["highlight"])}</p>'
+                    f"{item_links}\n"
                     "</div>"
                 )
             top_gap = ' style="margin-top: 14px;"' if body_html else ""

@@ -102,9 +102,9 @@
     },
     {
       "id": "startup",
-      "label": "Startup — FlatHood",
+      "label": "Startup",
       "meta": "2015 – 2017 · Delhi-NCR",
-      "title": "FlatHood — Co-Founder & CEO",
+      "title": "FlatHood",
       "paragraphs": [],
       "items": [
         {
@@ -120,20 +120,35 @@
     },
     {
       "id": "creative",
-      "label": "Creative Space — Film & Photo",
+      "label": "Creative Space",
       "meta": "Visual Storytelling",
-      "title": "Filmmaking & Photography",
-      "paragraphs": [
-        "Independent filmmaking and photography—learning to observe light, pacing, composition, and quiet human moments."
+      "title": "Creative Space",
+      "paragraphs": [],
+      "items": [
+        {
+          "company": "Filmmaking",
+          "role": "Independent",
+          "meta": "YouTube · @atur42",
+          "highlight": "Independent films and visual storytelling—exploring pacing, atmosphere, and human narrative.",
+          "links": [
+            { "label": "Watch on YouTube", "url": "https://www.youtube.com/@atur42" }
+          ]
+        },
+        {
+          "company": "Photography",
+          "role": "Visual Studies",
+          "meta": "Flickr · aturagrawal",
+          "highlight": "Studies in light, composition, and quiet everyday moments.",
+          "links": [
+            { "label": "View on Flickr", "url": "https://www.flickr.com/photos/aturagrawal/" }
+          ]
+        }
       ],
-      "links": [
-        { "label": "Filmmaking on YouTube", "url": "https://www.youtube.com/@atur42" },
-        { "label": "Photography on Flickr", "url": "https://www.flickr.com/photos/aturagrawal/" }
-      ]
+      "links": []
     },
     {
       "id": "college",
-      "label": "College — IIT-BHU",
+      "label": "College",
       "meta": "2009 – 2013 · Varanasi",
       "title": "IIT-BHU — Electrical Engineering",
       "paragraphs": [
