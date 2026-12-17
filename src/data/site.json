@@ -115,7 +115,7 @@
         }
       ],
       "links": [
-        { "label": "FlatHood on Tracxn", "url": "https://tracxn.com/d/companies/flathood/__U-CZbx7qO73q4eLGJF9SQfjI9_J9NXCu3qWDtpds0AA" }
+        { "label": "Tracxn", "url": "https://tracxn.com/d/companies/flathood/__U-CZbx7qO73q4eLGJF9SQfjI9_J9NXCu3qWDtpds0AA" }
       ]
     },
     {
@@ -131,7 +131,7 @@
           "meta": "YouTube · @atur42",
           "highlight": "Independent films and visual storytelling—exploring pacing, atmosphere, and human narrative.",
           "links": [
-            { "label": "Watch on YouTube", "url": "https://www.youtube.com/@atur42" }
+            { "label": "YouTube", "url": "https://www.youtube.com/@atur42" }
           ]
         },
         {
@@ -140,7 +140,7 @@
           "meta": "Flickr · aturagrawal",
           "highlight": "Studies in light, composition, and quiet everyday moments.",
           "links": [
-            { "label": "View on Flickr", "url": "https://www.flickr.com/photos/aturagrawal/" }
+            { "label": "Flickr", "url": "https://www.flickr.com/photos/aturagrawal/" }
           ]
         }
       ],
