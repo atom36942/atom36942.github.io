@@ -127,8 +127,8 @@
       "items": [
         {
           "company": "Filmmaking",
-          "role": "Independent",
-          "meta": "YouTube · @atur42",
+          "role": "",
+          "meta": "",
           "highlight": "Independent films and visual storytelling—exploring pacing, atmosphere, and human narrative.",
           "links": [
             { "label": "YouTube", "url": "https://www.youtube.com/@atur42" }
@@ -136,9 +136,9 @@
         },
         {
           "company": "Photography",
-          "role": "Visual Studies",
-          "meta": "Flickr · aturagrawal",
-          "highlight": "Studies in light, composition, and quiet everyday moments.",
+          "role": "",
+          "meta": "",
+          "highlight": "Capturing light, composition, and quiet everyday moments.",
           "links": [
             { "label": "Flickr", "url": "https://www.flickr.com/photos/aturagrawal/" }
           ]
