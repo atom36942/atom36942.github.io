@@ -165,37 +165,25 @@ a:hover {
 .card-top {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
   gap: 12px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
-.card-label {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.8rem;
+.card-title {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.4rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   color: var(--text);
-  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
-  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
-  padding: 3px 10px;
-  border-radius: 6px;
 }
 
 .card-meta {
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.75rem;
   color: var(--muted);
-}
-
-.card-title {
-  font-family: "Newsreader", Georgia, serif;
-  font-size: 1.35rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.28;
-  margin-bottom: 10px;
+  white-space: nowrap;
 }
 
 .card-body p {
@@ -370,10 +358,9 @@ a:hover {
     <section class="cards-stack" aria-label="About, interests, and journey">
       <article id="about" class="card">
   <div class="card-top">
-    <span class="card-label">About &amp; Interests</span>
+    <h2 class="card-title">About &amp; Interests</h2>
     <span class="card-meta">First Principles</span>
   </div>
-  <h2 class="card-title">About Me</h2>
   <div class="card-body">
     <p>Technical architect focused on designing scalable systems from first principles, with emphasis on clarity, reusable architecture, and long-term product reliability. Creator of open-source projects including atom and electron — built to reduce development time while keeping systems production-grade.</p>
     <p>Curious across technology, AI, science, philosophy, and spirituality. Inspired by the works of Nikola Tesla, Christopher Nolan, Schrödinger, and Ramana Maharshi.</p>
@@ -404,10 +391,9 @@ a:hover {
 </article>
       <article id="projects" class="card">
   <div class="card-top">
-    <span class="card-label">Projects</span>
+    <h2 class="card-title">Projects</h2>
     <span class="card-meta">2 Projects</span>
   </div>
-  <h2 class="card-title">Selected Projects</h2>
   <div class="project-list">
     <div class="project-row">
   <div class="project-row-head">
@@ -432,10 +418,9 @@ a:hover {
 
       <article id="work" class="card">
   <div class="card-top">
-    <span class="card-label">Work Life</span>
+    <h2 class="card-title">Work Life</h2>
     <span class="card-meta">2017 – Present</span>
   </div>
-  <h2 class="card-title">Enterprise AI &amp; Product</h2>
   <div class="card-body">
         <p>Currently Deputy General Manager – Tech at MGH Group, building AI systems to automate freight forwarding operations. Previously built RAG and evaluation pipelines at Leader Group, and led enterprise delivery for Onida, Philips, and Bajaj at KaptureCX.</p>
         <p>Earlier, built internal tools at Anar, launched monetization and video features at Doubtnut (100%+ engagement growth), and scaled ops and BI at Loconav and Magicpin (50+ NPS).</p>
@@ -444,10 +429,9 @@ a:hover {
 
       <article id="startup" class="card">
   <div class="card-top">
-    <span class="card-label">Startup</span>
+    <h2 class="card-title">Startup — FlatHood</h2>
     <span class="card-meta">2015 – 2017 · Delhi-NCR</span>
   </div>
-  <h2 class="card-title">FlatHood — Co-Founder &amp; CEO</h2>
   <div class="card-body">
         <p>Founded and raised angel funding for an affordable urban housing startup. Owned product, technology, and operations end to end, scaling to 500+ homes in Delhi-NCR.</p>
   </div>
@@ -455,10 +439,9 @@ a:hover {
 
       <article id="creative" class="card">
   <div class="card-top">
-    <span class="card-label">Creative Space</span>
+    <h2 class="card-title">Creative Space — Film &amp; Photo</h2>
     <span class="card-meta">Visual Storytelling</span>
   </div>
-  <h2 class="card-title">Filmmaking &amp; Photography</h2>
   <div class="card-body">
         <p>Independent filmmaking and photography—learning to observe light, pacing, composition, and quiet human moments.</p>
   </div>
@@ -467,10 +450,9 @@ a:hover {
 
       <article id="college" class="card">
   <div class="card-top">
-    <span class="card-label">College</span>
+    <h2 class="card-title">College — IIT-BHU</h2>
     <span class="card-meta">2009 – 2013 · Varanasi</span>
   </div>
-  <h2 class="card-title">IIT-BHU — Electrical Engineering</h2>
   <div class="card-body">
         <p>Completed my B.Tech in Electrical Engineering from IIT-BHU. It gave me a strong grounding in engineering fundamentals and how to break down complex problems.</p>
   </div>
@@ -478,10 +460,9 @@ a:hover {
 
       <article id="schooling" class="card">
   <div class="card-top">
-    <span class="card-label">Schooling</span>
+    <h2 class="card-title">Schooling</h2>
     <span class="card-meta">Early School &amp; High School</span>
   </div>
-  <h2 class="card-title">School Days</h2>
   <div class="card-body">
         <p>Completed my early schooling and high school before heading to IIT-BHU—developing an early curiosity for math, science, and how things work.</p>
   </div>

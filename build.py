@@ -51,10 +51,9 @@ def render_about_card(about: dict) -> str:
     return (
         '<article id="about" class="card">\n'
         '  <div class="card-top">\n'
-        f'    <span class="card-label">{escape(about["label"])}</span>\n'
+        f'    <h2 class="card-title">{escape(about["label"])}</h2>\n'
         f'    <span class="card-meta">{escape(about["meta"])}</span>\n'
         "  </div>\n"
-        f'  <h2 class="card-title">{escape(about["title"])}</h2>\n'
         f'  <div class="card-body">\n    {paras}\n  </div>\n'
         f'  <div class="interests-grid">\n    {cells}\n  </div>'
         f"{motivation_html}\n"
@@ -85,10 +84,9 @@ def render_projects_card(projects: list[dict]) -> str:
     return (
         '<article id="projects" class="card">\n'
         '  <div class="card-top">\n'
-        '    <span class="card-label">Projects</span>\n'
+        '    <h2 class="card-title">Projects</h2>\n'
         f'    <span class="card-meta">{len(projects)} Projects</span>\n'
         "  </div>\n"
-        '  <h2 class="card-title">Selected Projects</h2>\n'
         f'  <div class="project-list">\n    {" ".join(rows)}\n  </div>\n'
         '  <div class="card-links">\n'
         '    <a href="projects.html">View all projects →</a>\n'
@@ -114,10 +112,9 @@ def render_cards(sections: list[dict], projects_card: str) -> str:
         cards.append(
             f'<article id="{escape(s["id"])}" class="card">\n'
             f'  <div class="card-top">\n'
-            f'    <span class="card-label">{escape(s["label"])}</span>\n'
+            f'    <h2 class="card-title">{escape(s["label"])}</h2>\n'
             f'    <span class="card-meta">{escape(s["meta"])}</span>\n'
             f"  </div>\n"
-            f'  <h2 class="card-title">{escape(s["title"])}</h2>\n'
             f'  <div class="card-body">\n        {paras}\n  </div>'
             f"{links_html}\n"
             "</article>"
@@ -139,7 +136,7 @@ def build_projects_page(data: dict, inline_css: str) -> None:
         cards.append(
             f'<article id="{escape(p["id"])}" class="card">\n'
             '  <div class="card-top">\n'
-            f'    <span class="card-label">{escape(p["title"])}</span>\n'
+            f'    <h2 class="card-title">{escape(p["title"])}</h2>\n'
             f'    <span class="card-meta">{escape(p["meta"])}</span>\n'
             "  </div>\n"
             f'  <div class="card-body"><p>{escape(p["summary"])}</p></div>'
@@ -203,10 +200,9 @@ def build_electron_note(inline_css: str) -> None:
     <p style="margin-bottom: 24px; font-size: 0.9rem;"><a href="../index.html">← Back</a></p>
     <article class="card">
       <div class="card-top">
-        <span class="card-label">Architecture Note</span>
-        <span class="card-meta">Rust · PostgreSQL · AI Agents</span>
+        <h1 class="card-title" style="font-size: 1.65rem;">Why Electron: One Postgres, One Server</h1>
+        <span class="card-meta">Rust · PostgreSQL</span>
       </div>
-      <h1 class="card-title" style="font-size: 1.8rem; margin-bottom: 16px;">Why Electron: One Postgres, One Server</h1>
       <div class="card-body">
         <p>Most modern backends fail AI agents and small teams for the same reason: business logic, schemas, permissions, caching, and routes are scattered across dozens of files and ad-hoc services. When an agent or engineer modifies one layer, another silently drifts.</p>
         <p><strong>Electron</strong> explores a simpler first-principles model: <em>one Postgres database and one Rust server are the entire backend.</em></p>
