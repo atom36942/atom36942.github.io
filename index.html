@@ -146,44 +146,39 @@ a:hover {
 .cards-stack {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 24px 26px;
+  overflow: hidden;
   box-shadow: var(--shadow);
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .card:hover {
   border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
 }
 
-.card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  margin-bottom: 12px;
+.card-header {
+  padding: 15px 24px;
+  background: color-mix(in srgb, var(--accent) 4%, var(--surface));
+  border-bottom: 1px solid var(--border);
 }
 
 .card-title {
   font-family: "Newsreader", Georgia, serif;
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.25;
   color: var(--text);
 }
 
-.card-meta {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.75rem;
-  color: var(--muted);
-  white-space: nowrap;
+.card-content {
+  padding: 20px 24px 22px;
 }
 
 .card-body p {
@@ -330,12 +325,11 @@ a:hover {
   .container {
     padding: 36px 16px 56px;
   }
-  .card {
-    padding: 18px;
+  .card-header {
+    padding: 13px 18px;
   }
-  .card-top {
-    flex-direction: column;
-    gap: 2px;
+  .card-content {
+    padding: 16px 18px 18px;
   }
   .interests-grid {
     grid-template-columns: 1fr;
@@ -357,15 +351,16 @@ a:hover {
 
     <section class="cards-stack" aria-label="About, interests, and journey">
       <article id="about" class="card">
-  <div class="card-top">
+  <div class="card-header">
     <h2 class="card-title">About &amp; Interests</h2>
   </div>
-  <div class="card-body">
+  <div class="card-content">
+    <div class="card-body">
     <p>Technical architect focused on designing scalable systems from first principles, with emphasis on clarity, reusable architecture, and long-term product reliability. Creator of open-source projects including atom and electron — built to reduce development time while keeping systems production-grade.</p>
     <p>Curious across technology, AI, science, philosophy, and spirituality. Inspired by the works of Nikola Tesla, Christopher Nolan, Schrödinger, and Ramana Maharshi.</p>
     <p>My core view is that reality is non-dual — not something to be found, but something that simply is.</p>
-  </div>
-  <div class="interests-grid">
+    </div>
+    <div class="interests-grid">
     <div>
       <div class="interest-name">Technology &amp; AI</div>
       <div class="interest-note">Scalable systems, AI agents, Postgres backends.</div>
@@ -382,17 +377,19 @@ a:hover {
       <div class="interest-name">Startups</div>
       <div class="interest-note">Building 0-to-1 and owning outcomes.</div>
     </div>
-  </div>
+    </div>
   <div class="about-motivation">
     <div class="about-motivation-label">Now</div>
     <p>Looking to work with founders, CEOs, and AI teams to build agent infrastructure, reliable backends, and 0-to-1 AI products.</p>
   </div>
+  </div>
 </article>
       <article id="projects" class="card">
-  <div class="card-top">
+  <div class="card-header">
     <h2 class="card-title">Projects</h2>
   </div>
-  <div class="project-list">
+  <div class="card-content">
+    <div class="project-list">
     <div class="project-row">
   <div class="project-row-head">
     <span class="project-row-title">electron</span>
@@ -408,56 +405,67 @@ a:hover {
   <p class="project-row-desc">FastAPI framework for production backends with built-in auth, CRUD, caching, rate limits, and queues—cutting development time by ~50%.</p>
   <div class="project-row-links"><a href="https://github.com/atom36942/atom" target="_blank" rel="noopener">GitHub ↗</a></div>
 </div>
-  </div>
-  <div class="card-links">
-    <a href="projects.html">View all projects →</a>
+    </div>
+    <div class="card-links">
+      <a href="projects.html">View all projects →</a>
+    </div>
   </div>
 </article>
 
       <article id="work" class="card">
-  <div class="card-top">
+  <div class="card-header">
     <h2 class="card-title">Work Life</h2>
   </div>
-  <div class="card-body">
+  <div class="card-content">
+    <div class="card-body">
         <p>Currently Deputy General Manager – Tech at MGH Group, building AI systems to automate freight forwarding operations. Previously built RAG and evaluation pipelines at Leader Group, and led enterprise delivery for Onida, Philips, and Bajaj at KaptureCX.</p>
         <p>Earlier, built internal tools at Anar, launched monetization and video features at Doubtnut (100%+ engagement growth), and scaled ops and BI at Loconav and Magicpin (50+ NPS).</p>
+    </div>
   </div>
 </article>
 
       <article id="startup" class="card">
-  <div class="card-top">
+  <div class="card-header">
     <h2 class="card-title">Startup — FlatHood</h2>
   </div>
-  <div class="card-body">
+  <div class="card-content">
+    <div class="card-body">
         <p>Founded and raised angel funding for an affordable urban housing startup. Owned product, technology, and operations end to end, scaling to 500+ homes in Delhi-NCR.</p>
+    </div>
   </div>
 </article>
 
       <article id="creative" class="card">
-  <div class="card-top">
+  <div class="card-header">
     <h2 class="card-title">Creative Space — Film &amp; Photo</h2>
   </div>
-  <div class="card-body">
+  <div class="card-content">
+    <div class="card-body">
         <p>Independent filmmaking and photography—learning to observe light, pacing, composition, and quiet human moments.</p>
-  </div>
+    </div>
       <div class="card-links"><a href="https://www.youtube.com/@atur42" target="_blank" rel="noopener">Filmmaking on YouTube ↗</a> <a href="https://www.flickr.com/photos/aturagrawal/" target="_blank" rel="noopener">Photography on Flickr ↗</a></div>
+  </div>
 </article>
 
       <article id="college" class="card">
-  <div class="card-top">
+  <div class="card-header">
     <h2 class="card-title">College — IIT-BHU</h2>
   </div>
-  <div class="card-body">
+  <div class="card-content">
+    <div class="card-body">
         <p>Completed my B.Tech in Electrical Engineering from IIT-BHU. It gave me a strong grounding in engineering fundamentals and how to break down complex problems.</p>
+    </div>
   </div>
 </article>
 
       <article id="schooling" class="card">
-  <div class="card-top">
+  <div class="card-header">
     <h2 class="card-title">Schooling</h2>
   </div>
-  <div class="card-body">
+  <div class="card-content">
+    <div class="card-body">
         <p>Completed my early schooling and high school before heading to IIT-BHU—developing an early curiosity for math, science, and how things work.</p>
+    </div>
   </div>
 </article>
     </section>

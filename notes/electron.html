@@ -138,44 +138,39 @@ a:hover {
 .cards-stack {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 24px 26px;
+  overflow: hidden;
   box-shadow: var(--shadow);
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .card:hover {
   border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
 }
 
-.card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  margin-bottom: 12px;
+.card-header {
+  padding: 15px 24px;
+  background: color-mix(in srgb, var(--accent) 4%, var(--surface));
+  border-bottom: 1px solid var(--border);
 }
 
 .card-title {
   font-family: "Newsreader", Georgia, serif;
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.25;
   color: var(--text);
 }
 
-.card-meta {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.75rem;
-  color: var(--muted);
-  white-space: nowrap;
+.card-content {
+  padding: 20px 24px 22px;
 }
 
 .card-body p {
@@ -322,12 +317,11 @@ a:hover {
   .container {
     padding: 36px 16px 56px;
   }
-  .card {
-    padding: 18px;
+  .card-header {
+    padding: 13px 18px;
   }
-  .card-top {
-    flex-direction: column;
-    gap: 2px;
+  .card-content {
+    padding: 16px 18px 18px;
   }
   .interests-grid {
     grid-template-columns: 1fr;
@@ -340,9 +334,10 @@ a:hover {
   <main class="container">
     <p style="margin-bottom: 24px; font-size: 0.9rem;"><a href="../index.html">← Back</a></p>
     <article class="card">
-      <div class="card-top">
-        <h1 class="card-title" style="font-size: 1.65rem;">Why Electron: One Postgres, One Server</h1>
+      <div class="card-header">
+        <h1 class="card-title" style="font-size: 1.55rem;">Why Electron: One Postgres, One Server</h1>
       </div>
+      <div class="card-content">
       <div class="card-body">
         <p>Most modern backends fail AI agents and small teams for the same reason: business logic, schemas, permissions, caching, and routes are scattered across dozens of files and ad-hoc services. When an agent or engineer modifies one layer, another silently drifts.</p>
         <p><strong>Electron</strong> explores a simpler first-principles model: <em>one Postgres database and one Rust server are the entire backend.</em></p>
@@ -353,6 +348,7 @@ a:hover {
       <div class="card-links">
         <a href="https://github.com/atom36942/electron" target="_blank" rel="noopener">View Electron on GitHub ↗</a>
         <a href="../index.html">← Back</a>
+      </div>
       </div>
     </article>
   </main>

@@ -50,12 +50,14 @@ def render_about_card(about: dict) -> str:
 
     return (
         '<article id="about" class="card">\n'
-        '  <div class="card-top">\n'
+        '  <div class="card-header">\n'
         f'    <h2 class="card-title">{escape(about["label"])}</h2>\n'
         "  </div>\n"
-        f'  <div class="card-body">\n    {paras}\n  </div>\n'
-        f'  <div class="interests-grid">\n    {cells}\n  </div>'
+        '  <div class="card-content">\n'
+        f'    <div class="card-body">\n    {paras}\n    </div>\n'
+        f'    <div class="interests-grid">\n    {cells}\n    </div>'
         f"{motivation_html}\n"
+        "  </div>\n"
         "</article>"
     )
 
@@ -82,12 +84,14 @@ def render_projects_card(projects: list[dict]) -> str:
         )
     return (
         '<article id="projects" class="card">\n'
-        '  <div class="card-top">\n'
+        '  <div class="card-header">\n'
         '    <h2 class="card-title">Projects</h2>\n'
         "  </div>\n"
-        f'  <div class="project-list">\n    {" ".join(rows)}\n  </div>\n'
-        '  <div class="card-links">\n'
-        '    <a href="projects.html">View all projects →</a>\n'
+        '  <div class="card-content">\n'
+        f'    <div class="project-list">\n    {" ".join(rows)}\n    </div>\n'
+        '    <div class="card-links">\n'
+        '      <a href="projects.html">View all projects →</a>\n'
+        "    </div>\n"
         "  </div>\n"
         "</article>"
     )
@@ -109,11 +113,13 @@ def render_cards(sections: list[dict], projects_card: str) -> str:
 
         cards.append(
             f'<article id="{escape(s["id"])}" class="card">\n'
-            f'  <div class="card-top">\n'
+            f'  <div class="card-header">\n'
             f'    <h2 class="card-title">{escape(s["label"])}</h2>\n'
             f"  </div>\n"
-            f'  <div class="card-body">\n        {paras}\n  </div>'
+            f'  <div class="card-content">\n'
+            f'    <div class="card-body">\n        {paras}\n    </div>'
             f"{links_html}\n"
+            "  </div>\n"
             "</article>"
         )
 
@@ -132,11 +138,13 @@ def build_projects_page(data: dict, inline_css: str) -> None:
         links_html = f'\n      <div class="card-links">{anchors}</div>' if anchors else ""
         cards.append(
             f'<article id="{escape(p["id"])}" class="card">\n'
-            '  <div class="card-top">\n'
+            '  <div class="card-header">\n'
             f'    <h2 class="card-title">{escape(p["title"])}</h2>\n'
             "  </div>\n"
-            f'  <div class="card-body"><p>{escape(p["summary"])}</p></div>'
+            '  <div class="card-content">\n'
+            f'    <div class="card-body"><p>{escape(p["summary"])}</p></div>'
             f"{links_html}\n"
+            "  </div>\n"
             "</article>"
         )
 
@@ -195,9 +203,10 @@ def build_electron_note(inline_css: str) -> None:
   <main class="container">
     <p style="margin-bottom: 24px; font-size: 0.9rem;"><a href="../index.html">← Back</a></p>
     <article class="card">
-      <div class="card-top">
-        <h1 class="card-title" style="font-size: 1.65rem;">Why Electron: One Postgres, One Server</h1>
+      <div class="card-header">
+        <h1 class="card-title" style="font-size: 1.55rem;">Why Electron: One Postgres, One Server</h1>
       </div>
+      <div class="card-content">
       <div class="card-body">
         <p>Most modern backends fail AI agents and small teams for the same reason: business logic, schemas, permissions, caching, and routes are scattered across dozens of files and ad-hoc services. When an agent or engineer modifies one layer, another silently drifts.</p>
         <p><strong>Electron</strong> explores a simpler first-principles model: <em>one Postgres database and one Rust server are the entire backend.</em></p>
@@ -208,6 +217,7 @@ def build_electron_note(inline_css: str) -> None:
       <div class="card-links">
         <a href="https://github.com/atom36942/electron" target="_blank" rel="noopener">View Electron on GitHub ↗</a>
         <a href="../index.html">← Back</a>
+      </div>
       </div>
     </article>
   </main>
