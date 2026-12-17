@@ -164,9 +164,12 @@
       "meta": "Early School & High School",
       "title": "School Days",
       "paragraphs": [
-        "Completed my early schooling and high school before heading to IIT-BHU—developing an early curiosity for math, science, and how things work."
+        "Completed my early schooling at North Point Children's School, Muzaffarpur (Bihar) and high school at Sanskriti School, Chanakyapuri (New Delhi) before heading to IIT-BHU."
       ],
-      "links": []
+      "links": [
+        { "label": "Sanskriti School, Delhi", "url": "https://sanskritischool.edu.in/" },
+        { "label": "North Point Children's School, Muzaffarpur", "url": "https://npchildrensschool.com/" }
+      ]
     }
   ]
 }
