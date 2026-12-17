@@ -24,6 +24,29 @@
       { "name": "Startups & 0-to-1", "note": "Building from scratch, shipping fast, and owning outcomes." }
     ]
   },
+  "projects": [
+    {
+      "id": "electron",
+      "title": "electron",
+      "meta": "2026 · Rust · PostgreSQL · AI Agents",
+      "featured": true,
+      "summary": "Postgres-first backend server in Rust where one database and one server are the entire backend. Tables, routes, and access rules are defined in JSON and SQL files and verified at startup—giving AI agents a deterministic, verifiable surface.",
+      "links": [
+        { "label": "Architecture Note", "url": "notes/electron.html" },
+        { "label": "GitHub", "url": "https://github.com/atom36942/electron" }
+      ]
+    },
+    {
+      "id": "atom",
+      "title": "atom",
+      "meta": "2025 · Python · FastAPI · Redis",
+      "featured": true,
+      "summary": "Batteries-included FastAPI framework for production backends—config-driven auth, CRUD over any table, caching, rate limits, queues, workers, and pages—cutting backend development time by ~50%.",
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/atom36942/atom" }
+      ]
+    }
+  ],
   "sections": [
     {
       "id": "now",
@@ -31,23 +54,9 @@
       "meta": "2026 · Next Chapter",
       "title": "Building & Researching Next-Generation AI Systems",
       "paragraphs": [
-        "Looking to partner with high-conviction founders, CEOs, and AI research teams to architect agentic infrastructure, verifiable backend systems, and 0-to-1 AI products that solve real-world bottlenecks."
+        "Looking to partner with high-conviction founders, CEOs, and AI research teams to architect agentic infrastructure, verifiable backend systems, and 0-to-1 AI products that solve real problems."
       ],
       "links": []
-    },
-    {
-      "id": "coding-ai",
-      "label": "Coding & AI",
-      "meta": "2025 – 2026 · Open Source & Systems",
-      "title": "electron & atom",
-      "paragraphs": [
-        "Created electron (v1.3.0)—a Postgres-first backend server in Rust where one database and one server are the entire backend, with tables, routes, and access rules defined in JSON and SQL files and verified at startup—and atom, a config-driven FastAPI framework that cuts backend development time by ~50%."
-      ],
-      "links": [
-        { "label": "Architecture Note: Why Electron", "url": "notes/electron.html" },
-        { "label": "electron (GitHub)", "url": "https://github.com/atom36942/electron" },
-        { "label": "atom (GitHub)", "url": "https://github.com/atom36942/atom" }
-      ]
     },
     {
       "id": "work",

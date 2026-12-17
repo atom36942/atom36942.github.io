@@ -195,6 +195,58 @@ a:hover {
   font-weight: 500;
 }
 
+/* Featured Projects list inside Projects card */
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.project-row {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.project-row:first-child {
+  padding-top: 6px;
+  border-top: none;
+}
+
+.project-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.project-row-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.project-row-meta {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.project-row-desc {
+  font-size: 0.93rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.project-row-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
 /* Interests Grid inside About Card */
 .interests-grid {
   display: grid;
