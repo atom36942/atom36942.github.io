@@ -634,7 +634,7 @@ code {
       <div class="card-body">
         <p>Most modern backends fail AI agents and small teams for the same reason: business logic, schemas, permissions, caching, and routes are scattered across dozens of files and ad-hoc services. When an agent or engineer modifies one layer, another silently drifts.</p>
         <p><strong>Electron</strong> explores a simpler first-principles model: <em>one Postgres database and one Rust server are the entire backend.</em></p>
-        <p>Out of the box, the server provides users, tokens, roles and permissions, CRUD/filtering/relations/grouping/import/export on any table, user messaging, API logging, and built-in inspection pages (<code>/page/api</code>, <code>/page/monitor</code>, and <code>electron pgweb</code>).</p>
+        <p>Out of the box, the server provides users, tokens, roles and permissions, CRUD/filtering/relations/grouping/import/export on any table, user messaging, API logging, and built-in inspection pages (<code>/page/api</code> and <code>/page/monitor</code>).</p>
         <p>A project adds only its tables, access rules, and routes as declarative JSON and SQL files—checked at startup—and drops down to Rust code only where Postgres cannot do the work.</p>
         <p>For AI agents, this turns backend development from open-ended boilerplate generation into a constrained, verifiable surface: fewer moving parts, deterministic startup checks, and clear conventions documented via <code>electron guide</code> and <code>AGENTS.md</code>.</p>
       </div>
