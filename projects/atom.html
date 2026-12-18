@@ -231,42 +231,15 @@ a:hover {
   font-weight: 500;
 }
 
-/* Featured Projects list inside Projects card */
-.project-row-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-  margin-bottom: 4px;
+/* Project cards: screenshot, name, tagline, chips, buttons; the name's link covers the card */
+.project-card {
+  position: relative;
 }
 
-.project-row-title {
-  font-size: 1.02rem;
-  font-weight: 600;
-  color: var(--text);
+.project-card:focus-within {
+  border-color: var(--accent);
 }
 
-.project-row-meta {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.74rem;
-  color: var(--muted);
-}
-
-.project-row-desc {
-  font-size: 0.93rem;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-
-.project-row-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  font-size: 0.85rem;
-  font-weight: 500;
-}
-
-/* Project screenshots and links */
 .project-shot {
   display: block;
   margin: -2px -4px 12px;
@@ -286,22 +259,169 @@ a:hover {
   transition: transform 0.25s ease;
 }
 
-.project-shot:hover img {
+.project-card:hover .project-shot img {
   transform: scale(1.015);
 }
 
-a.project-row-title {
+.project-title {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.card-link {
   color: var(--text);
 }
 
-a.project-row-title:hover {
+.card-link:hover {
+  text-decoration: none;
+}
+
+.card-link:focus-visible {
+  outline: none;
+}
+
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+}
+
+.project-card:hover .card-link {
+  color: var(--accent);
+}
+
+.project-tagline {
+  font-size: 0.98rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.chip {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  padding: 2px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  background: var(--bg);
+}
+
+.chip-kind {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+.chip-year {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.pills:empty {
+  display: none;
+}
+
+.pill {
+  position: relative;
+  z-index: 1;
+  padding: 5px 13px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.pill:hover {
+  border-color: var(--accent);
   color: var(--accent);
   text-decoration: none;
 }
 
-.project-row-role {
-  font-weight: 400;
+/* Timeline entries (jobs, startup, schools): when on the left, what on the right */
+.timeline {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: 22px;
+}
+
+.when {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.item-period {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+.item-period.now {
+  color: var(--accent);
+}
+
+.item-place {
+  font-size: 0.82rem;
   color: var(--muted);
+}
+
+.item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+
+.item-name {
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.item-role {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.item-text {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.item-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 0.86rem;
+  font-weight: 500;
 }
 
 /* Inner pages */
@@ -418,7 +538,7 @@ code {
 }
 
 .tabs.stuck {
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  background: color-mix(in srgb, var(--bg) 97%, transparent);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
@@ -520,16 +640,19 @@ code {
   .cards-grid {
     grid-template-columns: 1fr;
   }
-  .project-row-head {
-    flex-direction: column;
-    gap: 0;
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .when {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
   }
   .tab {
     padding: 5px 10px;
     font-size: 0.86rem;
-  }
-  .contact-row {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -540,7 +663,7 @@ code {
     <p class="back"><a href="../index.html">← Home</a> · <a href="../index.html#projects">All projects</a></p>
     <header class="hero hero-small">
       <h1 class="hero-name">atom</h1>
-      <p class="hero-tagline">2025 · Python · FastAPI · Redis</p>
+      <div class="chips"><span class="chip chip-kind">Framework</span><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Redis</span><span class="chip-year">2025</span></div>
       <p class="hero-intro">FastAPI framework for production backends with built-in auth, CRUD, caching, rate limits, and queues—cutting development time by ~50%.</p>
       <div class="hero-links"><a href="https://github.com/atom36942/atom" target="_blank" rel="noopener">GitHub ↗</a></div>
     </header>

@@ -120,41 +120,55 @@ def render_about(about: dict) -> str:
     cards.append(f'<div class="cards-grid">\n{interests}\n</div>')
     if about.get("motivation"):
         m = about["motivation"]
-        cards.append(card(f'    <div class="about-motivation-label">{escape(m["label"])}</div>\n    <p class="project-row-desc">{escape(m["text"])}</p>'))
+        cards.append(card(f'    <div class="about-motivation-label">{escape(m["label"])}</div>\n    <p class="item-text">{escape(m["text"])}</p>'))
     return "\n\n      ".join(cards)
 
 
+def chips(p: dict) -> str:
+    """The kind of project, then its stack, then its year."""
+    tags = "".join(f'<span class="chip">{escape(t)}</span>' for t in p["tags"])
+    return f'<span class="chip chip-kind">{escape(p["kind"])}</span>{tags}<span class="chip-year">{escape(p["year"])}</span>'
+
+
 def project_tile(p: dict, prefix: str) -> str:
-    """One project as its own card: screenshot, title (to its page), meta, summary, links."""
+    """One project as its own card: screenshot, name and tagline, chips, buttons; the whole card opens its page."""
     page_url = f'{prefix}projects/{p["id"]}.html'
     image = (
-        f'  <a class="project-shot" href="{page_url}" aria-label="{escape(p["title"])}: details">'
-        f'<img src="{prefix}{escape(p["image"])}" alt="{escape(p["image_alt"])}" loading="lazy" width="1280" height="600"></a>\n'
+        f'  <div class="project-shot"><img src="{prefix}{escape(p["image"])}" alt="{escape(p["image_alt"])}" loading="lazy" width="1280" height="600"></div>\n'
         if p.get("image")
         else ""
     )
-    links = f'<a href="{page_url}">Details →</a> ' + anchors(p.get("links", []), prefix)
+    buttons = "".join(
+        f'<a class="pill" href="{escape(rel(l["url"], prefix))}"{link_attrs(l["url"])}>{escape(l["label"])} ↗</a>' for l in p.get("links", [])
+    )
     return card(
         f"{image}"
-        '  <div class="project-row-head">\n'
-        f'    <a class="project-row-title" href="{page_url}">{escape(p["title"])}</a>\n'
-        f'    <span class="project-row-meta">{escape(p["meta"])}</span>\n'
-        "  </div>\n"
-        f'  <p class="project-row-desc">{escape(p["summary"])}</p>\n'
-        f'  <div class="project-row-links">{links}</div>'
+        f'  <h3 class="project-title"><a class="card-link" href="{page_url}">{escape(p["title"])}</a></h3>\n'
+        f'  <p class="project-tagline">{escape(p["tagline"])}</p>\n'
+        f'  <div class="chips">{chips(p)}</div>\n'
+        f'  <div class="pills">{buttons}</div>',
+        cls="project-card",
     )
 
 
 def item_card(it: dict) -> str:
-    """A job, a startup, a creative pursuit or a school: its own card."""
-    role_html = f' · <span class="project-row-role">{escape(it["role"])}</span>' if it.get("role") else ""
-    meta_html = f'\n    <span class="project-row-meta">{escape(it["meta"])}</span>' if it.get("meta") else ""
-    links_html = f'\n  <div class="project-row-links">{anchors(it["links"])}</div>' if it.get("links") else ""
+    """A job, a startup, a creative pursuit or a school: its own card; one with dates is a timeline entry."""
+    role_html = f'<span class="item-role">{escape(it["role"])}</span>' if it.get("role") else ""
+    place_html = f'<span class="item-place">{escape(it["place"])}</span>' if it.get("place") else ""
+    links_html = f'\n  <div class="item-links">{anchors(it["links"])}</div>' if it.get("links") else ""
+    body = (
+        f'    <div class="item-head"><span class="item-name">{escape(it["company"])}</span>{role_html}</div>\n'
+        f'    <p class="item-text">{escape(it["highlight"])}</p>{links_html}'
+    )
+    period = it.get("period", "")
+    if not period and not place_html:
+        return card(body)
+    now = " now" if period.endswith("Present") else ""
     return card(
-        '  <div class="project-row-head">\n'
-        f'    <span class="project-row-title">{escape(it["company"])}{role_html}</span>{meta_html}\n'
-        "  </div>\n"
-        f'  <p class="project-row-desc">{escape(it["highlight"])}</p>{links_html}'
+        f'  <div class="timeline">\n'
+        f'    <div class="when"><span class="item-period{now}">{escape(period)}</span>{place_html}</div>\n'
+        f'    <div class="what">\n{body}\n    </div>\n'
+        "  </div>"
     )
 
 
@@ -248,7 +262,7 @@ def build_project_page(data: dict, inline_css: str, p: dict) -> None:
     body = f"""    <p class="back"><a href="{prefix}index.html">← Home</a> · <a href="{prefix}index.html#projects">All projects</a></p>
     <header class="hero hero-small">
       <h1 class="hero-name">{escape(p["title"])}</h1>
-      <p class="hero-tagline">{escape(p["meta"])}</p>
+      <div class="chips">{chips(p)}</div>
       <p class="hero-intro">{escape(p["summary"])}</p>
       <div class="hero-links">{" ".join(f'<a href="{escape(rel(l["url"], prefix))}"{link_attrs(l["url"])}>{escape(l["label"])} ↗</a>' for l in p.get("links", []))}</div>
     </header>

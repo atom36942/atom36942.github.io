@@ -52,8 +52,14 @@
     {
       "id": "pgquark",
       "title": "pgquark",
-      "meta": "2026 · Rust · PostgreSQL · Browser",
-      "featured": true,
+      "tagline": "A fast, safe Postgres client in your browser",
+      "kind": "Tool",
+      "year": "2026",
+      "tags": [
+        "Rust",
+        "PostgreSQL",
+        "Browser"
+      ],
       "summary": "A fast, safe Postgres client in your browser, from one small Rust binary: browse every schema, page through big tables by key, edit rows with conflict checks, run SQL with EXPLAIN, stream downloads and check the database's health.",
       "links": [
         {
@@ -85,8 +91,13 @@
     {
       "id": "pulse",
       "title": "pulse",
-      "meta": "2026 · Built on Electron · JSON + Postgres",
-      "featured": true,
+      "tagline": "Task tracker for small teams: board, dashboard, calendar",
+      "kind": "App",
+      "year": "2026",
+      "tags": [
+        "Built on Electron",
+        "JSON + Postgres"
+      ],
       "summary": "Open-source task tracker for small teams—Kanban board, table, dashboard, calendar, Markdown comments, CSV export, and user management in one page, built on Electron with zero backend code (3 JSON files + tests).",
       "links": [
         {
@@ -119,8 +130,14 @@
     {
       "id": "electron",
       "title": "electron",
-      "meta": "2026 · Rust · PostgreSQL · AI Agents",
-      "featured": true,
+      "tagline": "Postgres-first backend server in Rust",
+      "kind": "Framework",
+      "year": "2026",
+      "tags": [
+        "Rust",
+        "PostgreSQL",
+        "AI Agents"
+      ],
       "summary": "Postgres-first backend server in Rust. One database and one server are the entire backend—tables, routes, and access rules live in JSON and SQL files and are checked at startup.",
       "links": [
         {
@@ -152,8 +169,14 @@
     {
       "id": "atom",
       "title": "atom",
-      "meta": "2025 · Python · FastAPI · Redis",
-      "featured": true,
+      "tagline": "FastAPI framework for production backends",
+      "kind": "Framework",
+      "year": "2025",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "Redis"
+      ],
       "summary": "FastAPI framework for production backends with built-in auth, CRUD, caching, rate limits, and queues—cutting development time by ~50%.",
       "links": [
         {
@@ -216,7 +239,8 @@
         {
           "company": "FlatHood",
           "role": "Co-Founder & CEO",
-          "meta": "09/2015 – 08/2017 · Delhi-NCR",
+          "period": "09/2015 – 08/2017",
+          "place": "Delhi-NCR",
           "highlight": "Founded and raised angel funding for an affordable urban housing startup. Owned 0-to-1 product, technology, property acquisition, leasing, and sales—scaling to 500+ homes across Delhi-NCR.",
           "links": [
             {
@@ -236,37 +260,43 @@
         {
           "company": "MGH Group",
           "role": "Deputy General Manager – Tech",
-          "meta": "03/2026 – Present · Bengaluru",
+          "period": "03/2026 – Present",
+          "place": "Bengaluru",
           "highlight": "Built and deployed production AI and LLM automation systems to streamline freight forwarding and logistics workflows."
         },
         {
           "company": "Leader Group",
           "role": "Senior Technical Product Manager",
-          "meta": "04/2025 – 02/2026 · Bengaluru",
+          "period": "04/2025 – 02/2026",
+          "place": "Bengaluru",
           "highlight": "Shipped PDF-based RAG systems, chatbots, and automated evaluation pipelines alongside analytics, DMS, and IoT tracking platforms."
         },
         {
           "company": "KaptureCX",
           "role": "Senior Technical Product Manager",
-          "meta": "07/2023 – 06/2024 · Bengaluru",
+          "period": "07/2023 – 06/2024",
+          "place": "Bengaluru",
           "highlight": "Led enterprise product delivery for consumer durables clients including Onida, Philips, and Bajaj."
         },
         {
           "company": "Anar",
           "role": "Technical Product Manager",
-          "meta": "07/2021 – 07/2022 · Remote",
+          "period": "07/2021 – 07/2022",
+          "place": "Remote",
           "highlight": "Built internal tools, monetization features, and dashboards (Retool, JS, REST APIs, SQL) and managed engineering delivery."
         },
         {
           "company": "Doubtnut",
           "role": "Product Manager",
-          "meta": "11/2019 – 08/2020 · Gurgaon",
+          "period": "11/2019 – 08/2020",
+          "place": "Gurgaon",
           "highlight": "Launched 0-to-1 video/community features and the platform's first monetization engine, driving 100%+ engagement growth."
         },
         {
           "company": "Loconav & Magicpin",
           "role": "General Manager / Senior Manager",
-          "meta": "11/2017 – 09/2019 · Gurgaon",
+          "period": "11/2017 – 09/2019",
+          "place": "Gurgaon",
           "highlight": "Scaled operations and built BI/data workflows from scratch across two $50M+ funded startups, lifting partner NPS to 50+."
         }
       ]
@@ -278,7 +308,6 @@
         {
           "company": "Filmmaking",
           "role": "",
-          "meta": "",
           "highlight": "Making short films and experimenting with storytelling just for the joy of it.",
           "links": [
             {
@@ -290,7 +319,6 @@
         {
           "company": "Photography",
           "role": "",
-          "meta": "",
           "highlight": "Clicking photos whenever something catches my eye—light, places, and everyday moments.",
           "links": [
             {
@@ -308,7 +336,8 @@
         {
           "company": "IIT-BHU",
           "role": "B.Tech, Electrical Engineering",
-          "meta": "2009 – 2013 · Varanasi",
+          "period": "2009 – 2013",
+          "place": "Varanasi",
           "highlight": "Completed my B.Tech in Electrical Engineering from IIT-BHU. It gave me a strong grounding in engineering fundamentals and how to break down complex problems.",
           "links": [
             {
@@ -320,7 +349,7 @@
         {
           "company": "Schooling",
           "role": "High School & Early School",
-          "meta": "New Delhi & Muzaffarpur",
+          "place": "New Delhi & Muzaffarpur",
           "highlight": "Completed high school at Sanskriti School, Chanakyapuri (New Delhi) and early schooling at North Point Children's School, Muzaffarpur (Bihar).",
           "links": [
             {
