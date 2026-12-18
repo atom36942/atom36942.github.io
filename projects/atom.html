@@ -501,6 +501,18 @@ code {
   scroll-margin-top: 64px;
 }
 
+/* below the sticky tab bar, which wraps to two rows on a phone */
+.tab-panel [id] {
+  scroll-margin-top: 64px;
+}
+
+@media (max-width: 600px) {
+  .tab-panel,
+  .tab-panel [id] {
+    scroll-margin-top: 112px;
+  }
+}
+
 .tab-panel + .tab-panel {
   margin-top: 20px;
 }

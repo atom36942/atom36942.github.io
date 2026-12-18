@@ -94,7 +94,11 @@
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       const { el, isPanel } = fromHash();
       // Opening a tab's link shows the page from the top; a link to something inside a tab scrolls to it.
-      requestAnimationFrame(() => (el && !isPanel ? el.scrollIntoView() : window.scrollTo(0, 0)));
+      const place = () => (el && !isPanel ? el.scrollIntoView() : window.scrollTo(0, 0));
+      requestAnimationFrame(place);
+      // the browser's own jump to the #anchor comes after the first frame on some browsers (phones): placed again once loaded
+      if (document.readyState === 'complete') setTimeout(place, 0);
+      else window.addEventListener('load', () => setTimeout(place, 0), { once: true });
     })();
 
     // Copy the email address (hero button and Contact tab).
