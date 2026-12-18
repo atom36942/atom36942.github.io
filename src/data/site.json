@@ -54,11 +54,9 @@
       "title": "pgquark",
       "tagline": "A fast, safe Postgres client in your browser",
       "kind": "Tool",
-      "year": "2026",
       "tags": [
         "Rust",
-        "PostgreSQL",
-        "Browser"
+        "PostgreSQL"
       ],
       "summary": "A fast, safe Postgres client in your browser, from one small Rust binary: browse every schema, page through big tables by key, edit rows with conflict checks, run SQL with EXPLAIN, stream downloads and check the database's health.",
       "links": [
@@ -93,10 +91,9 @@
       "title": "pulse",
       "tagline": "Task tracker for small teams: board, dashboard, calendar",
       "kind": "App",
-      "year": "2026",
       "tags": [
-        "Built on Electron",
-        "JSON + Postgres"
+        "Electron",
+        "PostgreSQL"
       ],
       "summary": "Open-source task tracker for small teams—Kanban board, table, dashboard, calendar, Markdown comments, CSV export, and user management in one page, built on Electron with zero backend code (3 JSON files + tests).",
       "links": [
@@ -132,11 +129,9 @@
       "title": "electron",
       "tagline": "Postgres-first backend server in Rust",
       "kind": "Framework",
-      "year": "2026",
       "tags": [
         "Rust",
-        "PostgreSQL",
-        "AI Agents"
+        "PostgreSQL"
       ],
       "summary": "Postgres-first backend server in Rust. One database and one server are the entire backend—tables, routes, and access rules live in JSON and SQL files and are checked at startup.",
       "links": [
@@ -171,11 +166,10 @@
       "title": "atom",
       "tagline": "FastAPI framework for production backends",
       "kind": "Framework",
-      "year": "2025",
       "tags": [
         "Python",
         "FastAPI",
-        "Redis"
+        "PostgreSQL"
       ],
       "summary": "FastAPI framework for production backends with built-in auth, CRUD, caching, rate limits, and queues—cutting development time by ~50%.",
       "links": [
