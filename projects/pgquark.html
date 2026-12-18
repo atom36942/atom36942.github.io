@@ -198,10 +198,10 @@ a:hover {
 }
 
 .card .project-shot {
-  margin: -20px -24px 16px;
+  margin: 18px -24px -22px;
   border-radius: 0;
   border: 0;
-  border-bottom: 1px solid var(--border);
+  border-top: 1px solid var(--border);
 }
 
 .panel-intro {
@@ -231,15 +231,7 @@ a:hover {
   font-weight: 500;
 }
 
-/* Project cards: screenshot, name, tagline, chips, buttons; the name's link covers the card */
-.project-card {
-  position: relative;
-}
-
-.project-card:focus-within {
-  border-color: var(--accent);
-}
-
+/* Project cards: name, tagline, chips, buttons, then the screenshot across the card's bottom */
 .project-shot {
   display: block;
   margin: -2px -4px 12px;
@@ -256,11 +248,6 @@ a:hover {
   height: 100%;
   object-fit: cover;
   object-position: top;
-  transition: transform 0.25s ease;
-}
-
-.project-card:hover .project-shot img {
-  transform: scale(1.015);
 }
 
 .project-title {
@@ -269,29 +256,6 @@ a:hover {
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.2;
-}
-
-.card-link {
-  color: var(--text);
-}
-
-.card-link:hover {
-  text-decoration: none;
-}
-
-.card-link:focus-visible {
-  outline: none;
-}
-
-.card-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 14px;
-}
-
-.project-card:hover .card-link {
-  color: var(--accent);
 }
 
 .project-tagline {
@@ -312,9 +276,9 @@ a:hover {
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.72rem;
   line-height: 1.5;
-  padding: 2px 9px;
+  padding: 1px 7px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 5px;
   color: var(--muted);
   background: var(--bg);
 }
@@ -344,8 +308,6 @@ a:hover {
 }
 
 .pill {
-  position: relative;
-  z-index: 1;
   padding: 5px 13px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -639,7 +601,7 @@ code {
     padding: 16px 18px 18px;
   }
   .card .project-shot {
-    margin: -16px -18px 14px;
+    margin: 16px -18px -18px;
   }
   .cards-grid {
     grid-template-columns: 1fr;

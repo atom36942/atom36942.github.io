@@ -198,10 +198,10 @@ a:hover {
 }
 
 .card .project-shot {
-  margin: -20px -24px 16px;
+  margin: 18px -24px -22px;
   border-radius: 0;
   border: 0;
-  border-bottom: 1px solid var(--border);
+  border-top: 1px solid var(--border);
 }
 
 .panel-intro {
@@ -231,15 +231,7 @@ a:hover {
   font-weight: 500;
 }
 
-/* Project cards: screenshot, name, tagline, chips, buttons; the name's link covers the card */
-.project-card {
-  position: relative;
-}
-
-.project-card:focus-within {
-  border-color: var(--accent);
-}
-
+/* Project cards: name, tagline, chips, buttons, then the screenshot across the card's bottom */
 .project-shot {
   display: block;
   margin: -2px -4px 12px;
@@ -256,11 +248,6 @@ a:hover {
   height: 100%;
   object-fit: cover;
   object-position: top;
-  transition: transform 0.25s ease;
-}
-
-.project-card:hover .project-shot img {
-  transform: scale(1.015);
 }
 
 .project-title {
@@ -269,29 +256,6 @@ a:hover {
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.2;
-}
-
-.card-link {
-  color: var(--text);
-}
-
-.card-link:hover {
-  text-decoration: none;
-}
-
-.card-link:focus-visible {
-  outline: none;
-}
-
-.card-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 14px;
-}
-
-.project-card:hover .card-link {
-  color: var(--accent);
 }
 
 .project-tagline {
@@ -312,9 +276,9 @@ a:hover {
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.72rem;
   line-height: 1.5;
-  padding: 2px 9px;
+  padding: 1px 7px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 5px;
   color: var(--muted);
   background: var(--bg);
 }
@@ -344,8 +308,6 @@ a:hover {
 }
 
 .pill {
-  position: relative;
-  z-index: 1;
   padding: 5px 13px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -639,7 +601,7 @@ code {
     padding: 16px 18px 18px;
   }
   .card .project-shot {
-    margin: -16px -18px 14px;
+    margin: 16px -18px -18px;
   }
   .cards-grid {
     grid-template-columns: 1fr;
@@ -679,41 +641,41 @@ code {
     <section id="projects" class="tab-panel cards-stack" aria-labelledby="tab-projects">
       <article class="card project-card">
   <div class="card-content">
-  <div class="project-shot"><img src="assets/projects/pgquark-grid.jpg" alt="pgquark&#x27;s grid of a customer table with the row panel open" loading="lazy" width="1280" height="600"></div>
-  <h3 class="project-title"><a class="card-link" href="projects/pgquark.html">pgquark</a></h3>
+  <h3 class="project-title">pgquark</h3>
   <p class="project-tagline">A fast, safe Postgres client in your browser</p>
   <div class="chips"><span class="chip chip-kind">Tool</span><span class="chip">Rust</span><span class="chip">PostgreSQL</span><span class="chip">Browser</span><span class="chip-year">2026</span></div>
-  <div class="pills"><a class="pill" href="https://github.com/atom36942/pgquark" target="_blank" rel="noopener">GitHub ↗</a><a class="pill" href="https://github.com/atom36942/pgquark/releases/tag/v0.1.0" target="_blank" rel="noopener">Release v0.1.0 ↗</a></div>
+  <div class="pills"><a class="pill" href="projects/pgquark.html">About</a><a class="pill" href="https://github.com/atom36942/pgquark" target="_blank" rel="noopener">GitHub ↗</a><a class="pill" href="https://github.com/atom36942/pgquark/releases/tag/v0.1.0" target="_blank" rel="noopener">Release v0.1.0 ↗</a></div>
+  <div class="project-shot"><img src="assets/projects/pgquark-grid.jpg" alt="pgquark&#x27;s grid of a customer table with the row panel open" loading="lazy" width="1280" height="600"></div>
   </div>
 </article>
 
       <article class="card project-card">
   <div class="card-content">
-  <div class="project-shot"><img src="assets/projects/pulse-board.jpg" alt="Pulse Kanban board with tasks in five status columns" loading="lazy" width="1280" height="600"></div>
-  <h3 class="project-title"><a class="card-link" href="projects/pulse.html">pulse</a></h3>
+  <h3 class="project-title">pulse</h3>
   <p class="project-tagline">Task tracker for small teams: board, dashboard, calendar</p>
   <div class="chips"><span class="chip chip-kind">App</span><span class="chip">Built on Electron</span><span class="chip">JSON + Postgres</span><span class="chip-year">2026</span></div>
-  <div class="pills"><a class="pill" href="https://github.com/atom36942/pulse" target="_blank" rel="noopener">GitHub ↗</a></div>
+  <div class="pills"><a class="pill" href="projects/pulse.html">About</a><a class="pill" href="https://github.com/atom36942/pulse" target="_blank" rel="noopener">GitHub ↗</a></div>
+  <div class="project-shot"><img src="assets/projects/pulse-board.jpg" alt="Pulse Kanban board with tasks in five status columns" loading="lazy" width="1280" height="600"></div>
   </div>
 </article>
 
       <article class="card project-card">
   <div class="card-content">
-  <div class="project-shot"><img src="assets/projects/electron-api.jpg" alt="Electron&#x27;s built-in API page listing every route with its access and rate limit" loading="lazy" width="1280" height="600"></div>
-  <h3 class="project-title"><a class="card-link" href="projects/electron.html">electron</a></h3>
+  <h3 class="project-title">electron</h3>
   <p class="project-tagline">Postgres-first backend server in Rust</p>
   <div class="chips"><span class="chip chip-kind">Framework</span><span class="chip">Rust</span><span class="chip">PostgreSQL</span><span class="chip">AI Agents</span><span class="chip-year">2026</span></div>
-  <div class="pills"><a class="pill" href="notes/electron.html">Architecture Note ↗</a><a class="pill" href="https://github.com/atom36942/electron" target="_blank" rel="noopener">GitHub ↗</a></div>
+  <div class="pills"><a class="pill" href="projects/electron.html">About</a><a class="pill" href="notes/electron.html">Architecture Note ↗</a><a class="pill" href="https://github.com/atom36942/electron" target="_blank" rel="noopener">GitHub ↗</a></div>
+  <div class="project-shot"><img src="assets/projects/electron-api.jpg" alt="Electron&#x27;s built-in API page listing every route with its access and rate limit" loading="lazy" width="1280" height="600"></div>
   </div>
 </article>
 
       <article class="card project-card">
   <div class="card-content">
-  <div class="project-shot"><img src="assets/projects/atom-home.jpg" alt="Atom&#x27;s landing page with an animated atom" loading="lazy" width="1280" height="600"></div>
-  <h3 class="project-title"><a class="card-link" href="projects/atom.html">atom</a></h3>
+  <h3 class="project-title">atom</h3>
   <p class="project-tagline">FastAPI framework for production backends</p>
   <div class="chips"><span class="chip chip-kind">Framework</span><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Redis</span><span class="chip-year">2025</span></div>
-  <div class="pills"><a class="pill" href="https://github.com/atom36942/atom" target="_blank" rel="noopener">GitHub ↗</a></div>
+  <div class="pills"><a class="pill" href="projects/atom.html">About</a><a class="pill" href="https://github.com/atom36942/atom" target="_blank" rel="noopener">GitHub ↗</a></div>
+  <div class="project-shot"><img src="assets/projects/atom-home.jpg" alt="Atom&#x27;s landing page with an animated atom" loading="lazy" width="1280" height="600"></div>
   </div>
 </article>
     </section>

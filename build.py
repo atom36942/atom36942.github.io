@@ -131,22 +131,21 @@ def chips(p: dict) -> str:
 
 
 def project_tile(p: dict, prefix: str) -> str:
-    """One project as its own card: screenshot, name and tagline, chips, buttons; the whole card opens its page."""
+    """One project as its own card: name, one line, tags, buttons (About opens its page), then the screenshot."""
     page_url = f'{prefix}projects/{p["id"]}.html'
+    buttons = f'<a class="pill" href="{page_url}">About</a>' + "".join(
+        f'<a class="pill" href="{escape(rel(l["url"], prefix))}"{link_attrs(l["url"])}>{escape(l["label"])} ↗</a>' for l in p.get("links", [])
+    )
     image = (
-        f'  <div class="project-shot"><img src="{prefix}{escape(p["image"])}" alt="{escape(p["image_alt"])}" loading="lazy" width="1280" height="600"></div>\n'
+        f'\n  <div class="project-shot"><img src="{prefix}{escape(p["image"])}" alt="{escape(p["image_alt"])}" loading="lazy" width="1280" height="600"></div>'
         if p.get("image")
         else ""
     )
-    buttons = "".join(
-        f'<a class="pill" href="{escape(rel(l["url"], prefix))}"{link_attrs(l["url"])}>{escape(l["label"])} ↗</a>' for l in p.get("links", [])
-    )
     return card(
-        f"{image}"
-        f'  <h3 class="project-title"><a class="card-link" href="{page_url}">{escape(p["title"])}</a></h3>\n'
+        f'  <h3 class="project-title">{escape(p["title"])}</h3>\n'
         f'  <p class="project-tagline">{escape(p["tagline"])}</p>\n'
         f'  <div class="chips">{chips(p)}</div>\n'
-        f'  <div class="pills">{buttons}</div>',
+        f'  <div class="pills">{buttons}</div>{image}',
         cls="project-card",
     )
 
