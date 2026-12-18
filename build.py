@@ -133,7 +133,7 @@ def chips(p: dict) -> str:
 def project_tile(p: dict, prefix: str) -> str:
     """One project as its own card: name, one line, screenshot, tags, buttons (About opens its page)."""
     page_url = f'{prefix}projects/{p["id"]}.html'
-    buttons = f'<a class="pill" href="{page_url}">About</a>' + "".join(
+    buttons = f'<a class="pill" href="{page_url}" target="_blank" rel="noopener">About ↗</a>' + "".join(
         f'<a class="pill" href="{escape(rel(l["url"], prefix))}"{link_attrs(l["url"])}>{escape(l["label"])} ↗</a>' for l in p.get("links", [])
     )
     image = (
