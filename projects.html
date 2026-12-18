@@ -5,7 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <title>Projects — Atur Agrawal</title>
-  <meta name="description" content="Open-source systems, AI infrastructure, and applied engineering projects by Atur Agrawal.">
+  <meta name="description" content="Open-source frameworks and apps by Atur Agrawal: Atom, Electron and Pulse.">
+  <link rel="canonical" href="https://atom36942.github.io/projects.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://atom36942.github.io/projects.html">
+  <meta property="og:title" content="Projects — Atur Agrawal">
+  <meta property="og:description" content="Open-source frameworks and apps by Atur Agrawal: Atom, Electron and Pulse.">
+  <meta property="og:image" content="https://atom36942.github.io/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Projects — Atur Agrawal">
+  <meta name="twitter:description" content="Open-source frameworks and apps by Atur Agrawal: Atom, Electron and Pulse.">
+  <meta name="twitter:image" content="https://atom36942.github.io/assets/og.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -266,6 +277,131 @@ a:hover {
   font-weight: 500;
 }
 
+/* Project screenshots and links */
+.project-shot {
+  display: block;
+  margin: -2px -4px 12px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  aspect-ratio: 1280 / 600;
+  background: var(--surface);
+}
+
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.25s ease;
+}
+
+.project-shot:hover img {
+  transform: scale(1.015);
+}
+
+a.project-row-title {
+  color: var(--text);
+}
+
+a.project-row-title:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.project-row-role {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.project-row-desc.has-links {
+  margin-bottom: 6px;
+}
+
+.project-row > .project-row-desc:last-child {
+  margin-bottom: 0;
+}
+
+.project-list.spaced {
+  margin-top: 14px;
+}
+
+/* Inner pages */
+.back {
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+}
+
+.hero-small {
+  margin-bottom: 28px;
+}
+
+.hero-small .hero-name {
+  font-size: clamp(2rem, 5vw, 2.6rem);
+}
+
+.shot {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shot figcaption {
+  padding: 9px 16px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+.section-title {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 18px 0 8px;
+}
+
+.highlights {
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.highlights li {
+  margin-bottom: 4px;
+}
+
+.code {
+  margin-top: 4px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  overflow-x: auto;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.88em;
+}
+
+.note-title {
+  font-size: 1.55rem;
+}
+
 /* Interests Grid inside About Card */
 .interests-grid {
   display: grid;
@@ -346,43 +482,50 @@ a:hover {
   .interests-grid {
     grid-template-columns: 1fr;
   }
+  .project-row-head {
+    flex-direction: column;
+    gap: 0;
+  }
 }
 
   </style>
 </head>
 <body>
   <main class="container">
-    <p style="margin-bottom: 24px; font-size: 0.9rem;"><a href="index.html">← Back</a></p>
-    <header class="hero" style="margin-bottom: 28px;">
-      <h1 class="hero-name" style="font-size: clamp(2rem, 5vw, 2.6rem);">Projects</h1>
+    <p class="back"><a href="index.html">← Home</a></p>
+    <header class="hero hero-small">
+      <h1 class="hero-name">Projects</h1>
+      <p class="hero-intro">Open-source frameworks and the apps built on them.</p>
     </header>
-    <section class="cards-stack" aria-label="All projects">
-      <article id="pulse" class="card">
-  <div class="card-header">
-    <h2 class="card-title">pulse</h2>
+    <div class="project-list">
+      <div class="project-row">
+  <a class="project-shot" href="projects/pulse.html" aria-label="pulse: details"><img src="assets/projects/pulse-board.jpg" alt="Pulse Kanban board with tasks in five status columns" loading="lazy" width="1280" height="600"></a>
+  <div class="project-row-head">
+    <a class="project-row-title" href="projects/pulse.html">pulse</a>
+    <span class="project-row-meta">2026 · Built on Electron · JSON + Postgres</span>
   </div>
-  <div class="card-content">
-    <div class="card-body"><p>Open-source task tracker for small teams—Kanban board, table, dashboard, calendar, Markdown comments, CSV export, and user management in one page, built on Electron with zero backend code (3 JSON files + tests).</p></div>
-      <div class="card-links"><a href="https://github.com/atom36942/pulse" target="_blank" rel="noopener">GitHub ↗</a></div>
+  <p class="project-row-desc">Open-source task tracker for small teams—Kanban board, table, dashboard, calendar, Markdown comments, CSV export, and user management in one page, built on Electron with zero backend code (3 JSON files + tests).</p>
+  <div class="project-row-links"><a href="projects/pulse.html">Details →</a> <a href="https://github.com/atom36942/pulse" target="_blank" rel="noopener">GitHub ↗</a></div>
+</div>
+      <div class="project-row">
+  <a class="project-shot" href="projects/electron.html" aria-label="electron: details"><img src="assets/projects/electron-api.jpg" alt="Electron&#x27;s built-in API page listing every route with its access and rate limit" loading="lazy" width="1280" height="600"></a>
+  <div class="project-row-head">
+    <a class="project-row-title" href="projects/electron.html">electron</a>
+    <span class="project-row-meta">2026 · Rust · PostgreSQL · AI Agents</span>
   </div>
-</article><article id="electron" class="card">
-  <div class="card-header">
-    <h2 class="card-title">electron</h2>
+  <p class="project-row-desc">Postgres-first backend server in Rust. One database and one server are the entire backend—tables, routes, and access rules live in JSON and SQL files and are checked at startup.</p>
+  <div class="project-row-links"><a href="projects/electron.html">Details →</a> <a href="notes/electron.html">Architecture Note ↗</a> <a href="https://github.com/atom36942/electron" target="_blank" rel="noopener">GitHub ↗</a></div>
+</div>
+      <div class="project-row">
+  <a class="project-shot" href="projects/atom.html" aria-label="atom: details"><img src="assets/projects/atom-home.jpg" alt="Atom&#x27;s landing page with an animated atom" loading="lazy" width="1280" height="600"></a>
+  <div class="project-row-head">
+    <a class="project-row-title" href="projects/atom.html">atom</a>
+    <span class="project-row-meta">2025 · Python · FastAPI · Redis</span>
   </div>
-  <div class="card-content">
-    <div class="card-body"><p>Postgres-first backend server in Rust. One database and one server are the entire backend—tables, routes, and access rules live in JSON and SQL files and are checked at startup.</p></div>
-      <div class="card-links"><a href="notes/electron.html">Architecture Note ↗</a> <a href="https://github.com/atom36942/electron" target="_blank" rel="noopener">GitHub ↗</a></div>
-  </div>
-</article><article id="atom" class="card">
-  <div class="card-header">
-    <h2 class="card-title">atom</h2>
-  </div>
-  <div class="card-content">
-    <div class="card-body"><p>FastAPI framework for production backends with built-in auth, CRUD, caching, rate limits, and queues—cutting development time by ~50%.</p></div>
-      <div class="card-links"><a href="https://github.com/atom36942/atom" target="_blank" rel="noopener">GitHub ↗</a></div>
-  </div>
-</article>
-    </section>
+  <p class="project-row-desc">FastAPI framework for production backends with built-in auth, CRUD, caching, rate limits, and queues—cutting development time by ~50%.</p>
+  <div class="project-row-links"><a href="projects/atom.html">Details →</a> <a href="https://github.com/atom36942/atom" target="_blank" rel="noopener">GitHub ↗</a></div>
+</div>
+    </div>
   </main>
 </body>
 </html>

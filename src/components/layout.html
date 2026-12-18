@@ -4,19 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>{{TITLE}}</title>
-  <meta name="description" content="{{DESCRIPTION}}">
-
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="{{TITLE}}">
-  <meta property="og:description" content="{{DESCRIPTION}}">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{{TITLE}}">
-  <meta name="twitter:description" content="{{DESCRIPTION}}">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  {{HEAD}}
   <style>
 {{INLINE_CSS}}
   </style>
@@ -25,7 +13,8 @@
   <main class="container">
     {{HERO_SECTION}}
 
-    <section class="cards-stack" aria-label="About, interests, and journey">
+    <section class="cards-stack" aria-label="Projects, about, and journey">
+      {{PROJECTS_CARD}}
       {{ABOUT_CARD}}
       {{JOURNEY_CARDS}}
     </section>

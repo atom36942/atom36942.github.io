@@ -6,6 +6,17 @@
   <meta name="color-scheme" content="light dark">
   <title>Why Electron — Atur Agrawal</title>
   <meta name="description" content="Architecture note on Electron: a Postgres-first Rust backend server built for AI agents and minimal backend complexity.">
+  <link rel="canonical" href="https://atom36942.github.io/notes/electron.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://atom36942.github.io/notes/electron.html">
+  <meta property="og:title" content="Why Electron — Atur Agrawal">
+  <meta property="og:description" content="Architecture note on Electron: a Postgres-first Rust backend server built for AI agents and minimal backend complexity.">
+  <meta property="og:image" content="https://atom36942.github.io/assets/projects/electron-api.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why Electron — Atur Agrawal">
+  <meta name="twitter:description" content="Architecture note on Electron: a Postgres-first Rust backend server built for AI agents and minimal backend complexity.">
+  <meta name="twitter:image" content="https://atom36942.github.io/assets/projects/electron-api.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -266,6 +277,131 @@ a:hover {
   font-weight: 500;
 }
 
+/* Project screenshots and links */
+.project-shot {
+  display: block;
+  margin: -2px -4px 12px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  aspect-ratio: 1280 / 600;
+  background: var(--surface);
+}
+
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.25s ease;
+}
+
+.project-shot:hover img {
+  transform: scale(1.015);
+}
+
+a.project-row-title {
+  color: var(--text);
+}
+
+a.project-row-title:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.project-row-role {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.project-row-desc.has-links {
+  margin-bottom: 6px;
+}
+
+.project-row > .project-row-desc:last-child {
+  margin-bottom: 0;
+}
+
+.project-list.spaced {
+  margin-top: 14px;
+}
+
+/* Inner pages */
+.back {
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+}
+
+.hero-small {
+  margin-bottom: 28px;
+}
+
+.hero-small .hero-name {
+  font-size: clamp(2rem, 5vw, 2.6rem);
+}
+
+.shot {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shot figcaption {
+  padding: 9px 16px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+.section-title {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 18px 0 8px;
+}
+
+.highlights {
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.highlights li {
+  margin-bottom: 4px;
+}
+
+.code {
+  margin-top: 4px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  overflow-x: auto;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.88em;
+}
+
+.note-title {
+  font-size: 1.55rem;
+}
+
 /* Interests Grid inside About Card */
 .interests-grid {
   display: grid;
@@ -346,16 +482,20 @@ a:hover {
   .interests-grid {
     grid-template-columns: 1fr;
   }
+  .project-row-head {
+    flex-direction: column;
+    gap: 0;
+  }
 }
 
   </style>
 </head>
 <body>
   <main class="container">
-    <p style="margin-bottom: 24px; font-size: 0.9rem;"><a href="../index.html">← Back</a></p>
+    <p class="back"><a href="../index.html">← Home</a> · <a href="../projects/electron.html">Electron</a></p>
     <article class="card">
       <div class="card-header">
-        <h1 class="card-title" style="font-size: 1.55rem;">Why Electron: One Postgres, One Server</h1>
+        <h1 class="card-title note-title">Why Electron: One Postgres, One Server</h1>
       </div>
       <div class="card-content">
       <div class="card-body">
@@ -367,7 +507,7 @@ a:hover {
       </div>
       <div class="card-links">
         <a href="https://github.com/atom36942/electron" target="_blank" rel="noopener">View Electron on GitHub ↗</a>
-        <a href="../index.html">← Back</a>
+        <a href="../projects/electron.html">Electron project page</a>
       </div>
       </div>
     </article>

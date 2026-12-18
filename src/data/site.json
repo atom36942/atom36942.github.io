@@ -1,14 +1,31 @@
 {
+  "site_url": "https://atom36942.github.io",
   "name": "Atur Agrawal",
   "heading": "Technical Architect",
   "tagline": "System Architect · Solving real problems",
   "email": "atom36942@gmail.com",
   "primary_links": [
-    { "label": "Email", "url": "mailto:atom36942@gmail.com" },
-    { "label": "Projects", "url": "projects.html" },
-    { "label": "GitHub", "url": "https://github.com/atom36942" },
-    { "label": "LinkedIn", "url": "https://linkedin.com/in/aturagrawal" },
-    { "label": "Resume", "url": "assets/Atur_Agrawal_Resume.pdf", "download": true }
+    {
+      "label": "Email",
+      "url": "mailto:atom36942@gmail.com"
+    },
+    {
+      "label": "Projects",
+      "url": "projects.html"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/atom36942"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/aturagrawal"
+    },
+    {
+      "label": "Resume",
+      "url": "assets/Atur_Agrawal_Resume.pdf",
+      "download": true
+    }
   ],
   "about_card": {
     "label": "About & Interests",
@@ -20,10 +37,22 @@
       "My core view is that reality is non-dual — not something to be found, but something that simply is."
     ],
     "interests": [
-      { "name": "Technology & AI", "note": "Scalable systems, AI agents, Postgres backends." },
-      { "name": "Science & Philosophy", "note": "Physics, inquiry, and Advaita Vedanta." },
-      { "name": "Inspirations", "note": "Nikola Tesla, Christopher Nolan, Schrödinger, Ramana Maharshi." },
-      { "name": "Startups", "note": "Building 0-to-1 and owning outcomes." }
+      {
+        "name": "Technology & AI",
+        "note": "Scalable systems, AI agents, Postgres backends."
+      },
+      {
+        "name": "Science & Philosophy",
+        "note": "Physics, inquiry, and Advaita Vedanta."
+      },
+      {
+        "name": "Inspirations",
+        "note": "Nikola Tesla, Christopher Nolan, Schrödinger, Ramana Maharshi."
+      },
+      {
+        "name": "Startups",
+        "note": "Building 0-to-1 and owning outcomes."
+      }
     ],
     "motivation": {
       "label": "Now",
@@ -38,8 +67,32 @@
       "featured": true,
       "summary": "Open-source task tracker for small teams—Kanban board, table, dashboard, calendar, Markdown comments, CSV export, and user management in one page, built on Electron with zero backend code (3 JSON files + tests).",
       "links": [
-        { "label": "GitHub", "url": "https://github.com/atom36942/pulse" }
-      ]
+        {
+          "label": "GitHub",
+          "url": "https://github.com/atom36942/pulse"
+        }
+      ],
+      "image": "assets/projects/pulse-board.jpg",
+      "image_alt": "Pulse Kanban board with tasks in five status columns",
+      "gallery": [
+        {
+          "src": "assets/projects/pulse-task.jpg",
+          "alt": "Pulse task detail with status, priority and Markdown comments"
+        }
+      ],
+      "paragraphs": [
+        "Pulse is a task tracker for small teams, built to show how far a backend can go with no backend code at all. It runs on Electron: the whole server side is three JSON files (tables, access rules, settings) and a test file. Everything else is one page of plain HTML, CSS and JavaScript.",
+        "Every call the page makes is one of Electron's built-in routes. Ownership is enforced by the server's access rules: a task is changed only by its creator or assignee, and managers get named permissions to edit anyone's task or manage users."
+      ],
+      "highlights": [
+        "Kanban board with drag and drop, and a table view with paging",
+        "Dashboard of tasks by assignee and status, and a calendar of due dates",
+        "Comments and descriptions in Markdown, drawn by the page with no library",
+        "CSV export with labels in place of codes, and shareable task links",
+        "User management with per-user permissions",
+        "Zero backend code: schema.json, api.json, settings.json and tests.json"
+      ],
+      "run": "cargo install --git https://github.com/atom36942/electron --tag v1.3.0 electron\ngit clone https://github.com/atom36942/pulse && cd pulse\n# .env: config_postgres_url, config_token_secret_key, config_root_user_password\nelectron"
     },
     {
       "id": "electron",
@@ -48,9 +101,31 @@
       "featured": true,
       "summary": "Postgres-first backend server in Rust. One database and one server are the entire backend—tables, routes, and access rules live in JSON and SQL files and are checked at startup.",
       "links": [
-        { "label": "Architecture Note", "url": "notes/electron.html" },
-        { "label": "GitHub", "url": "https://github.com/atom36942/electron" }
-      ]
+        {
+          "label": "Architecture Note",
+          "url": "notes/electron.html"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/atom36942/electron"
+        }
+      ],
+      "image": "assets/projects/electron-api.jpg",
+      "image_alt": "Electron's built-in API page listing every route with its access and rate limit",
+      "gallery": [],
+      "paragraphs": [
+        "Electron is a Postgres-first server in Rust: one Postgres database and one server are the whole backend. A project is a few JSON files and SQL files, checked when the server starts, plus Rust code only where Postgres cannot do the work.",
+        "It is built for AI agents as much as for people. The rules for building a project are packed into the program itself (electron guide), every file is checked at start, and tests.json runs routes on a database of its own, so an agent works inside a small, verifiable surface instead of generating boilerplate."
+      ],
+      "highlights": [
+        "Users, tokens, roles and permissions built in",
+        "Read, filter, relate, group, export, create, update, delete and import on any table",
+        "Access rules per route and table in api.json; tables and indexes in schema.json",
+        "electron schema-plan shows every database change before it happens",
+        "Rate limits, caching in memory or Redis, scheduled jobs and an API log",
+        "Built-in pages to browse the API and monitor the server"
+      ],
+      "run": "cargo install --locked --git https://github.com/atom36942/electron --tag v1.3.0 electron\nelectron new myapp && cd myapp\nelectron guide"
     },
     {
       "id": "atom",
@@ -59,8 +134,27 @@
       "featured": true,
       "summary": "FastAPI framework for production backends with built-in auth, CRUD, caching, rate limits, and queues—cutting development time by ~50%.",
       "links": [
-        { "label": "GitHub", "url": "https://github.com/atom36942/atom" }
-      ]
+        {
+          "label": "GitHub",
+          "url": "https://github.com/atom36942/atom"
+        }
+      ],
+      "image": "assets/projects/atom-home.jpg",
+      "image_alt": "Atom's landing page with an animated atom",
+      "gallery": [],
+      "paragraphs": [
+        "Atom is a batteries-included FastAPI framework for production backends: auth, CRUD over any table, caching, rate limits, queues, workers, web pages and optional integrations, all driven by config.",
+        "A project's own code lives in *_extend paths, so updating Atom never overwrites it: python3 sync.py replaces Atom's files with the latest, and an AI agent brings the project's code in line with the shared rules in AGENTS.md. Every project shares the same layout, so any developer can open any of them and know where things are."
+      ],
+      "highlights": [
+        "Login, tokens, roles and admin routes out of the box",
+        "CRUD, filters, export and import over any table, from config",
+        "Caching, rate limits, queues and background workers",
+        "One-command updates with sync.py; project code is never touched",
+        "Rules for developers and AI agents in one AGENTS.md, checked by script.check",
+        "Runs on Python 3.14 with Postgres; Redis and cloud services optional"
+      ],
+      "run": "mkdir myapp && cd myapp && git init\ncurl -fsSL -o sync.py https://raw.githubusercontent.com/atom36942/atom/main/sync.py\npython3 sync.py\nvenv/bin/python main.py"
     }
   ],
   "sections": [
@@ -127,7 +221,10 @@
         }
       ],
       "links": [
-        { "label": "Tracxn", "url": "https://tracxn.com/d/companies/flathood/__U-CZbx7qO73q4eLGJF9SQfjI9_J9NXCu3qWDtpds0AA" }
+        {
+          "label": "Tracxn",
+          "url": "https://tracxn.com/d/companies/flathood/__U-CZbx7qO73q4eLGJF9SQfjI9_J9NXCu3qWDtpds0AA"
+        }
       ]
     },
     {
@@ -143,7 +240,10 @@
           "meta": "",
           "highlight": "Making short films and experimenting with storytelling just for the joy of it.",
           "links": [
-            { "label": "YouTube", "url": "https://www.youtube.com/@atur42" }
+            {
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@atur42"
+            }
           ]
         },
         {
@@ -152,7 +252,10 @@
           "meta": "",
           "highlight": "Clicking photos whenever something catches my eye—light, places, and everyday moments.",
           "links": [
-            { "label": "Flickr", "url": "https://www.flickr.com/photos/aturagrawal/" }
+            {
+              "label": "Flickr",
+              "url": "https://www.flickr.com/photos/aturagrawal/"
+            }
           ]
         }
       ],
@@ -171,7 +274,10 @@
           "meta": "2009 – 2013 · Varanasi",
           "highlight": "Completed my B.Tech in Electrical Engineering from IIT-BHU. It gave me a strong grounding in engineering fundamentals and how to break down complex problems.",
           "links": [
-            { "label": "IIT-BHU", "url": "https://www.iitbhu.ac.in" }
+            {
+              "label": "IIT-BHU",
+              "url": "https://www.iitbhu.ac.in"
+            }
           ]
         },
         {
@@ -180,8 +286,14 @@
           "meta": "New Delhi & Muzaffarpur",
           "highlight": "Completed high school at Sanskriti School, Chanakyapuri (New Delhi) and early schooling at North Point Children's School, Muzaffarpur (Bihar).",
           "links": [
-            { "label": "Sanskriti School, Delhi", "url": "https://sanskritischool.edu.in/" },
-            { "label": "North Point Children's School, Muzaffarpur", "url": "https://npchildrensschool.com/" }
+            {
+              "label": "Sanskriti School, Delhi",
+              "url": "https://sanskritischool.edu.in/"
+            },
+            {
+              "label": "North Point Children's School, Muzaffarpur",
+              "url": "https://npchildrensschool.com/"
+            }
           ]
         }
       ],
