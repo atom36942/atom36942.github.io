@@ -186,6 +186,30 @@ a:hover {
   padding: 20px 24px 22px;
 }
 
+/* a tab's cards: each item its own card; small ones (interests) two to a row */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.card-small .card-content {
+  padding: 16px 20px;
+}
+
+.card .project-shot {
+  margin: -20px -24px 16px;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-intro {
+  font-size: 0.98rem;
+  color: var(--muted);
+  padding: 0 4px;
+}
+
 .card-body p {
   font-size: 0.96rem;
   color: var(--muted);
@@ -208,43 +232,6 @@ a:hover {
 }
 
 /* Featured Projects list inside Projects card */
-.project-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 4px;
-}
-
-.project-row {
-  padding: 14px 16px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--bg);
-  transition: border-color 0.15s ease;
-}
-
-.project-row:hover {
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-}
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  padding: 7px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
-  font-size: 0.86rem;
-  font-weight: 500;
-  transition: border-color 0.15s ease;
-}
-
-.btn-secondary:hover {
-  border-color: var(--accent);
-  text-decoration: none;
-}
-
 .project-row-head {
   display: flex;
   justify-content: space-between;
@@ -315,18 +302,6 @@ a.project-row-title:hover {
 .project-row-role {
   font-weight: 400;
   color: var(--muted);
-}
-
-.project-row-desc.has-links {
-  margin-bottom: 6px;
-}
-
-.project-row > .project-row-desc:last-child {
-  margin-bottom: 0;
-}
-
-.project-list.spaced {
-  margin-top: 14px;
 }
 
 /* Inner pages */
@@ -405,15 +380,6 @@ code {
 }
 
 /* Interests Grid inside About Card */
-.interests-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px 20px;
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-}
-
 .interest-name {
   font-size: 0.94rem;
   font-weight: 600;
@@ -427,12 +393,6 @@ code {
   line-height: 1.5;
 }
 
-.about-motivation {
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-}
-
 .about-motivation-label {
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.75rem;
@@ -441,11 +401,6 @@ code {
   letter-spacing: 0.07em;
   color: var(--accent);
   margin-bottom: 6px;
-}
-
-.about-motivation p {
-  font-size: 0.96rem;
-  color: var(--text);
 }
 
 /* Section tabs: plain jump links without JavaScript, a tablist with it */
@@ -526,64 +481,6 @@ code {
 }
 
 /* Contact tab */
-.contact-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-}
-
-.contact-row {
-  display: grid;
-  grid-template-columns: 110px 1fr;
-  align-items: center;
-  gap: 4px 16px;
-  padding: 11px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.95rem;
-}
-
-.contact-row:first-child {
-  padding-top: 2px;
-}
-
-.contact-row:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-.contact-label {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.74rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--muted);
-}
-
-.contact-value {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  font-weight: 500;
-}
-
-.copy-btn {
-  margin-left: 8px;
-  padding: 2px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 0.78rem;
-  font-weight: 500;
-  cursor: pointer;
-  vertical-align: 1px;
-}
-
-.copy-btn:hover {
-  border-color: var(--accent);
-}
-
 /* Toast Notification */
 .toast {
   position: fixed;
@@ -617,7 +514,10 @@ code {
   .card-content {
     padding: 16px 18px 18px;
   }
-  .interests-grid {
+  .card .project-shot {
+    margin: -16px -18px 14px;
+  }
+  .cards-grid {
     grid-template-columns: 1fr;
   }
   .project-row-head {
@@ -643,27 +543,22 @@ code {
   <div class="hero-heading">Technical Architect</div>
   <p class="hero-tagline">System Architect · Solving real problems</p>
   <div class="hero-links">
-      <button type="button" id="email-btn" data-email="atom36942@gmail.com">Email</button> <a href="projects.html">Projects</a> <a href="https://github.com/atom36942" target="_blank" rel="noopener">GitHub</a> <a href="https://linkedin.com/in/aturagrawal" target="_blank" rel="noopener">LinkedIn</a> <a href="assets/Atur_Agrawal_Resume.pdf" download>Resume ↓</a>
+      <button type="button" id="email-btn" data-email="atom36942@gmail.com" title="Copy atom36942@gmail.com">Email</button> <a href="https://github.com/atom36942" target="_blank" rel="noopener">GitHub</a> <a href="https://linkedin.com/in/aturagrawal" target="_blank" rel="noopener">LinkedIn</a> <a href="assets/Atur_Agrawal_Resume.pdf" download>Resume ↓</a>
   </div>
 </header>
 
     <nav class="tabs" aria-label="Sections">
       <a href="#projects" id="tab-projects" class="tab">Projects</a>
-      <a href="#experience" id="tab-experience" class="tab">Experience</a>
       <a href="#about" id="tab-about" class="tab">About</a>
+      <a href="#startup" id="tab-startup" class="tab">Startup</a>
+      <a href="#experience" id="tab-experience" class="tab">Experience</a>
       <a href="#creative" id="tab-creative" class="tab">Creative</a>
       <a href="#education" id="tab-education" class="tab">Education</a>
-      <a href="#contact" id="tab-contact" class="tab">Contact</a>
     </nav>
 
     <section id="projects" class="tab-panel cards-stack" aria-labelledby="tab-projects">
       <article class="card">
-  <div class="card-header">
-    <h2 class="card-title">Open-source projects</h2>
-  </div>
   <div class="card-content">
-    <div class="project-list">
-    <div class="project-row">
   <a class="project-shot" href="projects/pgquark.html" aria-label="pgquark: details"><img src="assets/projects/pgquark-grid.jpg" alt="pgquark&#x27;s grid of a customer table with the row panel open" loading="lazy" width="1280" height="600"></a>
   <div class="project-row-head">
     <a class="project-row-title" href="projects/pgquark.html">pgquark</a>
@@ -671,8 +566,11 @@ code {
   </div>
   <p class="project-row-desc">A fast, safe Postgres client in your browser, from one small Rust binary: browse every schema, page through big tables by key, edit rows with conflict checks, run SQL with EXPLAIN, stream downloads and check the database&#x27;s health.</p>
   <div class="project-row-links"><a href="projects/pgquark.html">Details →</a> <a href="https://github.com/atom36942/pgquark" target="_blank" rel="noopener">GitHub ↗</a> <a href="https://github.com/atom36942/pgquark/releases/tag/v0.1.0" target="_blank" rel="noopener">Release v0.1.0 ↗</a></div>
-</div>
-    <div class="project-row">
+  </div>
+</article>
+
+      <article class="card">
+  <div class="card-content">
   <a class="project-shot" href="projects/pulse.html" aria-label="pulse: details"><img src="assets/projects/pulse-board.jpg" alt="Pulse Kanban board with tasks in five status columns" loading="lazy" width="1280" height="600"></a>
   <div class="project-row-head">
     <a class="project-row-title" href="projects/pulse.html">pulse</a>
@@ -680,8 +578,11 @@ code {
   </div>
   <p class="project-row-desc">Open-source task tracker for small teams—Kanban board, table, dashboard, calendar, Markdown comments, CSV export, and user management in one page, built on Electron with zero backend code (3 JSON files + tests).</p>
   <div class="project-row-links"><a href="projects/pulse.html">Details →</a> <a href="https://github.com/atom36942/pulse" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div>
-    <div class="project-row">
+  </div>
+</article>
+
+      <article class="card">
+  <div class="card-content">
   <a class="project-shot" href="projects/electron.html" aria-label="electron: details"><img src="assets/projects/electron-api.jpg" alt="Electron&#x27;s built-in API page listing every route with its access and rate limit" loading="lazy" width="1280" height="600"></a>
   <div class="project-row-head">
     <a class="project-row-title" href="projects/electron.html">electron</a>
@@ -689,8 +590,11 @@ code {
   </div>
   <p class="project-row-desc">Postgres-first backend server in Rust. One database and one server are the entire backend—tables, routes, and access rules live in JSON and SQL files and are checked at startup.</p>
   <div class="project-row-links"><a href="projects/electron.html">Details →</a> <a href="notes/electron.html">Architecture Note ↗</a> <a href="https://github.com/atom36942/electron" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div>
-    <div class="project-row">
+  </div>
+</article>
+
+      <article class="card">
+  <div class="card-content">
   <a class="project-shot" href="projects/atom.html" aria-label="atom: details"><img src="assets/projects/atom-home.jpg" alt="Atom&#x27;s landing page with an animated atom" loading="lazy" width="1280" height="600"></a>
   <div class="project-row-head">
     <a class="project-row-title" href="projects/atom.html">atom</a>
@@ -698,203 +602,174 @@ code {
   </div>
   <p class="project-row-desc">FastAPI framework for production backends with built-in auth, CRUD, caching, rate limits, and queues—cutting development time by ~50%.</p>
   <div class="project-row-links"><a href="projects/atom.html">Details →</a> <a href="https://github.com/atom36942/atom" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div>
-    </div>
-  </div>
-</article>
-    </section>
-
-    <section id="experience" class="tab-panel cards-stack" aria-labelledby="tab-experience">
-      <article id="work" class="card">
-  <div class="card-header">
-    <h2 class="card-title">Work Life</h2>
-  </div>
-  <div class="card-content">
-    <div class="card-body">
-        <p>10+ years across startups and enterprise technology—leading cross-functional teams of 100+ engineers, product, and operations.</p>
-    </div>
-    <div class="project-list spaced">
-      <div class="project-row">
-  <div class="project-row-head">
-    <span class="project-row-title">MGH Group · <span class="project-row-role">Deputy General Manager – Tech</span></span>
-    <span class="project-row-meta">03/2026 – Present · Bengaluru</span>
-  </div>
-  <p class="project-row-desc">Built and deployed production AI and LLM automation systems to streamline freight forwarding and logistics workflows.</p>
-</div> <div class="project-row">
-  <div class="project-row-head">
-    <span class="project-row-title">Leader Group · <span class="project-row-role">Senior Technical Product Manager</span></span>
-    <span class="project-row-meta">04/2025 – 02/2026 · Bengaluru</span>
-  </div>
-  <p class="project-row-desc">Shipped PDF-based RAG systems, chatbots, and automated evaluation pipelines alongside analytics, DMS, and IoT tracking platforms.</p>
-</div> <div class="project-row">
-  <div class="project-row-head">
-    <span class="project-row-title">KaptureCX · <span class="project-row-role">Senior Technical Product Manager</span></span>
-    <span class="project-row-meta">07/2023 – 06/2024 · Bengaluru</span>
-  </div>
-  <p class="project-row-desc">Led enterprise product delivery for consumer durables clients including Onida, Philips, and Bajaj.</p>
-</div> <div class="project-row">
-  <div class="project-row-head">
-    <span class="project-row-title">Anar · <span class="project-row-role">Technical Product Manager</span></span>
-    <span class="project-row-meta">07/2021 – 07/2022 · Remote</span>
-  </div>
-  <p class="project-row-desc">Built internal tools, monetization features, and dashboards (Retool, JS, REST APIs, SQL) and managed engineering delivery.</p>
-</div> <div class="project-row">
-  <div class="project-row-head">
-    <span class="project-row-title">Doubtnut · <span class="project-row-role">Product Manager</span></span>
-    <span class="project-row-meta">11/2019 – 08/2020 · Gurgaon</span>
-  </div>
-  <p class="project-row-desc">Launched 0-to-1 video/community features and the platform&#x27;s first monetization engine, driving 100%+ engagement growth.</p>
-</div> <div class="project-row">
-  <div class="project-row-head">
-    <span class="project-row-title">Loconav &amp; Magicpin · <span class="project-row-role">General Manager / Senior Manager</span></span>
-    <span class="project-row-meta">11/2017 – 09/2019 · Gurgaon</span>
-  </div>
-  <p class="project-row-desc">Scaled operations and built BI/data workflows from scratch across two $50M+ funded startups, lifting partner NPS to 50+.</p>
-</div>
-    </div>
-  </div>
-</article>
-
-      <article id="startup" class="card">
-  <div class="card-header">
-    <h2 class="card-title">Startup</h2>
-  </div>
-  <div class="card-content">
-    <div class="project-list">
-      <div class="project-row">
-  <div class="project-row-head">
-    <span class="project-row-title">FlatHood · <span class="project-row-role">Co-Founder &amp; CEO</span></span>
-    <span class="project-row-meta">09/2015 – 08/2017 · Delhi-NCR</span>
-  </div>
-  <p class="project-row-desc">Founded and raised angel funding for an affordable urban housing startup. Owned 0-to-1 product, technology, property acquisition, leasing, and sales—scaling to 500+ homes across Delhi-NCR.</p>
-</div>
-    </div>
-      <div class="card-links"><a href="https://tracxn.com/d/companies/flathood/__U-CZbx7qO73q4eLGJF9SQfjI9_J9NXCu3qWDtpds0AA" target="_blank" rel="noopener">Tracxn ↗</a></div>
   </div>
 </article>
     </section>
 
     <section id="about" class="tab-panel cards-stack" aria-labelledby="tab-about">
       <article class="card">
-  <div class="card-header">
-    <h2 class="card-title">About &amp; Interests</h2>
-  </div>
   <div class="card-content">
     <div class="card-body">
     <p>Technical architect focused on designing scalable systems from first principles, with emphasis on clarity, reusable architecture, and long-term product reliability. Creator of open-source projects including atom and electron — built to reduce development time while keeping systems production-grade.</p>
     <p>Curious across technology, AI, science, philosophy, and spirituality. Inspired by the works of Nikola Tesla, Christopher Nolan, Schrödinger, and Ramana Maharshi.</p>
     <p>My core view is that reality is non-dual — not something to be found, but something that simply is.</p>
     </div>
-    <div class="interests-grid">
-    <div>
-      <div class="interest-name">Technology &amp; AI</div>
-      <div class="interest-note">Scalable systems, AI agents, Postgres backends.</div>
-    </div>
-    <div>
-      <div class="interest-name">Science &amp; Philosophy</div>
-      <div class="interest-note">Physics, inquiry, and Advaita Vedanta.</div>
-    </div>
-    <div>
-      <div class="interest-name">Inspirations</div>
-      <div class="interest-note">Nikola Tesla, Christopher Nolan, Schrödinger, Ramana Maharshi.</div>
-    </div>
-    <div>
-      <div class="interest-name">Startups</div>
-      <div class="interest-note">Building 0-to-1 and owning outcomes.</div>
-    </div>
-    </div>
-  <div class="about-motivation">
-    <div class="about-motivation-label">Now</div>
-    <p>Exploring opportunities to build reliable AI systems, agent infrastructure, and 0-to-1 products alongside thoughtful teams solving meaningful problems.</p>
   </div>
+</article>
+
+      <div class="cards-grid">
+<article class="card card-small">
+  <div class="card-content">
+    <div class="interest-name">Technology &amp; AI</div>
+    <div class="interest-note">Scalable systems, AI agents, Postgres backends.</div>
+  </div>
+</article>
+<article class="card card-small">
+  <div class="card-content">
+    <div class="interest-name">Science &amp; Philosophy</div>
+    <div class="interest-note">Physics, inquiry, and Advaita Vedanta.</div>
+  </div>
+</article>
+<article class="card card-small">
+  <div class="card-content">
+    <div class="interest-name">Inspirations</div>
+    <div class="interest-note">Nikola Tesla, Christopher Nolan, Schrödinger, Ramana Maharshi.</div>
+  </div>
+</article>
+<article class="card card-small">
+  <div class="card-content">
+    <div class="interest-name">Startups</div>
+    <div class="interest-note">Building 0-to-1 and owning outcomes.</div>
+  </div>
+</article>
+</div>
+
+      <article class="card">
+  <div class="card-content">
+    <div class="about-motivation-label">Now</div>
+    <p class="project-row-desc">Exploring opportunities to build reliable AI systems, agent infrastructure, and 0-to-1 products alongside thoughtful teams solving meaningful problems.</p>
+  </div>
+</article>
+    </section>
+
+    <section id="startup" class="tab-panel cards-stack" aria-labelledby="tab-startup">
+      <article class="card">
+  <div class="card-content">
+  <div class="project-row-head">
+    <span class="project-row-title">FlatHood · <span class="project-row-role">Co-Founder &amp; CEO</span></span>
+    <span class="project-row-meta">09/2015 – 08/2017 · Delhi-NCR</span>
+  </div>
+  <p class="project-row-desc">Founded and raised angel funding for an affordable urban housing startup. Owned 0-to-1 product, technology, property acquisition, leasing, and sales—scaling to 500+ homes across Delhi-NCR.</p>
+  <div class="project-row-links"><a href="https://tracxn.com/d/companies/flathood/__U-CZbx7qO73q4eLGJF9SQfjI9_J9NXCu3qWDtpds0AA" target="_blank" rel="noopener">Tracxn ↗</a></div>
+  </div>
+</article>
+    </section>
+
+    <section id="experience" class="tab-panel cards-stack" aria-labelledby="tab-experience">
+      <p class="panel-intro">10+ years across startups and enterprise technology—leading cross-functional teams of 100+ engineers, product, and operations.</p>
+      <article class="card">
+  <div class="card-content">
+  <div class="project-row-head">
+    <span class="project-row-title">MGH Group · <span class="project-row-role">Deputy General Manager – Tech</span></span>
+    <span class="project-row-meta">03/2026 – Present · Bengaluru</span>
+  </div>
+  <p class="project-row-desc">Built and deployed production AI and LLM automation systems to streamline freight forwarding and logistics workflows.</p>
+  </div>
+</article>
+
+      <article class="card">
+  <div class="card-content">
+  <div class="project-row-head">
+    <span class="project-row-title">Leader Group · <span class="project-row-role">Senior Technical Product Manager</span></span>
+    <span class="project-row-meta">04/2025 – 02/2026 · Bengaluru</span>
+  </div>
+  <p class="project-row-desc">Shipped PDF-based RAG systems, chatbots, and automated evaluation pipelines alongside analytics, DMS, and IoT tracking platforms.</p>
+  </div>
+</article>
+
+      <article class="card">
+  <div class="card-content">
+  <div class="project-row-head">
+    <span class="project-row-title">KaptureCX · <span class="project-row-role">Senior Technical Product Manager</span></span>
+    <span class="project-row-meta">07/2023 – 06/2024 · Bengaluru</span>
+  </div>
+  <p class="project-row-desc">Led enterprise product delivery for consumer durables clients including Onida, Philips, and Bajaj.</p>
+  </div>
+</article>
+
+      <article class="card">
+  <div class="card-content">
+  <div class="project-row-head">
+    <span class="project-row-title">Anar · <span class="project-row-role">Technical Product Manager</span></span>
+    <span class="project-row-meta">07/2021 – 07/2022 · Remote</span>
+  </div>
+  <p class="project-row-desc">Built internal tools, monetization features, and dashboards (Retool, JS, REST APIs, SQL) and managed engineering delivery.</p>
+  </div>
+</article>
+
+      <article class="card">
+  <div class="card-content">
+  <div class="project-row-head">
+    <span class="project-row-title">Doubtnut · <span class="project-row-role">Product Manager</span></span>
+    <span class="project-row-meta">11/2019 – 08/2020 · Gurgaon</span>
+  </div>
+  <p class="project-row-desc">Launched 0-to-1 video/community features and the platform&#x27;s first monetization engine, driving 100%+ engagement growth.</p>
+  </div>
+</article>
+
+      <article class="card">
+  <div class="card-content">
+  <div class="project-row-head">
+    <span class="project-row-title">Loconav &amp; Magicpin · <span class="project-row-role">General Manager / Senior Manager</span></span>
+    <span class="project-row-meta">11/2017 – 09/2019 · Gurgaon</span>
+  </div>
+  <p class="project-row-desc">Scaled operations and built BI/data workflows from scratch across two $50M+ funded startups, lifting partner NPS to 50+.</p>
   </div>
 </article>
     </section>
 
     <section id="creative" class="tab-panel cards-stack" aria-labelledby="tab-creative">
       <article class="card">
-  <div class="card-header">
-    <h2 class="card-title">Creative Space</h2>
-  </div>
   <div class="card-content">
-    <div class="project-list">
-      <div class="project-row">
   <div class="project-row-head">
     <span class="project-row-title">Filmmaking</span>
   </div>
-  <p class="project-row-desc has-links">Making short films and experimenting with storytelling just for the joy of it.</p>
+  <p class="project-row-desc">Making short films and experimenting with storytelling just for the joy of it.</p>
   <div class="project-row-links"><a href="https://www.youtube.com/@atur42" target="_blank" rel="noopener">YouTube ↗</a></div>
-</div> <div class="project-row">
+  </div>
+</article>
+
+      <article class="card">
+  <div class="card-content">
   <div class="project-row-head">
     <span class="project-row-title">Photography</span>
   </div>
-  <p class="project-row-desc has-links">Clicking photos whenever something catches my eye—light, places, and everyday moments.</p>
+  <p class="project-row-desc">Clicking photos whenever something catches my eye—light, places, and everyday moments.</p>
   <div class="project-row-links"><a href="https://www.flickr.com/photos/aturagrawal/" target="_blank" rel="noopener">Flickr ↗</a></div>
-</div>
-    </div>
   </div>
 </article>
     </section>
 
     <section id="education" class="tab-panel cards-stack" aria-labelledby="tab-education">
       <article class="card">
-  <div class="card-header">
-    <h2 class="card-title">Education</h2>
-  </div>
   <div class="card-content">
-    <div class="project-list">
-      <div class="project-row">
   <div class="project-row-head">
     <span class="project-row-title">IIT-BHU · <span class="project-row-role">B.Tech, Electrical Engineering</span></span>
     <span class="project-row-meta">2009 – 2013 · Varanasi</span>
   </div>
-  <p class="project-row-desc has-links">Completed my B.Tech in Electrical Engineering from IIT-BHU. It gave me a strong grounding in engineering fundamentals and how to break down complex problems.</p>
+  <p class="project-row-desc">Completed my B.Tech in Electrical Engineering from IIT-BHU. It gave me a strong grounding in engineering fundamentals and how to break down complex problems.</p>
   <div class="project-row-links"><a href="https://www.iitbhu.ac.in" target="_blank" rel="noopener">IIT-BHU ↗</a></div>
-</div> <div class="project-row">
+  </div>
+</article>
+
+      <article class="card">
+  <div class="card-content">
   <div class="project-row-head">
     <span class="project-row-title">Schooling · <span class="project-row-role">High School &amp; Early School</span></span>
     <span class="project-row-meta">New Delhi &amp; Muzaffarpur</span>
   </div>
-  <p class="project-row-desc has-links">Completed high school at Sanskriti School, Chanakyapuri (New Delhi) and early schooling at North Point Children&#x27;s School, Muzaffarpur (Bihar).</p>
+  <p class="project-row-desc">Completed high school at Sanskriti School, Chanakyapuri (New Delhi) and early schooling at North Point Children&#x27;s School, Muzaffarpur (Bihar).</p>
   <div class="project-row-links"><a href="https://sanskritischool.edu.in/" target="_blank" rel="noopener">Sanskriti School, Delhi ↗</a> <a href="https://npchildrensschool.com/" target="_blank" rel="noopener">North Point Children&#x27;s School, Muzaffarpur ↗</a></div>
-</div>
-    </div>
-  </div>
-</article>
-    </section>
-
-    <section id="contact" class="tab-panel cards-stack" aria-labelledby="tab-contact">
-      <article class="card">
-  <div class="card-header">
-    <h2 class="card-title">Contact</h2>
-  </div>
-  <div class="card-content">
-    <ul class="contact-list">
-      <li class="contact-row">
-        <span class="contact-label">Email</span>
-        <span class="contact-value"><a href="mailto:atom36942@gmail.com">atom36942@gmail.com</a> <button type="button" class="copy-btn" data-copy="atom36942@gmail.com">Copy</button></span>
-      </li>
-      <li class="contact-row">
-        <span class="contact-label">GitHub</span>
-        <span class="contact-value"><a href="https://github.com/atom36942" target="_blank" rel="noopener">github.com/atom36942</a></span>
-      </li>
-      <li class="contact-row">
-        <span class="contact-label">LinkedIn</span>
-        <span class="contact-value"><a href="https://linkedin.com/in/aturagrawal" target="_blank" rel="noopener">linkedin.com/in/aturagrawal</a></span>
-      </li>
-      <li class="contact-row">
-        <span class="contact-label">Resume</span>
-        <span class="contact-value"><a href="assets/Atur_Agrawal_Resume.pdf" download>Atur_Agrawal_Resume.pdf ↓</a></span>
-      </li>
-      <li class="contact-row">
-        <span class="contact-label">YouTube</span>
-        <span class="contact-value"><a href="https://www.youtube.com/@atur42" target="_blank" rel="noopener">youtube.com/@atur42</a></span>
-      </li>
-      <li class="contact-row">
-        <span class="contact-label">Flickr</span>
-        <span class="contact-value"><a href="https://www.flickr.com/photos/aturagrawal/" target="_blank" rel="noopener">flickr.com/photos/aturagrawal</a></span>
-      </li>
-    </ul>
   </div>
 </article>
     </section>
@@ -984,12 +859,12 @@ code {
       else window.addEventListener('load', () => setTimeout(place, 0), { once: true });
     })();
 
-    // Copy the email address (hero button and Contact tab).
+    // The Email button copies the address.
     const toast = document.getElementById('toast');
     let toastTimer;
-    document.querySelectorAll('#email-btn, [data-copy]').forEach(btn => {
+    document.querySelectorAll('#email-btn').forEach(btn => {
       btn.addEventListener('click', async () => {
-        const addr = btn.dataset.email || btn.dataset.copy;
+        const addr = btn.dataset.email;
         try {
           await navigator.clipboard.writeText(addr);
         } catch {

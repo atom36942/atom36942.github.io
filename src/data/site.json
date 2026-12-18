@@ -3,15 +3,10 @@
   "name": "Atur Agrawal",
   "heading": "Technical Architect",
   "tagline": "System Architect · Solving real problems",
-  "email": "atom36942@gmail.com",
-  "primary_links": [
+  "links": [
     {
       "label": "Email",
       "url": "mailto:atom36942@gmail.com"
-    },
-    {
-      "label": "Projects",
-      "url": "projects.html"
     },
     {
       "label": "GitHub",
@@ -33,68 +28,26 @@
       "label": "Projects"
     },
     {
-      "id": "experience",
-      "label": "Experience",
-      "sections": [
-        "work",
-        "startup"
-      ]
-    },
-    {
       "id": "about",
       "label": "About"
     },
     {
+      "id": "startup",
+      "label": "Startup"
+    },
+    {
+      "id": "experience",
+      "label": "Experience"
+    },
+    {
       "id": "creative",
-      "label": "Creative",
-      "sections": [
-        "creative"
-      ]
+      "label": "Creative"
     },
     {
       "id": "education",
-      "label": "Education",
-      "sections": [
-        "education"
-      ]
-    },
-    {
-      "id": "contact",
-      "label": "Contact"
+      "label": "Education"
     }
   ],
-  "about_card": {
-    "label": "About & Interests",
-    "meta": "First Principles",
-    "title": "About Me",
-    "paragraphs": [
-      "Technical architect focused on designing scalable systems from first principles, with emphasis on clarity, reusable architecture, and long-term product reliability. Creator of open-source projects including atom and electron — built to reduce development time while keeping systems production-grade.",
-      "Curious across technology, AI, science, philosophy, and spirituality. Inspired by the works of Nikola Tesla, Christopher Nolan, Schrödinger, and Ramana Maharshi.",
-      "My core view is that reality is non-dual — not something to be found, but something that simply is."
-    ],
-    "interests": [
-      {
-        "name": "Technology & AI",
-        "note": "Scalable systems, AI agents, Postgres backends."
-      },
-      {
-        "name": "Science & Philosophy",
-        "note": "Physics, inquiry, and Advaita Vedanta."
-      },
-      {
-        "name": "Inspirations",
-        "note": "Nikola Tesla, Christopher Nolan, Schrödinger, Ramana Maharshi."
-      },
-      {
-        "name": "Startups",
-        "note": "Building 0-to-1 and owning outcomes."
-      }
-    ],
-    "motivation": {
-      "label": "Now",
-      "text": "Exploring opportunities to build reliable AI systems, agent infrastructure, and 0-to-1 products alongside thoughtful teams solving meaningful problems."
-    }
-  },
   "projects": [
     {
       "id": "pgquark",
@@ -226,13 +179,57 @@
       "run": "mkdir myapp && cd myapp && git init\ncurl -fsSL -o sync.py https://raw.githubusercontent.com/atom36942/atom/main/sync.py\npython3 sync.py\nvenv/bin/python main.py"
     }
   ],
+  "about": {
+    "paragraphs": [
+      "Technical architect focused on designing scalable systems from first principles, with emphasis on clarity, reusable architecture, and long-term product reliability. Creator of open-source projects including atom and electron — built to reduce development time while keeping systems production-grade.",
+      "Curious across technology, AI, science, philosophy, and spirituality. Inspired by the works of Nikola Tesla, Christopher Nolan, Schrödinger, and Ramana Maharshi.",
+      "My core view is that reality is non-dual — not something to be found, but something that simply is."
+    ],
+    "interests": [
+      {
+        "name": "Technology & AI",
+        "note": "Scalable systems, AI agents, Postgres backends."
+      },
+      {
+        "name": "Science & Philosophy",
+        "note": "Physics, inquiry, and Advaita Vedanta."
+      },
+      {
+        "name": "Inspirations",
+        "note": "Nikola Tesla, Christopher Nolan, Schrödinger, Ramana Maharshi."
+      },
+      {
+        "name": "Startups",
+        "note": "Building 0-to-1 and owning outcomes."
+      }
+    ],
+    "motivation": {
+      "label": "Now",
+      "text": "Exploring opportunities to build reliable AI systems, agent infrastructure, and 0-to-1 products alongside thoughtful teams solving meaningful problems."
+    }
+  },
   "sections": [
     {
-      "id": "work",
-      "label": "Work Life",
-      "meta": "2017 – Present",
-      "title": "Enterprise AI & Product",
-      "paragraphs": [
+      "id": "startup",
+      "intro": [],
+      "items": [
+        {
+          "company": "FlatHood",
+          "role": "Co-Founder & CEO",
+          "meta": "09/2015 – 08/2017 · Delhi-NCR",
+          "highlight": "Founded and raised angel funding for an affordable urban housing startup. Owned 0-to-1 product, technology, property acquisition, leasing, and sales—scaling to 500+ homes across Delhi-NCR.",
+          "links": [
+            {
+              "label": "Tracxn",
+              "url": "https://tracxn.com/d/companies/flathood/__U-CZbx7qO73q4eLGJF9SQfjI9_J9NXCu3qWDtpds0AA"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "intro": [
         "10+ years across startups and enterprise technology—leading cross-functional teams of 100+ engineers, product, and operations."
       ],
       "items": [
@@ -272,36 +269,11 @@
           "meta": "11/2017 – 09/2019 · Gurgaon",
           "highlight": "Scaled operations and built BI/data workflows from scratch across two $50M+ funded startups, lifting partner NPS to 50+."
         }
-      ],
-      "links": []
-    },
-    {
-      "id": "startup",
-      "label": "Startup",
-      "meta": "2015 – 2017 · Delhi-NCR",
-      "title": "FlatHood",
-      "paragraphs": [],
-      "items": [
-        {
-          "company": "FlatHood",
-          "role": "Co-Founder & CEO",
-          "meta": "09/2015 – 08/2017 · Delhi-NCR",
-          "highlight": "Founded and raised angel funding for an affordable urban housing startup. Owned 0-to-1 product, technology, property acquisition, leasing, and sales—scaling to 500+ homes across Delhi-NCR."
-        }
-      ],
-      "links": [
-        {
-          "label": "Tracxn",
-          "url": "https://tracxn.com/d/companies/flathood/__U-CZbx7qO73q4eLGJF9SQfjI9_J9NXCu3qWDtpds0AA"
-        }
       ]
     },
     {
       "id": "creative",
-      "label": "Creative Space",
-      "meta": "Visual Storytelling",
-      "title": "Creative Space",
-      "paragraphs": [],
+      "intro": [],
       "items": [
         {
           "company": "Filmmaking",
@@ -327,15 +299,11 @@
             }
           ]
         }
-      ],
-      "links": []
+      ]
     },
     {
       "id": "education",
-      "label": "Education",
-      "meta": "IIT-BHU & Schooling",
-      "title": "Education",
-      "paragraphs": [],
+      "intro": [],
       "items": [
         {
           "company": "IIT-BHU",
@@ -365,44 +333,7 @@
             }
           ]
         }
-      ],
-      "links": []
+      ]
     }
-  ],
-  "contact": {
-    "label": "Contact",
-    "links": [
-      {
-        "label": "Email",
-        "url": "mailto:atom36942@gmail.com",
-        "text": "atom36942@gmail.com"
-      },
-      {
-        "label": "GitHub",
-        "url": "https://github.com/atom36942",
-        "text": "github.com/atom36942"
-      },
-      {
-        "label": "LinkedIn",
-        "url": "https://linkedin.com/in/aturagrawal",
-        "text": "linkedin.com/in/aturagrawal"
-      },
-      {
-        "label": "Resume",
-        "url": "assets/Atur_Agrawal_Resume.pdf",
-        "text": "Atur_Agrawal_Resume.pdf",
-        "download": true
-      },
-      {
-        "label": "YouTube",
-        "url": "https://www.youtube.com/@atur42",
-        "text": "youtube.com/@atur42"
-      },
-      {
-        "label": "Flickr",
-        "url": "https://www.flickr.com/photos/aturagrawal/",
-        "text": "flickr.com/photos/aturagrawal"
-      }
-    ]
-  }
+  ]
 }

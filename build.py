@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Static site builder from a single source of truth: src/data/site.json.
 
-Writes index.html, projects.html, projects/<id>.html and notes/electron.html.
+Writes index.html, projects/<id>.html, notes/electron.html, the sitemap, and projects.html (a redirect to the Projects tab).
 """
 
 from html import escape
@@ -79,12 +79,17 @@ def anchors(links: list[dict], prefix: str = "") -> str:
     )
 
 
+def email(data: dict) -> str:
+    return next(l["url"][len("mailto:"):] for l in data["links"] if l["url"].startswith("mailto:"))
+
+
 def render_hero(data: dict) -> str:
+    """Name, heading, and the contact links: the one place they are shown."""
     buttons = []
-    for lnk in data["primary_links"]:
+    for lnk in data["links"]:
         if lnk["url"].startswith("mailto:"):
             buttons.append(
-                f'<button type="button" id="email-btn" data-email="{escape(data["email"])}">{escape(lnk["label"])}</button>'
+                f'<button type="button" id="email-btn" data-email="{escape(email(data))}" title="Copy {escape(email(data))}">{escape(lnk["label"])}</button>'
             )
         elif lnk.get("download"):
             buttons.append(f'<a href="{escape(lnk["url"])}" download>{escape(lnk["label"])} ↓</a>')
@@ -100,40 +105,27 @@ def render_hero(data: dict) -> str:
     )
 
 
-def render_about_card(about: dict) -> str:
-    paras = "\n    ".join(f"<p>{escape(p)}</p>" for p in about["paragraphs"])
-    cells = "\n    ".join(
-        "<div>\n"
-        f'      <div class="interest-name">{escape(it["name"])}</div>\n'
-        f'      <div class="interest-note">{escape(it["note"])}</div>\n'
-        "    </div>"
+def card(inner: str, *, cls: str = "") -> str:
+    return f'<article class="card{" " + cls if cls else ""}">\n  <div class="card-content">\n{inner}\n  </div>\n</article>'
+
+
+def render_about(about: dict) -> str:
+    """About as cards: who I am, then one card per interest, then what I am doing now."""
+    paras = "\n    ".join(f"<p>{escape(x)}</p>" for x in about["paragraphs"])
+    cards = [card(f'    <div class="card-body">\n    {paras}\n    </div>')]
+    interests = "\n".join(
+        card(f'    <div class="interest-name">{escape(it["name"])}</div>\n    <div class="interest-note">{escape(it["note"])}</div>', cls="card-small")
         for it in about["interests"]
     )
-    motivation_html = ""
+    cards.append(f'<div class="cards-grid">\n{interests}\n</div>')
     if about.get("motivation"):
         m = about["motivation"]
-        motivation_html = (
-            '\n  <div class="about-motivation">\n'
-            f'    <div class="about-motivation-label">{escape(m["label"])}</div>\n'
-            f'    <p>{escape(m["text"])}</p>\n'
-            "  </div>"
-        )
-    return (
-        '<article class="card">\n'
-        '  <div class="card-header">\n'
-        f'    <h2 class="card-title">{escape(about["label"])}</h2>\n'
-        "  </div>\n"
-        '  <div class="card-content">\n'
-        f'    <div class="card-body">\n    {paras}\n    </div>\n'
-        f'    <div class="interests-grid">\n    {cells}\n    </div>'
-        f"{motivation_html}\n"
-        "  </div>\n"
-        "</article>"
-    )
+        cards.append(card(f'    <div class="about-motivation-label">{escape(m["label"])}</div>\n    <p class="project-row-desc">{escape(m["text"])}</p>'))
+    return "\n\n      ".join(cards)
 
 
 def project_tile(p: dict, prefix: str) -> str:
-    """One project: screenshot, title (to its page), meta, summary, links."""
+    """One project as its own card: screenshot, title (to its page), meta, summary, links."""
     page_url = f'{prefix}projects/{p["id"]}.html'
     image = (
         f'  <a class="project-shot" href="{page_url}" aria-label="{escape(p["title"])}: details">'
@@ -142,119 +134,48 @@ def project_tile(p: dict, prefix: str) -> str:
         else ""
     )
     links = f'<a href="{page_url}">Details →</a> ' + anchors(p.get("links", []), prefix)
-    return (
-        '<div class="project-row">\n'
+    return card(
         f"{image}"
         '  <div class="project-row-head">\n'
         f'    <a class="project-row-title" href="{page_url}">{escape(p["title"])}</a>\n'
         f'    <span class="project-row-meta">{escape(p["meta"])}</span>\n'
         "  </div>\n"
         f'  <p class="project-row-desc">{escape(p["summary"])}</p>\n'
-        f'  <div class="project-row-links">{links}</div>\n'
-        "</div>"
+        f'  <div class="project-row-links">{links}</div>'
     )
 
 
-def render_projects_card(projects: list[dict]) -> str:
-    tiles = "\n    ".join(project_tile(p, "") for p in projects if p.get("featured"))
-    return (
-        '<article class="card">\n'
-        '  <div class="card-header">\n'
-        '    <h2 class="card-title">Open-source projects</h2>\n'
+def item_card(it: dict) -> str:
+    """A job, a startup, a creative pursuit or a school: its own card."""
+    role_html = f' · <span class="project-row-role">{escape(it["role"])}</span>' if it.get("role") else ""
+    meta_html = f'\n    <span class="project-row-meta">{escape(it["meta"])}</span>' if it.get("meta") else ""
+    links_html = f'\n  <div class="project-row-links">{anchors(it["links"])}</div>' if it.get("links") else ""
+    return card(
+        '  <div class="project-row-head">\n'
+        f'    <span class="project-row-title">{escape(it["company"])}{role_html}</span>{meta_html}\n'
         "  </div>\n"
-        '  <div class="card-content">\n'
-        f'    <div class="project-list">\n    {tiles}\n    </div>\n'
-        "  </div>\n"
-        "</article>"
+        f'  <p class="project-row-desc">{escape(it["highlight"])}</p>{links_html}'
     )
 
 
-def render_cards(sections: list[dict], panel_id: str = "") -> str:
-    cards = []
-    for s in sections:
-        body_html = ""
-        if s.get("paragraphs"):
-            paras = "\n        ".join(f"<p>{escape(p)}</p>" for p in s["paragraphs"])
-            body_html = f'\n    <div class="card-body">\n        {paras}\n    </div>'
-
-        items_html = ""
-        if s.get("items"):
-            rows = []
-            for it in s["items"]:
-                item_links = f'\n  <div class="project-row-links">{anchors(it["links"])}</div>' if it.get("links") else ""
-                role_html = f' · <span class="project-row-role">{escape(it["role"])}</span>' if it.get("role") else ""
-                meta_html = f'\n    <span class="project-row-meta">{escape(it["meta"])}</span>' if it.get("meta") else ""
-                rows.append(
-                    '<div class="project-row">\n'
-                    '  <div class="project-row-head">\n'
-                    f'    <span class="project-row-title">{escape(it["company"])}{role_html}</span>'
-                    f"{meta_html}\n"
-                    "  </div>\n"
-                    f'  <p class="project-row-desc{" has-links" if item_links else ""}">{escape(it["highlight"])}</p>'
-                    f"{item_links}\n"
-                    "</div>"
-                )
-            top_gap = " spaced" if body_html else ""
-            items_html = f'\n    <div class="project-list{top_gap}">\n      {" ".join(rows)}\n    </div>'
-
-        links_html = f'\n      <div class="card-links">{anchors(s["links"])}</div>' if s.get("links") else ""
-        cards.append(
-            f'<article{"" if s["id"] == panel_id else f" id=\"{escape(s['id'])}\""} class="card">\n'
-            '  <div class="card-header">\n'
-            f'    <h2 class="card-title">{escape(s["label"])}</h2>\n'
-            "  </div>\n"
-            '  <div class="card-content">'
-            f"{body_html}{items_html}{links_html}\n"
-            "  </div>\n"
-            "</article>"
-        )
-    return "\n\n      ".join(cards)
-
-
-def render_contact_card(contact: dict) -> str:
-    rows = []
-    for l in contact["links"]:
-        url, text = l["url"], escape(l.get("text") or l["url"])
-        if l.get("download"):
-            value = f'<a href="{escape(url)}" download>{text} ↓</a>'
-        else:
-            value = f'<a href="{escape(url)}"{link_attrs(url)}>{text}</a>'
-        if url.startswith("mailto:"):
-            value += f' <button type="button" class="copy-btn" data-copy="{escape(url[len("mailto:"):])}">Copy</button>'
-        rows.append(
-            '<li class="contact-row">\n'
-            f'        <span class="contact-label">{escape(l["label"])}</span>\n'
-            f'        <span class="contact-value">{value}</span>\n'
-            "      </li>"
-        )
-    return (
-        '<article class="card">\n'
-        '  <div class="card-header">\n'
-        f'    <h2 class="card-title">{escape(contact["label"])}</h2>\n'
-        "  </div>\n"
-        '  <div class="card-content">\n'
-        f'    <ul class="contact-list">\n      {"\n      ".join(rows)}\n    </ul>\n'
-        "  </div>\n"
-        "</article>"
-    )
+def render_section(s: dict) -> str:
+    intro = "".join(f'<p class="panel-intro">{escape(x)}</p>\n      ' for x in s.get("intro", []))
+    return intro + "\n\n      ".join(item_card(it) for it in s["items"])
 
 
 def tab_panels(data: dict) -> list[tuple[dict, str]]:
-    """Each tab in site.json's order with its panel's cards; a tab with no content is left out."""
+    """Each tab in site.json's order with its cards; a tab with no content is left out."""
     sections = {s["id"]: s for s in data["sections"]}
     out = []
     for t in data["tabs"]:
         if t["id"] == "projects":
-            html = render_projects_card(data["projects"])
+            html = "\n\n      ".join(project_tile(p, "") for p in data["projects"])
         elif t["id"] == "about":
-            html = render_about_card(data["about_card"])
-        elif t["id"] == "contact":
-            html = render_contact_card(data["contact"])
+            html = render_about(data["about"])
+        elif sections.get(t["id"], {}).get("items"):
+            html = render_section(sections[t["id"]])
         else:
-            chosen = [sections[i] for i in t.get("sections", []) if i in sections and (sections[i].get("items") or sections[i].get("paragraphs"))]
-            if not chosen:
-                continue
-            html = render_cards(chosen, t["id"])
+            continue
         out.append((t, html))
     return out
 
@@ -266,7 +187,8 @@ def render_tabs(panels: list[tuple[dict, str]]) -> str:
     )
     nav = f'<nav class="tabs" aria-label="Sections">\n      {links}\n    </nav>'
     sections = "\n\n    ".join(
-        f'<section id="{escape(t["id"])}" class="tab-panel cards-stack" aria-labelledby="tab-{escape(t["id"])}">\n      {html}\n    </section>'
+        f'<section id="{escape(t["id"])}" class="tab-panel cards-stack" aria-labelledby="tab-{escape(t["id"])}">\n'
+        f'      {html}\n    </section>'
         for t, html in panels
     )
     return f"{nav}\n\n    {sections}"
@@ -275,7 +197,7 @@ def render_tabs(panels: list[tuple[dict, str]]) -> str:
 def build_index(data: dict, inline_css: str) -> None:
     layout = (ROOT / "src" / "components" / "layout.html").read_text(encoding="utf-8")
     title = f'{data["name"]} — {data["heading"]}'
-    head_html = head(data, title=title, description=data["about_card"]["paragraphs"][0], path="", prefix="")
+    head_html = head(data, title=title, description=data["about"]["paragraphs"][0], path="", prefix="")
     html = (
         layout.replace("{{HEAD}}", head_html)
         .replace("{{INLINE_CSS}}", inline_css)
@@ -285,29 +207,26 @@ def build_index(data: dict, inline_css: str) -> None:
     write("index.html", html)
 
 
-def project_names(data: dict) -> str:
-    names = [p["title"] for p in data["projects"]]
-    return ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else "".join(names)
-
-
-def build_projects_page(data: dict, inline_css: str) -> None:
-    tiles = "\n      ".join(project_tile(p, "") for p in data["projects"])
-    body = f"""    <p class="back"><a href="index.html">← Home</a></p>
-    <header class="hero hero-small">
-      <h1 class="hero-name">Projects</h1>
-      <p class="hero-intro">Open-source frameworks, the apps built on them, and tools.</p>
-    </header>
-    <div class="project-list">
-      {tiles}
-    </div>"""
-    head_html = head(
-        data,
-        title=f'Projects — {data["name"]}',
-        description=f'Open-source frameworks, apps and tools by {data["name"]}: {project_names(data)}.',
-        path="projects.html",
-        prefix="",
+def build_projects_redirect(data: dict) -> None:
+    """The Projects tab is the one list of projects; the old projects.html address sends visitors there."""
+    target = f'{data["site_url"].rstrip("/")}/#projects'
+    write(
+        "projects.html",
+        f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Projects — {escape(data["name"])}</title>
+  <link rel="canonical" href="{target}">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url=index.html#projects">
+</head>
+<body>
+  <p><a href="index.html#projects">Projects</a></p>
+</body>
+</html>
+''',
     )
-    write("projects.html", page(data, inline_css, head_html=head_html, body=body))
 
 
 def build_project_page(data: dict, inline_css: str, p: dict) -> None:
@@ -326,7 +245,7 @@ def build_project_page(data: dict, inline_css: str, p: dict) -> None:
         if p.get("run")
         else ""
     )
-    body = f"""    <p class="back"><a href="{prefix}index.html">← Home</a> · <a href="{prefix}projects.html">All projects</a></p>
+    body = f"""    <p class="back"><a href="{prefix}index.html">← Home</a> · <a href="{prefix}index.html#projects">All projects</a></p>
     <header class="hero hero-small">
       <h1 class="hero-name">{escape(p["title"])}</h1>
       <p class="hero-tagline">{escape(p["meta"])}</p>
@@ -391,7 +310,7 @@ def build_electron_note(data: dict, inline_css: str) -> None:
 
 def build_sitemap(data: dict) -> None:
     site = data["site_url"].rstrip("/")
-    paths = ["", "projects.html", *[f'projects/{p["id"]}.html' for p in data["projects"]], "notes/electron.html"]
+    paths = ["", *[f'projects/{p["id"]}.html' for p in data["projects"]], "notes/electron.html"]
     urls = "\n".join(f"  <url><loc>{site}/{p}</loc></url>" for p in paths)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {site}/sitemap.xml\n")
@@ -408,7 +327,7 @@ def main() -> None:
     data = json.loads((ROOT / "src" / "data" / "site.json").read_text(encoding="utf-8"))
     inline_css = (ROOT / "src" / "styles.css").read_text(encoding="utf-8")
     build_index(data, inline_css)
-    build_projects_page(data, inline_css)
+    build_projects_redirect(data)
     for p in data["projects"]:
         build_project_page(data, inline_css, p)
     build_electron_note(data, inline_css)

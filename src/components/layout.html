@@ -101,12 +101,12 @@
       else window.addEventListener('load', () => setTimeout(place, 0), { once: true });
     })();
 
-    // Copy the email address (hero button and Contact tab).
+    // The Email button copies the address.
     const toast = document.getElementById('toast');
     let toastTimer;
-    document.querySelectorAll('#email-btn, [data-copy]').forEach(btn => {
+    document.querySelectorAll('#email-btn').forEach(btn => {
       btn.addEventListener('click', async () => {
-        const addr = btn.dataset.email || btn.dataset.copy;
+        const addr = btn.dataset.email;
         try {
           await navigator.clipboard.writeText(addr);
         } catch {

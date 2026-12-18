@@ -186,6 +186,30 @@ a:hover {
   padding: 20px 24px 22px;
 }
 
+/* a tab's cards: each item its own card; small ones (interests) two to a row */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.card-small .card-content {
+  padding: 16px 20px;
+}
+
+.card .project-shot {
+  margin: -20px -24px 16px;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-intro {
+  font-size: 0.98rem;
+  color: var(--muted);
+  padding: 0 4px;
+}
+
 .card-body p {
   font-size: 0.96rem;
   color: var(--muted);
@@ -208,43 +232,6 @@ a:hover {
 }
 
 /* Featured Projects list inside Projects card */
-.project-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 4px;
-}
-
-.project-row {
-  padding: 14px 16px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--bg);
-  transition: border-color 0.15s ease;
-}
-
-.project-row:hover {
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-}
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  padding: 7px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
-  font-size: 0.86rem;
-  font-weight: 500;
-  transition: border-color 0.15s ease;
-}
-
-.btn-secondary:hover {
-  border-color: var(--accent);
-  text-decoration: none;
-}
-
 .project-row-head {
   display: flex;
   justify-content: space-between;
@@ -315,18 +302,6 @@ a.project-row-title:hover {
 .project-row-role {
   font-weight: 400;
   color: var(--muted);
-}
-
-.project-row-desc.has-links {
-  margin-bottom: 6px;
-}
-
-.project-row > .project-row-desc:last-child {
-  margin-bottom: 0;
-}
-
-.project-list.spaced {
-  margin-top: 14px;
 }
 
 /* Inner pages */
@@ -405,15 +380,6 @@ code {
 }
 
 /* Interests Grid inside About Card */
-.interests-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px 20px;
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-}
-
 .interest-name {
   font-size: 0.94rem;
   font-weight: 600;
@@ -427,12 +393,6 @@ code {
   line-height: 1.5;
 }
 
-.about-motivation {
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-}
-
 .about-motivation-label {
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.75rem;
@@ -441,11 +401,6 @@ code {
   letter-spacing: 0.07em;
   color: var(--accent);
   margin-bottom: 6px;
-}
-
-.about-motivation p {
-  font-size: 0.96rem;
-  color: var(--text);
 }
 
 /* Section tabs: plain jump links without JavaScript, a tablist with it */
@@ -526,64 +481,6 @@ code {
 }
 
 /* Contact tab */
-.contact-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-}
-
-.contact-row {
-  display: grid;
-  grid-template-columns: 110px 1fr;
-  align-items: center;
-  gap: 4px 16px;
-  padding: 11px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.95rem;
-}
-
-.contact-row:first-child {
-  padding-top: 2px;
-}
-
-.contact-row:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-.contact-label {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.74rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--muted);
-}
-
-.contact-value {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  font-weight: 500;
-}
-
-.copy-btn {
-  margin-left: 8px;
-  padding: 2px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 0.78rem;
-  font-weight: 500;
-  cursor: pointer;
-  vertical-align: 1px;
-}
-
-.copy-btn:hover {
-  border-color: var(--accent);
-}
-
 /* Toast Notification */
 .toast {
   position: fixed;
@@ -617,7 +514,10 @@ code {
   .card-content {
     padding: 16px 18px 18px;
   }
-  .interests-grid {
+  .card .project-shot {
+    margin: -16px -18px 14px;
+  }
+  .cards-grid {
     grid-template-columns: 1fr;
   }
   .project-row-head {
@@ -637,7 +537,7 @@ code {
 </head>
 <body>
   <main class="container">
-    <p class="back"><a href="../index.html">← Home</a> · <a href="../projects.html">All projects</a></p>
+    <p class="back"><a href="../index.html">← Home</a> · <a href="../index.html#projects">All projects</a></p>
     <header class="hero hero-small">
       <h1 class="hero-name">pulse</h1>
       <p class="hero-tagline">2026 · Built on Electron · JSON + Postgres</p>
