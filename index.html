@@ -361,41 +361,30 @@ a:hover {
   text-decoration: none;
 }
 
-/* Timeline entries (jobs, startup, schools): when on the left, what on the right */
-.timeline {
-  display: grid;
-  grid-template-columns: 148px 1fr;
-  gap: 22px;
-}
-
-.when {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  padding-top: 2px;
-}
-
-.item-period {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.8rem;
-  color: var(--text);
-}
-
-.item-period.now {
-  color: var(--accent);
-}
-
-.item-place {
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-
+/* Jobs, startup, creative, schools: name and role, dates and place on the right */
 .item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+
+.item-head > div {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 2px 10px;
+}
+
+.item-when {
+  flex-shrink: 0;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.item-when.now {
+  color: var(--accent);
 }
 
 .item-name {
@@ -655,15 +644,8 @@ code {
   .cards-grid {
     grid-template-columns: 1fr;
   }
-  .timeline {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  .when {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 10px;
+  .item-head {
+    flex-direction: column;
   }
   .tab {
     padding: 5px 10px;
@@ -785,14 +767,9 @@ code {
     <section id="startup" class="tab-panel cards-stack" aria-labelledby="tab-startup">
       <article class="card">
   <div class="card-content">
-  <div class="timeline">
-    <div class="when"><span class="item-period">09/2015 – 08/2017</span><span class="item-place">Delhi-NCR</span></div>
-    <div class="what">
-    <div class="item-head"><span class="item-name">FlatHood</span><span class="item-role">Co-Founder &amp; CEO</span></div>
-    <ul class="item-points"><li>Founded and raised angel funding for a real estate firm focused on making housing affordable.</li><li>As CEO, led strategic initiatives across property acquisition, development, leasing, and sales, establishing over 500 homes in Delhi-NCR.</li></ul>
+  <div class="item-head"><div><span class="item-name">FlatHood</span><span class="item-role">Co-Founder &amp; CEO</span></div><span class="item-when">09/2015 – 08/2017 · Delhi-NCR</span></div>
+  <ul class="item-points"><li>Founded and raised angel funding for a real estate firm focused on making housing affordable.</li><li>As CEO, led strategic initiatives across property acquisition, development, leasing, and sales, establishing over 500 homes in Delhi-NCR.</li></ul>
   <div class="item-links"><a href="https://tracxn.com/d/companies/flathood/__U-CZbx7qO73q4eLGJF9SQfjI9_J9NXCu3qWDtpds0AA" target="_blank" rel="noopener">Tracxn ↗</a></div>
-    </div>
-  </div>
   </div>
 </article>
     </section>
@@ -801,85 +778,50 @@ code {
       <p class="panel-intro">10+ years across startups and enterprise technology—leading cross-functional teams of 100+ engineers, product, and operations.</p>
       <article class="card">
   <div class="card-content">
-  <div class="timeline">
-    <div class="when"><span class="item-period now">03/2026 – Present</span><span class="item-place">Bengaluru</span></div>
-    <div class="what">
-    <div class="item-head"><span class="item-name">MGH Group</span><span class="item-role">Deputy General Manager – Tech</span></div>
-    <ul class="item-points"><li>Designed and deployed multiple AI-driven automation projects to streamline freight forwarding operations, reducing manual effort and improving turnaround times.</li><li>Architected scalable AI/LLM workflows for logistics document processing, shipment coordination, and end-to-end operational efficiency.</li></ul>
-    </div>
-  </div>
+  <div class="item-head"><div><span class="item-name">MGH Group</span><span class="item-role">Deputy General Manager – Tech</span></div><span class="item-when now">03/2026 – Present · Bengaluru</span></div>
+  <ul class="item-points"><li>Designed and deployed multiple AI-driven automation projects to streamline freight forwarding operations, reducing manual effort and improving turnaround times.</li><li>Architected scalable AI/LLM workflows for logistics document processing, shipment coordination, and end-to-end operational efficiency.</li></ul>
   </div>
 </article>
 
       <article class="card">
   <div class="card-content">
-  <div class="timeline">
-    <div class="when"><span class="item-period">04/2025 – 02/2026</span><span class="item-place">Bengaluru</span></div>
-    <div class="what">
-    <div class="item-head"><span class="item-name">Leader Group</span><span class="item-role">Senior Technical Product Manager</span></div>
-    <ul class="item-points"><li>Managed delivery of products: analytics platform, document management system, IoT-based vehicle tracking system and CMS.</li><li>Designed and built multiple AI-driven solutions including PDF-based RAG systems, conversational chatbots, and automated resume evaluation pipelines, taking them from PoC to production.</li><li>Drove agile execution and delivery excellence through resource planning, sprint/process setup, and continuous stakeholder communication with regular reporting and alignment.</li></ul>
-    </div>
-  </div>
+  <div class="item-head"><div><span class="item-name">Leader Group</span><span class="item-role">Senior Technical Product Manager</span></div><span class="item-when">04/2025 – 02/2026 · Bengaluru</span></div>
+  <ul class="item-points"><li>Managed delivery of products: analytics platform, document management system, IoT-based vehicle tracking system and CMS.</li><li>Designed and built multiple AI-driven solutions including PDF-based RAG systems, conversational chatbots, and automated resume evaluation pipelines, taking them from PoC to production.</li><li>Drove agile execution and delivery excellence through resource planning, sprint/process setup, and continuous stakeholder communication with regular reporting and alignment.</li></ul>
   </div>
 </article>
 
       <article class="card">
   <div class="card-content">
-  <div class="timeline">
-    <div class="when"><span class="item-period">07/2023 – 06/2024</span><span class="item-place">Bengaluru</span></div>
-    <div class="what">
-    <div class="item-head"><span class="item-name">KaptureCX</span><span class="item-role">Senior Technical Product Manager</span></div>
-    <ul class="item-points"><li>Led product development for the consumer durables sector, managing enterprise clients like Onida, Philips, and Bajaj.</li><li>Streamlined client delivery by aligning product roadmaps with business objectives and process flows.</li><li>Implemented agile methodologies to adapt to market needs, ensuring seamless go-lives and delivering scalable solutions that exceeded customer expectations.</li></ul>
-    </div>
-  </div>
+  <div class="item-head"><div><span class="item-name">KaptureCX</span><span class="item-role">Senior Technical Product Manager</span></div><span class="item-when">07/2023 – 06/2024 · Bengaluru</span></div>
+  <ul class="item-points"><li>Led product development for the consumer durables sector, managing enterprise clients like Onida, Philips, and Bajaj.</li><li>Streamlined client delivery by aligning product roadmaps with business objectives and process flows.</li><li>Implemented agile methodologies to adapt to market needs, ensuring seamless go-lives and delivering scalable solutions that exceeded customer expectations.</li></ul>
   </div>
 </article>
 
       <article class="card">
   <div class="card-content">
-  <div class="timeline">
-    <div class="when"><span class="item-period">07/2021 – 07/2022</span><span class="item-place">Remote</span></div>
-    <div class="what">
-    <div class="item-head"><span class="item-name">Anar</span><span class="item-role">Technical Product Manager</span></div>
-    <ul class="item-points"><li>Led the execution of internal tools like Appsflyer, Jira, Retool, and Zoho, enhancing operational efficiency.</li><li>Managed the engineering team to deliver product roadmap milestones, and implemented Agile-aligned QA processes.</li><li>Developed adoption strategies, monetization features, and operational dashboards using Retool, JavaScript, REST APIs, and SQL.</li></ul>
-    </div>
-  </div>
+  <div class="item-head"><div><span class="item-name">Anar</span><span class="item-role">Technical Product Manager</span></div><span class="item-when">07/2021 – 07/2022 · Remote</span></div>
+  <ul class="item-points"><li>Led the execution of internal tools like Appsflyer, Jira, Retool, and Zoho, enhancing operational efficiency.</li><li>Managed the engineering team to deliver product roadmap milestones, and implemented Agile-aligned QA processes.</li><li>Developed adoption strategies, monetization features, and operational dashboards using Retool, JavaScript, REST APIs, and SQL.</li></ul>
   </div>
 </article>
 
       <article class="card">
   <div class="card-content">
-  <div class="timeline">
-    <div class="when"><span class="item-period">11/2019 – 08/2020</span><span class="item-place">Gurgaon</span></div>
-    <div class="what">
-    <div class="item-head"><span class="item-name">Doubtnut</span><span class="item-role">Product Manager</span></div>
-    <ul class="item-points"><li>Led the development and launch of zero-to-one features, including games, social community, bounty, and monetization, increasing engagement by 100%+.</li><li>Successfully introduced the app&#x27;s first monetization feature, driving revenue growth.</li><li>Contributed to live classes and recorded video features, enhancing user experience.</li></ul>
-    </div>
-  </div>
+  <div class="item-head"><div><span class="item-name">Doubtnut</span><span class="item-role">Product Manager</span></div><span class="item-when">11/2019 – 08/2020 · Gurgaon</span></div>
+  <ul class="item-points"><li>Led the development and launch of zero-to-one features, including games, social community, bounty, and monetization, increasing engagement by 100%+.</li><li>Successfully introduced the app&#x27;s first monetization feature, driving revenue growth.</li><li>Contributed to live classes and recorded video features, enhancing user experience.</li></ul>
   </div>
 </article>
 
       <article class="card">
   <div class="card-content">
-  <div class="timeline">
-    <div class="when"><span class="item-period">10/2018 – 09/2019</span><span class="item-place">Gurgaon</span></div>
-    <div class="what">
-    <div class="item-head"><span class="item-name">Loconav</span><span class="item-role">General Manager</span></div>
-    <ul class="item-points"><li>Played a key role in scaling operations and driving strategic initiatives to propel growth at a $50M+ funded startup.</li><li>Led the development and implementation of data-driven strategies, setting up BI workflows, dashboards on Zoho One, and building a high-performing BI team.</li></ul>
-    </div>
-  </div>
+  <div class="item-head"><div><span class="item-name">Loconav</span><span class="item-role">General Manager</span></div><span class="item-when">10/2018 – 09/2019 · Gurgaon</span></div>
+  <ul class="item-points"><li>Played a key role in scaling operations and driving strategic initiatives to propel growth at a $50M+ funded startup.</li><li>Led the development and implementation of data-driven strategies, setting up BI workflows, dashboards on Zoho One, and building a high-performing BI team.</li></ul>
   </div>
 </article>
 
       <article class="card">
   <div class="card-content">
-  <div class="timeline">
-    <div class="when"><span class="item-period">11/2017 – 10/2018</span><span class="item-place">Gurgaon</span></div>
-    <div class="what">
-    <div class="item-head"><span class="item-name">Magicpin</span><span class="item-role">Senior Manager</span></div>
-    <ul class="item-points"><li>Played a key role in scaling operations and driving strategic initiatives at a $50M+ funded startup.</li><li>Implemented efficient partner operations and increased company NPS to over 50.</li><li>Developed internal tools and workflows from scratch on platforms like Freshdesk and Exotel.</li></ul>
-    </div>
-  </div>
+  <div class="item-head"><div><span class="item-name">Magicpin</span><span class="item-role">Senior Manager</span></div><span class="item-when">11/2017 – 10/2018 · Gurgaon</span></div>
+  <ul class="item-points"><li>Played a key role in scaling operations and driving strategic initiatives at a $50M+ funded startup.</li><li>Implemented efficient partner operations and increased company NPS to over 50.</li><li>Developed internal tools and workflows from scratch on platforms like Freshdesk and Exotel.</li></ul>
   </div>
 </article>
     </section>
@@ -887,16 +829,16 @@ code {
     <section id="creative" class="tab-panel cards-stack" aria-labelledby="tab-creative">
       <article class="card">
   <div class="card-content">
-    <div class="item-head"><span class="item-name">Filmmaking</span></div>
-    <p class="item-text">Making short films and experimenting with storytelling just for the joy of it.</p>
+  <div class="item-head"><div><span class="item-name">Filmmaking</span></div></div>
+  <p class="item-text">Making short films and experimenting with storytelling just for the joy of it.</p>
   <div class="item-links"><a href="https://www.youtube.com/@atur42" target="_blank" rel="noopener">YouTube ↗</a></div>
   </div>
 </article>
 
       <article class="card">
   <div class="card-content">
-    <div class="item-head"><span class="item-name">Photography</span></div>
-    <p class="item-text">Clicking photos whenever something catches my eye—light, places, and everyday moments.</p>
+  <div class="item-head"><div><span class="item-name">Photography</span></div></div>
+  <p class="item-text">Clicking photos whenever something catches my eye—light, places, and everyday moments.</p>
   <div class="item-links"><a href="https://www.flickr.com/photos/aturagrawal/" target="_blank" rel="noopener">Flickr ↗</a></div>
   </div>
 </article>
@@ -905,27 +847,17 @@ code {
     <section id="education" class="tab-panel cards-stack" aria-labelledby="tab-education">
       <article class="card">
   <div class="card-content">
-  <div class="timeline">
-    <div class="when"><span class="item-period">2009 – 2013</span><span class="item-place">Varanasi</span></div>
-    <div class="what">
-    <div class="item-head"><span class="item-name">IIT-BHU</span><span class="item-role">B.Tech, Electrical Engineering</span></div>
-    <p class="item-text">Completed my B.Tech in Electrical Engineering from IIT-BHU. It gave me a strong grounding in engineering fundamentals and how to break down complex problems.</p>
+  <div class="item-head"><div><span class="item-name">IIT-BHU</span><span class="item-role">B.Tech, Electrical Engineering</span></div><span class="item-when">2009 – 2013 · Varanasi</span></div>
+  <p class="item-text">Completed my B.Tech in Electrical Engineering from IIT-BHU. It gave me a strong grounding in engineering fundamentals and how to break down complex problems.</p>
   <div class="item-links"><a href="https://www.iitbhu.ac.in" target="_blank" rel="noopener">IIT-BHU ↗</a></div>
-    </div>
-  </div>
   </div>
 </article>
 
       <article class="card">
   <div class="card-content">
-  <div class="timeline">
-    <div class="when"><span class="item-period"></span><span class="item-place">New Delhi &amp; Muzaffarpur</span></div>
-    <div class="what">
-    <div class="item-head"><span class="item-name">Schooling</span><span class="item-role">High School &amp; Early School</span></div>
-    <p class="item-text">Completed high school at Sanskriti School, Chanakyapuri (New Delhi) and early schooling at North Point Children&#x27;s School, Muzaffarpur (Bihar).</p>
+  <div class="item-head"><div><span class="item-name">Schooling</span><span class="item-role">High School &amp; Early School</span></div><span class="item-when">New Delhi &amp; Muzaffarpur</span></div>
+  <p class="item-text">Completed high school at Sanskriti School, Chanakyapuri (New Delhi) and early schooling at North Point Children&#x27;s School, Muzaffarpur (Bihar).</p>
   <div class="item-links"><a href="https://sanskritischool.edu.in/" target="_blank" rel="noopener">Sanskriti School, Delhi ↗</a> <a href="https://npchildrensschool.com/" target="_blank" rel="noopener">North Point Children&#x27;s School, Muzaffarpur ↗</a></div>
-    </div>
-  </div>
   </div>
 </article>
     </section>

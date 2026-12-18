@@ -159,23 +159,15 @@ def points(items: list[str]) -> str:
 
 
 def item_card(it: dict) -> str:
-    """A job, a startup, a creative pursuit or a school: its own card; one with dates is a timeline entry."""
+    """A job, the startup, a creative pursuit or a school: its own simple card; dates and place on the header's right."""
     role_html = f'<span class="item-role">{escape(it["role"])}</span>' if it.get("role") else ""
-    place_html = f'<span class="item-place">{escape(it["place"])}</span>' if it.get("place") else ""
+    when = " · ".join(escape(x) for x in (it.get("period"), it.get("place")) if x)
+    now = " now" if it.get("period", "").endswith("Present") else ""
+    when_html = f'<span class="item-when{now}">{when}</span>' if when else ""
     links_html = f'\n  <div class="item-links">{anchors(it["links"])}</div>' if it.get("links") else ""
-    body = (
-        f'    <div class="item-head"><span class="item-name">{escape(it["company"])}</span>{role_html}</div>\n'
-        f'    {points(it["points"])}{links_html}'
-    )
-    period = it.get("period", "")
-    if not period and not place_html:
-        return card(body)
-    now = " now" if period.endswith("Present") else ""
     return card(
-        f'  <div class="timeline">\n'
-        f'    <div class="when"><span class="item-period{now}">{escape(period)}</span>{place_html}</div>\n'
-        f'    <div class="what">\n{body}\n    </div>\n'
-        "  </div>"
+        f'  <div class="item-head"><div><span class="item-name">{escape(it["company"])}</span>{role_html}</div>{when_html}</div>\n'
+        f'  {points(it["points"])}{links_html}'
     )
 
 

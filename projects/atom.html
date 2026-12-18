@@ -361,41 +361,30 @@ a:hover {
   text-decoration: none;
 }
 
-/* Timeline entries (jobs, startup, schools): when on the left, what on the right */
-.timeline {
-  display: grid;
-  grid-template-columns: 148px 1fr;
-  gap: 22px;
-}
-
-.when {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  padding-top: 2px;
-}
-
-.item-period {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.8rem;
-  color: var(--text);
-}
-
-.item-period.now {
-  color: var(--accent);
-}
-
-.item-place {
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-
+/* Jobs, startup, creative, schools: name and role, dates and place on the right */
 .item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+
+.item-head > div {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 2px 10px;
+}
+
+.item-when {
+  flex-shrink: 0;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.item-when.now {
+  color: var(--accent);
 }
 
 .item-name {
@@ -413,6 +402,21 @@ a:hover {
   font-size: 0.95rem;
   color: var(--muted);
   margin-top: 6px;
+}
+
+.item-points {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.item-points li + li {
+  margin-top: 4px;
+}
+
+.item-points li::marker {
+  color: color-mix(in srgb, var(--accent) 60%, var(--muted));
 }
 
 .item-links {
@@ -640,15 +644,8 @@ code {
   .cards-grid {
     grid-template-columns: 1fr;
   }
-  .timeline {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  .when {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 10px;
+  .item-head {
+    flex-direction: column;
   }
   .tab {
     padding: 5px 10px;
