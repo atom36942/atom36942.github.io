@@ -151,6 +151,13 @@ def project_tile(p: dict, prefix: str) -> str:
     )
 
 
+def points(items: list[str]) -> str:
+    """One point is a sentence; more are a list."""
+    if len(items) == 1:
+        return f'<p class="item-text">{escape(items[0])}</p>'
+    return '<ul class="item-points">' + "".join(f"<li>{escape(x)}</li>" for x in items) + "</ul>"
+
+
 def item_card(it: dict) -> str:
     """A job, a startup, a creative pursuit or a school: its own card; one with dates is a timeline entry."""
     role_html = f'<span class="item-role">{escape(it["role"])}</span>' if it.get("role") else ""
@@ -158,7 +165,7 @@ def item_card(it: dict) -> str:
     links_html = f'\n  <div class="item-links">{anchors(it["links"])}</div>' if it.get("links") else ""
     body = (
         f'    <div class="item-head"><span class="item-name">{escape(it["company"])}</span>{role_html}</div>\n'
-        f'    <p class="item-text">{escape(it["highlight"])}</p>{links_html}'
+        f'    {points(it["points"])}{links_html}'
     )
     period = it.get("period", "")
     if not period and not place_html:

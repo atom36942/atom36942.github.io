@@ -415,6 +415,21 @@ a:hover {
   margin-top: 6px;
 }
 
+.item-points {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.item-points li + li {
+  margin-top: 4px;
+}
+
+.item-points li::marker {
+  color: color-mix(in srgb, var(--accent) 60%, var(--muted));
+}
+
 .item-links {
   display: flex;
   flex-wrap: wrap;
@@ -774,7 +789,7 @@ code {
     <div class="when"><span class="item-period">09/2015 – 08/2017</span><span class="item-place">Delhi-NCR</span></div>
     <div class="what">
     <div class="item-head"><span class="item-name">FlatHood</span><span class="item-role">Co-Founder &amp; CEO</span></div>
-    <p class="item-text">Founded and raised angel funding for an affordable urban housing startup. Owned 0-to-1 product, technology, property acquisition, leasing, and sales—scaling to 500+ homes across Delhi-NCR.</p>
+    <ul class="item-points"><li>Founded and raised angel funding for a real estate firm focused on making housing affordable.</li><li>As CEO, led strategic initiatives across property acquisition, development, leasing, and sales, establishing over 500 homes in Delhi-NCR.</li></ul>
   <div class="item-links"><a href="https://tracxn.com/d/companies/flathood/__U-CZbx7qO73q4eLGJF9SQfjI9_J9NXCu3qWDtpds0AA" target="_blank" rel="noopener">Tracxn ↗</a></div>
     </div>
   </div>
@@ -790,7 +805,7 @@ code {
     <div class="when"><span class="item-period now">03/2026 – Present</span><span class="item-place">Bengaluru</span></div>
     <div class="what">
     <div class="item-head"><span class="item-name">MGH Group</span><span class="item-role">Deputy General Manager – Tech</span></div>
-    <p class="item-text">Built and deployed production AI and LLM automation systems to streamline freight forwarding and logistics workflows.</p>
+    <ul class="item-points"><li>Designed and deployed multiple AI-driven automation projects to streamline freight forwarding operations, reducing manual effort and improving turnaround times.</li><li>Architected scalable AI/LLM workflows for logistics document processing, shipment coordination, and end-to-end operational efficiency.</li></ul>
     </div>
   </div>
   </div>
@@ -802,7 +817,7 @@ code {
     <div class="when"><span class="item-period">04/2025 – 02/2026</span><span class="item-place">Bengaluru</span></div>
     <div class="what">
     <div class="item-head"><span class="item-name">Leader Group</span><span class="item-role">Senior Technical Product Manager</span></div>
-    <p class="item-text">Shipped PDF-based RAG systems, chatbots, and automated evaluation pipelines alongside analytics, DMS, and IoT tracking platforms.</p>
+    <ul class="item-points"><li>Managed delivery of products: analytics platform, document management system, IoT-based vehicle tracking system and CMS.</li><li>Designed and built multiple AI-driven solutions including PDF-based RAG systems, conversational chatbots, and automated resume evaluation pipelines, taking them from PoC to production.</li><li>Drove agile execution and delivery excellence through resource planning, sprint/process setup, and continuous stakeholder communication with regular reporting and alignment.</li></ul>
     </div>
   </div>
   </div>
@@ -814,7 +829,7 @@ code {
     <div class="when"><span class="item-period">07/2023 – 06/2024</span><span class="item-place">Bengaluru</span></div>
     <div class="what">
     <div class="item-head"><span class="item-name">KaptureCX</span><span class="item-role">Senior Technical Product Manager</span></div>
-    <p class="item-text">Led enterprise product delivery for consumer durables clients including Onida, Philips, and Bajaj.</p>
+    <ul class="item-points"><li>Led product development for the consumer durables sector, managing enterprise clients like Onida, Philips, and Bajaj.</li><li>Streamlined client delivery by aligning product roadmaps with business objectives and process flows.</li><li>Implemented agile methodologies to adapt to market needs, ensuring seamless go-lives and delivering scalable solutions that exceeded customer expectations.</li></ul>
     </div>
   </div>
   </div>
@@ -826,7 +841,7 @@ code {
     <div class="when"><span class="item-period">07/2021 – 07/2022</span><span class="item-place">Remote</span></div>
     <div class="what">
     <div class="item-head"><span class="item-name">Anar</span><span class="item-role">Technical Product Manager</span></div>
-    <p class="item-text">Built internal tools, monetization features, and dashboards (Retool, JS, REST APIs, SQL) and managed engineering delivery.</p>
+    <ul class="item-points"><li>Led the execution of internal tools like Appsflyer, Jira, Retool, and Zoho, enhancing operational efficiency.</li><li>Managed the engineering team to deliver product roadmap milestones, and implemented Agile-aligned QA processes.</li><li>Developed adoption strategies, monetization features, and operational dashboards using Retool, JavaScript, REST APIs, and SQL.</li></ul>
     </div>
   </div>
   </div>
@@ -838,7 +853,7 @@ code {
     <div class="when"><span class="item-period">11/2019 – 08/2020</span><span class="item-place">Gurgaon</span></div>
     <div class="what">
     <div class="item-head"><span class="item-name">Doubtnut</span><span class="item-role">Product Manager</span></div>
-    <p class="item-text">Launched 0-to-1 video/community features and the platform&#x27;s first monetization engine, driving 100%+ engagement growth.</p>
+    <ul class="item-points"><li>Led the development and launch of zero-to-one features, including games, social community, bounty, and monetization, increasing engagement by 100%+.</li><li>Successfully introduced the app&#x27;s first monetization feature, driving revenue growth.</li><li>Contributed to live classes and recorded video features, enhancing user experience.</li></ul>
     </div>
   </div>
   </div>
@@ -847,10 +862,22 @@ code {
       <article class="card">
   <div class="card-content">
   <div class="timeline">
-    <div class="when"><span class="item-period">11/2017 – 09/2019</span><span class="item-place">Gurgaon</span></div>
+    <div class="when"><span class="item-period">10/2018 – 09/2019</span><span class="item-place">Gurgaon</span></div>
     <div class="what">
-    <div class="item-head"><span class="item-name">Loconav &amp; Magicpin</span><span class="item-role">General Manager / Senior Manager</span></div>
-    <p class="item-text">Scaled operations and built BI/data workflows from scratch across two $50M+ funded startups, lifting partner NPS to 50+.</p>
+    <div class="item-head"><span class="item-name">Loconav</span><span class="item-role">General Manager</span></div>
+    <ul class="item-points"><li>Played a key role in scaling operations and driving strategic initiatives to propel growth at a $50M+ funded startup.</li><li>Led the development and implementation of data-driven strategies, setting up BI workflows, dashboards on Zoho One, and building a high-performing BI team.</li></ul>
+    </div>
+  </div>
+  </div>
+</article>
+
+      <article class="card">
+  <div class="card-content">
+  <div class="timeline">
+    <div class="when"><span class="item-period">11/2017 – 10/2018</span><span class="item-place">Gurgaon</span></div>
+    <div class="what">
+    <div class="item-head"><span class="item-name">Magicpin</span><span class="item-role">Senior Manager</span></div>
+    <ul class="item-points"><li>Played a key role in scaling operations and driving strategic initiatives at a $50M+ funded startup.</li><li>Implemented efficient partner operations and increased company NPS to over 50.</li><li>Developed internal tools and workflows from scratch on platforms like Freshdesk and Exotel.</li></ul>
     </div>
   </div>
   </div>

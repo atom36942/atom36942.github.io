@@ -241,7 +241,10 @@
           "role": "Co-Founder & CEO",
           "period": "09/2015 – 08/2017",
           "place": "Delhi-NCR",
-          "highlight": "Founded and raised angel funding for an affordable urban housing startup. Owned 0-to-1 product, technology, property acquisition, leasing, and sales—scaling to 500+ homes across Delhi-NCR.",
+          "points": [
+            "Founded and raised angel funding for a real estate firm focused on making housing affordable.",
+            "As CEO, led strategic initiatives across property acquisition, development, leasing, and sales, establishing over 500 homes in Delhi-NCR."
+          ],
           "links": [
             {
               "label": "Tracxn",
@@ -262,42 +265,75 @@
           "role": "Deputy General Manager – Tech",
           "period": "03/2026 – Present",
           "place": "Bengaluru",
-          "highlight": "Built and deployed production AI and LLM automation systems to streamline freight forwarding and logistics workflows."
+          "points": [
+            "Designed and deployed multiple AI-driven automation projects to streamline freight forwarding operations, reducing manual effort and improving turnaround times.",
+            "Architected scalable AI/LLM workflows for logistics document processing, shipment coordination, and end-to-end operational efficiency."
+          ]
         },
         {
           "company": "Leader Group",
           "role": "Senior Technical Product Manager",
           "period": "04/2025 – 02/2026",
           "place": "Bengaluru",
-          "highlight": "Shipped PDF-based RAG systems, chatbots, and automated evaluation pipelines alongside analytics, DMS, and IoT tracking platforms."
+          "points": [
+            "Managed delivery of products: analytics platform, document management system, IoT-based vehicle tracking system and CMS.",
+            "Designed and built multiple AI-driven solutions including PDF-based RAG systems, conversational chatbots, and automated resume evaluation pipelines, taking them from PoC to production.",
+            "Drove agile execution and delivery excellence through resource planning, sprint/process setup, and continuous stakeholder communication with regular reporting and alignment."
+          ]
         },
         {
           "company": "KaptureCX",
           "role": "Senior Technical Product Manager",
           "period": "07/2023 – 06/2024",
           "place": "Bengaluru",
-          "highlight": "Led enterprise product delivery for consumer durables clients including Onida, Philips, and Bajaj."
+          "points": [
+            "Led product development for the consumer durables sector, managing enterprise clients like Onida, Philips, and Bajaj.",
+            "Streamlined client delivery by aligning product roadmaps with business objectives and process flows.",
+            "Implemented agile methodologies to adapt to market needs, ensuring seamless go-lives and delivering scalable solutions that exceeded customer expectations."
+          ]
         },
         {
           "company": "Anar",
           "role": "Technical Product Manager",
           "period": "07/2021 – 07/2022",
           "place": "Remote",
-          "highlight": "Built internal tools, monetization features, and dashboards (Retool, JS, REST APIs, SQL) and managed engineering delivery."
+          "points": [
+            "Led the execution of internal tools like Appsflyer, Jira, Retool, and Zoho, enhancing operational efficiency.",
+            "Managed the engineering team to deliver product roadmap milestones, and implemented Agile-aligned QA processes.",
+            "Developed adoption strategies, monetization features, and operational dashboards using Retool, JavaScript, REST APIs, and SQL."
+          ]
         },
         {
           "company": "Doubtnut",
           "role": "Product Manager",
           "period": "11/2019 – 08/2020",
           "place": "Gurgaon",
-          "highlight": "Launched 0-to-1 video/community features and the platform's first monetization engine, driving 100%+ engagement growth."
+          "points": [
+            "Led the development and launch of zero-to-one features, including games, social community, bounty, and monetization, increasing engagement by 100%+.",
+            "Successfully introduced the app's first monetization feature, driving revenue growth.",
+            "Contributed to live classes and recorded video features, enhancing user experience."
+          ]
         },
         {
-          "company": "Loconav & Magicpin",
-          "role": "General Manager / Senior Manager",
-          "period": "11/2017 – 09/2019",
+          "company": "Loconav",
+          "role": "General Manager",
+          "period": "10/2018 – 09/2019",
           "place": "Gurgaon",
-          "highlight": "Scaled operations and built BI/data workflows from scratch across two $50M+ funded startups, lifting partner NPS to 50+."
+          "points": [
+            "Played a key role in scaling operations and driving strategic initiatives to propel growth at a $50M+ funded startup.",
+            "Led the development and implementation of data-driven strategies, setting up BI workflows, dashboards on Zoho One, and building a high-performing BI team."
+          ]
+        },
+        {
+          "company": "Magicpin",
+          "role": "Senior Manager",
+          "period": "11/2017 – 10/2018",
+          "place": "Gurgaon",
+          "points": [
+            "Played a key role in scaling operations and driving strategic initiatives at a $50M+ funded startup.",
+            "Implemented efficient partner operations and increased company NPS to over 50.",
+            "Developed internal tools and workflows from scratch on platforms like Freshdesk and Exotel."
+          ]
         }
       ]
     },
@@ -308,7 +344,9 @@
         {
           "company": "Filmmaking",
           "role": "",
-          "highlight": "Making short films and experimenting with storytelling just for the joy of it.",
+          "points": [
+            "Making short films and experimenting with storytelling just for the joy of it."
+          ],
           "links": [
             {
               "label": "YouTube",
@@ -319,7 +357,9 @@
         {
           "company": "Photography",
           "role": "",
-          "highlight": "Clicking photos whenever something catches my eye—light, places, and everyday moments.",
+          "points": [
+            "Clicking photos whenever something catches my eye—light, places, and everyday moments."
+          ],
           "links": [
             {
               "label": "Flickr",
@@ -338,7 +378,9 @@
           "role": "B.Tech, Electrical Engineering",
           "period": "2009 – 2013",
           "place": "Varanasi",
-          "highlight": "Completed my B.Tech in Electrical Engineering from IIT-BHU. It gave me a strong grounding in engineering fundamentals and how to break down complex problems.",
+          "points": [
+            "Completed my B.Tech in Electrical Engineering from IIT-BHU. It gave me a strong grounding in engineering fundamentals and how to break down complex problems."
+          ],
           "links": [
             {
               "label": "IIT-BHU",
@@ -350,7 +392,9 @@
           "company": "Schooling",
           "role": "High School & Early School",
           "place": "New Delhi & Muzaffarpur",
-          "highlight": "Completed high school at Sanskriti School, Chanakyapuri (New Delhi) and early schooling at North Point Children's School, Muzaffarpur (Bihar).",
+          "points": [
+            "Completed high school at Sanskriti School, Chanakyapuri (New Delhi) and early schooling at North Point Children's School, Muzaffarpur (Bihar)."
+          ],
           "links": [
             {
               "label": "Sanskriti School, Delhi",

@@ -392,6 +392,21 @@ a:hover {
   margin-top: 6px;
 }
 
+.item-points {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.item-points li + li {
+  margin-top: 4px;
+}
+
+.item-points li::marker {
+  color: color-mix(in srgb, var(--accent) 60%, var(--muted));
+}
+
 .item-links {
   display: flex;
   flex-wrap: wrap;
