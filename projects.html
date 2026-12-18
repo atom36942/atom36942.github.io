@@ -198,18 +198,38 @@ a:hover {
 .project-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-top: 6px;
+  gap: 12px;
+  margin-top: 4px;
 }
 
 .project-row {
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  transition: border-color 0.15s ease;
 }
 
-.project-row:first-child {
-  padding-top: 6px;
-  border-top: none;
+.project-row:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: border-color 0.15s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  text-decoration: none;
 }
 
 .project-row-head {
@@ -337,7 +357,15 @@ a:hover {
       <h1 class="hero-name" style="font-size: clamp(2rem, 5vw, 2.6rem);">Projects</h1>
     </header>
     <section class="cards-stack" aria-label="All projects">
-      <article id="electron" class="card">
+      <article id="pulse" class="card">
+  <div class="card-header">
+    <h2 class="card-title">pulse</h2>
+  </div>
+  <div class="card-content">
+    <div class="card-body"><p>Open-source task tracker for small teams—Kanban board, table, dashboard, calendar, Markdown comments, CSV export, and user management in one page, built on Electron with zero backend code (3 JSON files + tests).</p></div>
+      <div class="card-links"><a href="https://github.com/atom36942/pulse" target="_blank" rel="noopener">GitHub ↗</a></div>
+  </div>
+</article><article id="electron" class="card">
   <div class="card-header">
     <h2 class="card-title">electron</h2>
   </div>

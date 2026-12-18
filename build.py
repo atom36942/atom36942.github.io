@@ -19,6 +19,10 @@ def render_hero(data: dict) -> str:
             buttons.append(
                 f'<a href="{escape(lnk["url"])}" download>{escape(lnk["label"])} ↓</a>'
             )
+        elif not lnk["url"].startswith("http"):
+            buttons.append(
+                f'<a href="{escape(lnk["url"])}">{escape(lnk["label"])}</a>'
+            )
         else:
             buttons.append(
                 f'<a href="{escape(lnk["url"])}" target="_blank" rel="noopener">{escape(lnk["label"])}</a>'
@@ -93,8 +97,8 @@ def render_projects_card(projects: list[dict]) -> str:
         "  </div>\n"
         '  <div class="card-content">\n'
         f'    <div class="project-list">\n    {" ".join(rows)}\n    </div>\n'
-        '    <div class="card-links">\n'
-        '      <a href="projects.html">View all projects →</a>\n'
+        '    <div style="margin-top: 16px;">\n'
+        f'      <a href="projects.html" class="btn-secondary">View all projects ({len(projects)}) →</a>\n'
         "    </div>\n"
         "  </div>\n"
         "</article>"

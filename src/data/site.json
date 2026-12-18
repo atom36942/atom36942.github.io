@@ -5,6 +5,7 @@
   "email": "atom36942@gmail.com",
   "primary_links": [
     { "label": "Email", "url": "mailto:atom36942@gmail.com" },
+    { "label": "Projects", "url": "projects.html" },
     { "label": "GitHub", "url": "https://github.com/atom36942" },
     { "label": "LinkedIn", "url": "https://linkedin.com/in/aturagrawal" },
     { "label": "Resume", "url": "assets/Atur_Agrawal_Resume.pdf", "download": true }
@@ -30,6 +31,16 @@
     }
   },
   "projects": [
+    {
+      "id": "pulse",
+      "title": "pulse",
+      "meta": "2026 · Built on Electron · JSON + Postgres",
+      "featured": true,
+      "summary": "Open-source task tracker for small teams—Kanban board, table, dashboard, calendar, Markdown comments, CSV export, and user management in one page, built on Electron with zero backend code (3 JSON files + tests).",
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/atom36942/pulse" }
+      ]
+    },
     {
       "id": "electron",
       "title": "electron",
