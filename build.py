@@ -127,7 +127,7 @@ def render_about(about: dict) -> str:
 def chips(p: dict) -> str:
     """The kind of project, then its stack."""
     tags = "".join(f'<span class="chip">{escape(t)}</span>' for t in p["tags"])
-    return f'<span class="chip chip-kind">{escape(p["kind"])}</span>{tags}'
+    return f'<span class="chip">{escape(p["kind"])}</span>{tags}'
 
 
 def project_tile(p: dict, prefix: str) -> str:
