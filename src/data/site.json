@@ -27,6 +27,42 @@
       "download": true
     }
   ],
+  "tabs": [
+    {
+      "id": "projects",
+      "label": "Projects"
+    },
+    {
+      "id": "experience",
+      "label": "Experience",
+      "sections": [
+        "work",
+        "startup"
+      ]
+    },
+    {
+      "id": "about",
+      "label": "About"
+    },
+    {
+      "id": "creative",
+      "label": "Creative",
+      "sections": [
+        "creative"
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "sections": [
+        "education"
+      ]
+    },
+    {
+      "id": "contact",
+      "label": "Contact"
+    }
+  ],
   "about_card": {
     "label": "About & Interests",
     "meta": "First Principles",
@@ -60,6 +96,39 @@
     }
   },
   "projects": [
+    {
+      "id": "pgquark",
+      "title": "pgquark",
+      "meta": "2026 · Rust · PostgreSQL · Browser",
+      "featured": true,
+      "summary": "A fast, safe Postgres client in your browser, from one small Rust binary: browse every schema, page through big tables by key, edit rows with conflict checks, run SQL with EXPLAIN, stream downloads and check the database's health.",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/atom36942/pgquark"
+        },
+        {
+          "label": "Release v0.1.0",
+          "url": "https://github.com/atom36942/pgquark/releases/tag/v0.1.0"
+        }
+      ],
+      "image": "assets/projects/pgquark-grid.jpg",
+      "image_alt": "pgquark's grid of a customer table with the row panel open",
+      "gallery": [],
+      "paragraphs": [
+        "pgquark is a Postgres client that runs in the browser and ships as one small Rust binary: no runtime, no install, no accounts. Point it at a database and it prints an address on 127.0.0.1, under a random path made for each run, so no other website and no other user of the machine can reach it.",
+        "It is built to stay fast on big tables. Pages are read by key, never by OFFSET, so page 1,000 opens as fast as page 1, and rows go from Postgres's binary format straight to JSON. Edits check that the row has not changed since it was read, and a read-only mode refuses every write."
+      ],
+      "highlights": [
+        "Every schema: tables, views and materialized views, with search",
+        "Keyset-paged grid with sorting, filters and an exact count",
+        "Edit cells, add and delete rows, with a check against changes made meanwhile",
+        "SQL console with EXPLAIN, cancel, read-only mode and history",
+        "Streamed downloads as CSV, SQL or JSON Lines, of any size",
+        "Database health: connections, cache hit rate, WAL, long and idle queries"
+      ],
+      "run": "# download from Releases, or build it:\ncargo install --git https://github.com/atom36942/pgquark\npgquark postgresql://user@localhost:5432/mydb"
+    },
     {
       "id": "pulse",
       "title": "pulse",
@@ -299,5 +368,41 @@
       ],
       "links": []
     }
-  ]
+  ],
+  "contact": {
+    "label": "Contact",
+    "links": [
+      {
+        "label": "Email",
+        "url": "mailto:atom36942@gmail.com",
+        "text": "atom36942@gmail.com"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/atom36942",
+        "text": "github.com/atom36942"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/aturagrawal",
+        "text": "linkedin.com/in/aturagrawal"
+      },
+      {
+        "label": "Resume",
+        "url": "assets/Atur_Agrawal_Resume.pdf",
+        "text": "Atur_Agrawal_Resume.pdf",
+        "download": true
+      },
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@atur42",
+        "text": "youtube.com/@atur42"
+      },
+      {
+        "label": "Flickr",
+        "url": "https://www.flickr.com/photos/aturagrawal/",
+        "text": "flickr.com/photos/aturagrawal"
+      }
+    ]
+  }
 }

@@ -119,7 +119,7 @@ def render_about_card(about: dict) -> str:
             "  </div>"
         )
     return (
-        '<article id="about" class="card">\n'
+        '<article class="card">\n'
         '  <div class="card-header">\n'
         f'    <h2 class="card-title">{escape(about["label"])}</h2>\n'
         "  </div>\n"
@@ -158,7 +158,7 @@ def project_tile(p: dict, prefix: str) -> str:
 def render_projects_card(projects: list[dict]) -> str:
     tiles = "\n    ".join(project_tile(p, "") for p in projects if p.get("featured"))
     return (
-        '<article id="projects" class="card">\n'
+        '<article class="card">\n'
         '  <div class="card-header">\n'
         '    <h2 class="card-title">Open-source projects</h2>\n'
         "  </div>\n"
@@ -169,7 +169,7 @@ def render_projects_card(projects: list[dict]) -> str:
     )
 
 
-def render_cards(sections: list[dict]) -> str:
+def render_cards(sections: list[dict], panel_id: str = "") -> str:
     cards = []
     for s in sections:
         body_html = ""
@@ -199,7 +199,7 @@ def render_cards(sections: list[dict]) -> str:
 
         links_html = f'\n      <div class="card-links">{anchors(s["links"])}</div>' if s.get("links") else ""
         cards.append(
-            f'<article id="{escape(s["id"])}" class="card">\n'
+            f'<article{"" if s["id"] == panel_id else f" id=\"{escape(s['id'])}\""} class="card">\n'
             '  <div class="card-header">\n'
             f'    <h2 class="card-title">{escape(s["label"])}</h2>\n'
             "  </div>\n"
@@ -211,6 +211,67 @@ def render_cards(sections: list[dict]) -> str:
     return "\n\n      ".join(cards)
 
 
+def render_contact_card(contact: dict) -> str:
+    rows = []
+    for l in contact["links"]:
+        url, text = l["url"], escape(l.get("text") or l["url"])
+        if l.get("download"):
+            value = f'<a href="{escape(url)}" download>{text} ↓</a>'
+        else:
+            value = f'<a href="{escape(url)}"{link_attrs(url)}>{text}</a>'
+        if url.startswith("mailto:"):
+            value += f' <button type="button" class="copy-btn" data-copy="{escape(url[len("mailto:"):])}">Copy</button>'
+        rows.append(
+            '<li class="contact-row">\n'
+            f'        <span class="contact-label">{escape(l["label"])}</span>\n'
+            f'        <span class="contact-value">{value}</span>\n'
+            "      </li>"
+        )
+    return (
+        '<article class="card">\n'
+        '  <div class="card-header">\n'
+        f'    <h2 class="card-title">{escape(contact["label"])}</h2>\n'
+        "  </div>\n"
+        '  <div class="card-content">\n'
+        f'    <ul class="contact-list">\n      {"\n      ".join(rows)}\n    </ul>\n'
+        "  </div>\n"
+        "</article>"
+    )
+
+
+def tab_panels(data: dict) -> list[tuple[dict, str]]:
+    """Each tab in site.json's order with its panel's cards; a tab with no content is left out."""
+    sections = {s["id"]: s for s in data["sections"]}
+    out = []
+    for t in data["tabs"]:
+        if t["id"] == "projects":
+            html = render_projects_card(data["projects"])
+        elif t["id"] == "about":
+            html = render_about_card(data["about_card"])
+        elif t["id"] == "contact":
+            html = render_contact_card(data["contact"])
+        else:
+            chosen = [sections[i] for i in t.get("sections", []) if i in sections and (sections[i].get("items") or sections[i].get("paragraphs"))]
+            if not chosen:
+                continue
+            html = render_cards(chosen, t["id"])
+        out.append((t, html))
+    return out
+
+
+def render_tabs(panels: list[tuple[dict, str]]) -> str:
+    """Links that jump to each section; the script turns them into a tablist (progressive enhancement)."""
+    links = "\n      ".join(
+        f'<a href="#{escape(t["id"])}" id="tab-{escape(t["id"])}" class="tab">{escape(t["label"])}</a>' for t, _ in panels
+    )
+    nav = f'<nav class="tabs" aria-label="Sections">\n      {links}\n    </nav>'
+    sections = "\n\n    ".join(
+        f'<section id="{escape(t["id"])}" class="tab-panel cards-stack" aria-labelledby="tab-{escape(t["id"])}">\n      {html}\n    </section>'
+        for t, html in panels
+    )
+    return f"{nav}\n\n    {sections}"
+
+
 def build_index(data: dict, inline_css: str) -> None:
     layout = (ROOT / "src" / "components" / "layout.html").read_text(encoding="utf-8")
     title = f'{data["name"]} — {data["heading"]}'
@@ -219,11 +280,14 @@ def build_index(data: dict, inline_css: str) -> None:
         layout.replace("{{HEAD}}", head_html)
         .replace("{{INLINE_CSS}}", inline_css)
         .replace("{{HERO_SECTION}}", render_hero(data))
-        .replace("{{PROJECTS_CARD}}", render_projects_card(data["projects"]))
-        .replace("{{ABOUT_CARD}}", render_about_card(data["about_card"]))
-        .replace("{{JOURNEY_CARDS}}", render_cards(data["sections"]))
+        .replace("{{TABS}}", render_tabs(tab_panels(data)))
     )
     write("index.html", html)
+
+
+def project_names(data: dict) -> str:
+    names = [p["title"] for p in data["projects"]]
+    return ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else "".join(names)
 
 
 def build_projects_page(data: dict, inline_css: str) -> None:
@@ -231,7 +295,7 @@ def build_projects_page(data: dict, inline_css: str) -> None:
     body = f"""    <p class="back"><a href="index.html">← Home</a></p>
     <header class="hero hero-small">
       <h1 class="hero-name">Projects</h1>
-      <p class="hero-intro">Open-source frameworks and the apps built on them.</p>
+      <p class="hero-intro">Open-source frameworks, the apps built on them, and tools.</p>
     </header>
     <div class="project-list">
       {tiles}
@@ -239,7 +303,7 @@ def build_projects_page(data: dict, inline_css: str) -> None:
     head_html = head(
         data,
         title=f'Projects — {data["name"]}',
-        description=f'Open-source frameworks and apps by {data["name"]}: Atom, Electron and Pulse.',
+        description=f'Open-source frameworks, apps and tools by {data["name"]}: {project_names(data)}.',
         path="projects.html",
         prefix="",
     )

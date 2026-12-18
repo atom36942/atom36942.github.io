@@ -8,27 +8,101 @@
   <style>
 {{INLINE_CSS}}
   </style>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <main class="container">
     {{HERO_SECTION}}
 
-    <section class="cards-stack" aria-label="Projects, about, and journey">
-      {{PROJECTS_CARD}}
-      {{ABOUT_CARD}}
-      {{JOURNEY_CARDS}}
-    </section>
+    {{TABS}}
   </main>
 
   <div id="toast" class="toast" role="status" aria-live="polite">Email copied</div>
 
   <script>
-    const emailBtn = document.getElementById('email-btn');
+    // Tabs: with JavaScript the section links become a tablist, one panel at a time, each with its own #hash.
+    (() => {
+      const nav = document.querySelector('.tabs');
+      if (!nav) return;
+      const tabs = [...nav.querySelectorAll('.tab')];
+      const panels = tabs.map(t => document.getElementById(t.hash.slice(1)));
+      nav.setAttribute('role', 'tablist');
+      tabs.forEach((t, i) => {
+        t.setAttribute('role', 'tab');
+        t.setAttribute('aria-controls', panels[i].id);
+        panels[i].setAttribute('role', 'tabpanel');
+      });
+
+      function select(i, { focus = false } = {}) {
+        tabs.forEach((t, j) => {
+          const on = i === j;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          panels[j].hidden = !on;
+        });
+        if (focus) tabs[i].focus();
+        // Keep the tab bar in view when a short panel replaces a long one.
+        const top = nav.getBoundingClientRect().top + window.scrollY - 8;
+        if (window.scrollY > top) window.scrollTo({ top, behavior: 'instant' });
+      }
+
+      // A hash names a panel, or something inside one (old links such as #work): show that panel.
+      function fromHash() {
+        const id = decodeURIComponent(location.hash.slice(1));
+        const el = id && document.getElementById(id);
+        const panel = el && el.closest('.tab-panel');
+        const i = panel ? panels.indexOf(panel) : 0;
+        select(i < 0 ? 0 : i);
+        return { el, isPanel: el === panel };
+      }
+
+      function go(i, { push = true, focus = false } = {}) {
+        const hash = '#' + panels[i].id;
+        if (location.hash !== hash) history[push ? 'pushState' : 'replaceState'](null, '', hash);
+        select(i, { focus });
+      }
+
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', e => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          go(i);
+        });
+      });
+
+      nav.addEventListener('keydown', e => {
+        const i = tabs.indexOf(document.activeElement);
+        if (i < 0) return;
+        const n = tabs.length;
+        const next = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+        if (next !== undefined) {
+          e.preventDefault();
+          go(next, { push: false, focus: true });
+        } else if (e.key === ' ') {
+          e.preventDefault();
+          go(i);
+        }
+      });
+
+      // The bar gets its backdrop only while it is pinned to the top.
+      const pin = () => nav.classList.toggle('stuck', nav.getBoundingClientRect().top <= 0.5);
+      window.addEventListener('scroll', pin, { passive: true });
+
+      window.addEventListener('popstate', () => fromHash());
+      window.addEventListener('hashchange', () => fromHash());
+
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      const { el, isPanel } = fromHash();
+      // Opening a tab's link shows the page from the top; a link to something inside a tab scrolls to it.
+      requestAnimationFrame(() => (el && !isPanel ? el.scrollIntoView() : window.scrollTo(0, 0)));
+    })();
+
+    // Copy the email address (hero button and Contact tab).
     const toast = document.getElementById('toast');
     let toastTimer;
-    if (emailBtn && toast) {
-      emailBtn.addEventListener('click', async () => {
-        const addr = emailBtn.dataset.email;
+    document.querySelectorAll('#email-btn, [data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const addr = btn.dataset.email || btn.dataset.copy;
         try {
           await navigator.clipboard.writeText(addr);
         } catch {
@@ -45,7 +119,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
       });
-    }
+    });
   </script>
 </body>
 </html>

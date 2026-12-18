@@ -59,6 +59,8 @@ body {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg);
   background-image: radial-gradient(ellipse 90% 35% at 50% 0%, color-mix(in srgb, var(--accent) 5%, transparent), transparent);
+  background-repeat: no-repeat;
+  min-height: 100vh;
   color: var(--text);
   line-height: 1.68;
   -webkit-font-smoothing: antialiased;
@@ -81,7 +83,7 @@ a:hover {
 
 /* Hero */
 .hero {
-  margin-bottom: 40px;
+  margin-bottom: 28px;
 }
 
 .hero-name {
@@ -446,6 +448,130 @@ code {
   color: var(--text);
 }
 
+/* Section tabs: plain jump links without JavaScript, a tablist with it */
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 -6px 20px;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.15s ease;
+}
+
+.tabs.stuck {
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.tab {
+  padding: 6px 13px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.tab:hover {
+  color: var(--text);
+  text-decoration: none;
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.tab[aria-selected="true"] {
+  color: var(--accent);
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  box-shadow: var(--shadow);
+}
+
+.tab-panel {
+  scroll-margin-top: 64px;
+}
+
+.tab-panel + .tab-panel {
+  margin-top: 20px;
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+.tab-panel:focus {
+  outline: none;
+}
+
+/* Contact tab */
+.contact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+.contact-row:first-child {
+  padding-top: 2px;
+}
+
+.contact-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.contact-label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+}
+
+.contact-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+
+.copy-btn {
+  margin-left: 8px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  vertical-align: 1px;
+}
+
+.copy-btn:hover {
+  border-color: var(--accent);
+}
+
 /* Toast Notification */
 .toast {
   position: fixed;
@@ -485,6 +611,13 @@ code {
   .project-row-head {
     flex-direction: column;
     gap: 0;
+  }
+  .tab {
+    padding: 5px 10px;
+    font-size: 0.86rem;
+  }
+  .contact-row {
+    grid-template-columns: 1fr;
   }
 }
 

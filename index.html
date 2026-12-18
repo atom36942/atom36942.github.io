@@ -59,6 +59,8 @@ body {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg);
   background-image: radial-gradient(ellipse 90% 35% at 50% 0%, color-mix(in srgb, var(--accent) 5%, transparent), transparent);
+  background-repeat: no-repeat;
+  min-height: 100vh;
   color: var(--text);
   line-height: 1.68;
   -webkit-font-smoothing: antialiased;
@@ -81,7 +83,7 @@ a:hover {
 
 /* Hero */
 .hero {
-  margin-bottom: 40px;
+  margin-bottom: 28px;
 }
 
 .hero-name {
@@ -446,6 +448,130 @@ code {
   color: var(--text);
 }
 
+/* Section tabs: plain jump links without JavaScript, a tablist with it */
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 -6px 20px;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.15s ease;
+}
+
+.tabs.stuck {
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.tab {
+  padding: 6px 13px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.tab:hover {
+  color: var(--text);
+  text-decoration: none;
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.tab[aria-selected="true"] {
+  color: var(--accent);
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  box-shadow: var(--shadow);
+}
+
+.tab-panel {
+  scroll-margin-top: 64px;
+}
+
+.tab-panel + .tab-panel {
+  margin-top: 20px;
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+.tab-panel:focus {
+  outline: none;
+}
+
+/* Contact tab */
+.contact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+.contact-row:first-child {
+  padding-top: 2px;
+}
+
+.contact-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.contact-label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+}
+
+.contact-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+
+.copy-btn {
+  margin-left: 8px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  vertical-align: 1px;
+}
+
+.copy-btn:hover {
+  border-color: var(--accent);
+}
+
 /* Toast Notification */
 .toast {
   position: fixed;
@@ -486,9 +612,17 @@ code {
     flex-direction: column;
     gap: 0;
   }
+  .tab {
+    padding: 5px 10px;
+    font-size: 0.86rem;
+  }
+  .contact-row {
+    grid-template-columns: 1fr;
+  }
 }
 
   </style>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <main class="container">
@@ -501,13 +635,31 @@ code {
   </div>
 </header>
 
-    <section class="cards-stack" aria-label="Projects, about, and journey">
-      <article id="projects" class="card">
+    <nav class="tabs" aria-label="Sections">
+      <a href="#projects" id="tab-projects" class="tab">Projects</a>
+      <a href="#experience" id="tab-experience" class="tab">Experience</a>
+      <a href="#about" id="tab-about" class="tab">About</a>
+      <a href="#creative" id="tab-creative" class="tab">Creative</a>
+      <a href="#education" id="tab-education" class="tab">Education</a>
+      <a href="#contact" id="tab-contact" class="tab">Contact</a>
+    </nav>
+
+    <section id="projects" class="tab-panel cards-stack" aria-labelledby="tab-projects">
+      <article class="card">
   <div class="card-header">
     <h2 class="card-title">Open-source projects</h2>
   </div>
   <div class="card-content">
     <div class="project-list">
+    <div class="project-row">
+  <a class="project-shot" href="projects/pgquark.html" aria-label="pgquark: details"><img src="assets/projects/pgquark-grid.jpg" alt="pgquark&#x27;s grid of a customer table with the row panel open" loading="lazy" width="1280" height="600"></a>
+  <div class="project-row-head">
+    <a class="project-row-title" href="projects/pgquark.html">pgquark</a>
+    <span class="project-row-meta">2026 · Rust · PostgreSQL · Browser</span>
+  </div>
+  <p class="project-row-desc">A fast, safe Postgres client in your browser, from one small Rust binary: browse every schema, page through big tables by key, edit rows with conflict checks, run SQL with EXPLAIN, stream downloads and check the database&#x27;s health.</p>
+  <div class="project-row-links"><a href="projects/pgquark.html">Details →</a> <a href="https://github.com/atom36942/pgquark" target="_blank" rel="noopener">GitHub ↗</a> <a href="https://github.com/atom36942/pgquark/releases/tag/v0.1.0" target="_blank" rel="noopener">Release v0.1.0 ↗</a></div>
+</div>
     <div class="project-row">
   <a class="project-shot" href="projects/pulse.html" aria-label="pulse: details"><img src="assets/projects/pulse-board.jpg" alt="Pulse Kanban board with tasks in five status columns" loading="lazy" width="1280" height="600"></a>
   <div class="project-row-head">
@@ -538,40 +690,9 @@ code {
     </div>
   </div>
 </article>
-      <article id="about" class="card">
-  <div class="card-header">
-    <h2 class="card-title">About &amp; Interests</h2>
-  </div>
-  <div class="card-content">
-    <div class="card-body">
-    <p>Technical architect focused on designing scalable systems from first principles, with emphasis on clarity, reusable architecture, and long-term product reliability. Creator of open-source projects including atom and electron — built to reduce development time while keeping systems production-grade.</p>
-    <p>Curious across technology, AI, science, philosophy, and spirituality. Inspired by the works of Nikola Tesla, Christopher Nolan, Schrödinger, and Ramana Maharshi.</p>
-    <p>My core view is that reality is non-dual — not something to be found, but something that simply is.</p>
-    </div>
-    <div class="interests-grid">
-    <div>
-      <div class="interest-name">Technology &amp; AI</div>
-      <div class="interest-note">Scalable systems, AI agents, Postgres backends.</div>
-    </div>
-    <div>
-      <div class="interest-name">Science &amp; Philosophy</div>
-      <div class="interest-note">Physics, inquiry, and Advaita Vedanta.</div>
-    </div>
-    <div>
-      <div class="interest-name">Inspirations</div>
-      <div class="interest-note">Nikola Tesla, Christopher Nolan, Schrödinger, Ramana Maharshi.</div>
-    </div>
-    <div>
-      <div class="interest-name">Startups</div>
-      <div class="interest-note">Building 0-to-1 and owning outcomes.</div>
-    </div>
-    </div>
-  <div class="about-motivation">
-    <div class="about-motivation-label">Now</div>
-    <p>Exploring opportunities to build reliable AI systems, agent infrastructure, and 0-to-1 products alongside thoughtful teams solving meaningful problems.</p>
-  </div>
-  </div>
-</article>
+    </section>
+
+    <section id="experience" class="tab-panel cards-stack" aria-labelledby="tab-experience">
       <article id="work" class="card">
   <div class="card-header">
     <h2 class="card-title">Work Life</h2>
@@ -639,8 +760,47 @@ code {
       <div class="card-links"><a href="https://tracxn.com/d/companies/flathood/__U-CZbx7qO73q4eLGJF9SQfjI9_J9NXCu3qWDtpds0AA" target="_blank" rel="noopener">Tracxn ↗</a></div>
   </div>
 </article>
+    </section>
 
-      <article id="creative" class="card">
+    <section id="about" class="tab-panel cards-stack" aria-labelledby="tab-about">
+      <article class="card">
+  <div class="card-header">
+    <h2 class="card-title">About &amp; Interests</h2>
+  </div>
+  <div class="card-content">
+    <div class="card-body">
+    <p>Technical architect focused on designing scalable systems from first principles, with emphasis on clarity, reusable architecture, and long-term product reliability. Creator of open-source projects including atom and electron — built to reduce development time while keeping systems production-grade.</p>
+    <p>Curious across technology, AI, science, philosophy, and spirituality. Inspired by the works of Nikola Tesla, Christopher Nolan, Schrödinger, and Ramana Maharshi.</p>
+    <p>My core view is that reality is non-dual — not something to be found, but something that simply is.</p>
+    </div>
+    <div class="interests-grid">
+    <div>
+      <div class="interest-name">Technology &amp; AI</div>
+      <div class="interest-note">Scalable systems, AI agents, Postgres backends.</div>
+    </div>
+    <div>
+      <div class="interest-name">Science &amp; Philosophy</div>
+      <div class="interest-note">Physics, inquiry, and Advaita Vedanta.</div>
+    </div>
+    <div>
+      <div class="interest-name">Inspirations</div>
+      <div class="interest-note">Nikola Tesla, Christopher Nolan, Schrödinger, Ramana Maharshi.</div>
+    </div>
+    <div>
+      <div class="interest-name">Startups</div>
+      <div class="interest-note">Building 0-to-1 and owning outcomes.</div>
+    </div>
+    </div>
+  <div class="about-motivation">
+    <div class="about-motivation-label">Now</div>
+    <p>Exploring opportunities to build reliable AI systems, agent infrastructure, and 0-to-1 products alongside thoughtful teams solving meaningful problems.</p>
+  </div>
+  </div>
+</article>
+    </section>
+
+    <section id="creative" class="tab-panel cards-stack" aria-labelledby="tab-creative">
+      <article class="card">
   <div class="card-header">
     <h2 class="card-title">Creative Space</h2>
   </div>
@@ -662,8 +822,10 @@ code {
     </div>
   </div>
 </article>
+    </section>
 
-      <article id="education" class="card">
+    <section id="education" class="tab-panel cards-stack" aria-labelledby="tab-education">
+      <article class="card">
   <div class="card-header">
     <h2 class="card-title">Education</h2>
   </div>
@@ -688,17 +850,130 @@ code {
   </div>
 </article>
     </section>
+
+    <section id="contact" class="tab-panel cards-stack" aria-labelledby="tab-contact">
+      <article class="card">
+  <div class="card-header">
+    <h2 class="card-title">Contact</h2>
+  </div>
+  <div class="card-content">
+    <ul class="contact-list">
+      <li class="contact-row">
+        <span class="contact-label">Email</span>
+        <span class="contact-value"><a href="mailto:atom36942@gmail.com">atom36942@gmail.com</a> <button type="button" class="copy-btn" data-copy="atom36942@gmail.com">Copy</button></span>
+      </li>
+      <li class="contact-row">
+        <span class="contact-label">GitHub</span>
+        <span class="contact-value"><a href="https://github.com/atom36942" target="_blank" rel="noopener">github.com/atom36942</a></span>
+      </li>
+      <li class="contact-row">
+        <span class="contact-label">LinkedIn</span>
+        <span class="contact-value"><a href="https://linkedin.com/in/aturagrawal" target="_blank" rel="noopener">linkedin.com/in/aturagrawal</a></span>
+      </li>
+      <li class="contact-row">
+        <span class="contact-label">Resume</span>
+        <span class="contact-value"><a href="assets/Atur_Agrawal_Resume.pdf" download>Atur_Agrawal_Resume.pdf ↓</a></span>
+      </li>
+      <li class="contact-row">
+        <span class="contact-label">YouTube</span>
+        <span class="contact-value"><a href="https://www.youtube.com/@atur42" target="_blank" rel="noopener">youtube.com/@atur42</a></span>
+      </li>
+      <li class="contact-row">
+        <span class="contact-label">Flickr</span>
+        <span class="contact-value"><a href="https://www.flickr.com/photos/aturagrawal/" target="_blank" rel="noopener">flickr.com/photos/aturagrawal</a></span>
+      </li>
+    </ul>
+  </div>
+</article>
+    </section>
   </main>
 
   <div id="toast" class="toast" role="status" aria-live="polite">Email copied</div>
 
   <script>
-    const emailBtn = document.getElementById('email-btn');
+    // Tabs: with JavaScript the section links become a tablist, one panel at a time, each with its own #hash.
+    (() => {
+      const nav = document.querySelector('.tabs');
+      if (!nav) return;
+      const tabs = [...nav.querySelectorAll('.tab')];
+      const panels = tabs.map(t => document.getElementById(t.hash.slice(1)));
+      nav.setAttribute('role', 'tablist');
+      tabs.forEach((t, i) => {
+        t.setAttribute('role', 'tab');
+        t.setAttribute('aria-controls', panels[i].id);
+        panels[i].setAttribute('role', 'tabpanel');
+      });
+
+      function select(i, { focus = false } = {}) {
+        tabs.forEach((t, j) => {
+          const on = i === j;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          panels[j].hidden = !on;
+        });
+        if (focus) tabs[i].focus();
+        // Keep the tab bar in view when a short panel replaces a long one.
+        const top = nav.getBoundingClientRect().top + window.scrollY - 8;
+        if (window.scrollY > top) window.scrollTo({ top, behavior: 'instant' });
+      }
+
+      // A hash names a panel, or something inside one (old links such as #work): show that panel.
+      function fromHash() {
+        const id = decodeURIComponent(location.hash.slice(1));
+        const el = id && document.getElementById(id);
+        const panel = el && el.closest('.tab-panel');
+        const i = panel ? panels.indexOf(panel) : 0;
+        select(i < 0 ? 0 : i);
+        return { el, isPanel: el === panel };
+      }
+
+      function go(i, { push = true, focus = false } = {}) {
+        const hash = '#' + panels[i].id;
+        if (location.hash !== hash) history[push ? 'pushState' : 'replaceState'](null, '', hash);
+        select(i, { focus });
+      }
+
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', e => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          go(i);
+        });
+      });
+
+      nav.addEventListener('keydown', e => {
+        const i = tabs.indexOf(document.activeElement);
+        if (i < 0) return;
+        const n = tabs.length;
+        const next = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+        if (next !== undefined) {
+          e.preventDefault();
+          go(next, { push: false, focus: true });
+        } else if (e.key === ' ') {
+          e.preventDefault();
+          go(i);
+        }
+      });
+
+      // The bar gets its backdrop only while it is pinned to the top.
+      const pin = () => nav.classList.toggle('stuck', nav.getBoundingClientRect().top <= 0.5);
+      window.addEventListener('scroll', pin, { passive: true });
+
+      window.addEventListener('popstate', () => fromHash());
+      window.addEventListener('hashchange', () => fromHash());
+
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      const { el, isPanel } = fromHash();
+      // Opening a tab's link shows the page from the top; a link to something inside a tab scrolls to it.
+      requestAnimationFrame(() => (el && !isPanel ? el.scrollIntoView() : window.scrollTo(0, 0)));
+    })();
+
+    // Copy the email address (hero button and Contact tab).
     const toast = document.getElementById('toast');
     let toastTimer;
-    if (emailBtn && toast) {
-      emailBtn.addEventListener('click', async () => {
-        const addr = emailBtn.dataset.email;
+    document.querySelectorAll('#email-btn, [data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const addr = btn.dataset.email || btn.dataset.copy;
         try {
           await navigator.clipboard.writeText(addr);
         } catch {
@@ -715,7 +990,7 @@ code {
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
       });
-    }
+    });
   </script>
 </body>
 </html>
