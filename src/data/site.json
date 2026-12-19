@@ -6,20 +6,24 @@
   "links": [
     {
       "label": "Email",
-      "url": "mailto:atom36942@gmail.com"
+      "url": "mailto:atom36942@gmail.com",
+      "icon": "mail"
     },
     {
       "label": "GitHub",
-      "url": "https://github.com/atom36942"
+      "url": "https://github.com/atom36942",
+      "icon": "github"
     },
     {
       "label": "LinkedIn",
-      "url": "https://linkedin.com/in/aturagrawal"
+      "url": "https://linkedin.com/in/aturagrawal",
+      "icon": "linkedin"
     },
     {
       "label": "Resume",
       "url": "assets/Atur_Agrawal_Resume.pdf",
-      "download": true
+      "download": true,
+      "icon": "download"
     }
   ],
   "tabs": [

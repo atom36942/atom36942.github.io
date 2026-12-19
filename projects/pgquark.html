@@ -141,6 +141,13 @@ a:hover {
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
+.hero-links svg {
+  width: 15px;
+  height: 15px;
+  margin-right: 7px;
+  flex-shrink: 0;
+}
+
 .hero-links a:hover,
 .hero-links button:hover {
   border-color: var(--accent);
@@ -490,20 +497,19 @@ code {
 }
 
 .tab {
-  padding: 6px 13px;
-  border-radius: 8px;
-  border: 1px solid transparent;
+  margin-bottom: -9px;
+  padding: 6px 10px 9px;
+  border-bottom: 2px solid transparent;
   color: var(--muted);
   font-size: 0.9rem;
   font-weight: 500;
   white-space: nowrap;
-  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .tab:hover {
   color: var(--text);
   text-decoration: none;
-  background: color-mix(in srgb, var(--accent) 6%, transparent);
 }
 
 .tab:focus-visible {
@@ -513,9 +519,7 @@ code {
 
 .tab[aria-selected="true"] {
   color: var(--accent);
-  background: var(--surface);
-  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
-  box-shadow: var(--shadow);
+  border-bottom-color: var(--accent);
 }
 
 .tab-panel {
